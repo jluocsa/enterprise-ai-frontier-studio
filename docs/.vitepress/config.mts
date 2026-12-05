@@ -33,7 +33,7 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: 'Enterprise AI Frontier Studio — Microsoft Foundry Reference & Decision Studio' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
-    ['meta', { property: 'og:image', content: `${siteUrl}og-card.png` }],
+    ['meta', { property: 'og:image', content: `${siteUrl}og-card.png?v=2` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     [
@@ -41,11 +41,11 @@ export default defineConfig({
       {
         property: 'og:image:alt',
         content:
-          'Enterprise AI Frontier Studio — Microsoft Foundry Reference & Decision Studio: 5 Production Blueprints, 6 Interactive Calculators, 4 Enterprise Reference Architectures & 7 MIT CI Gates',
+          'Enterprise AI Frontier Studio — Production Reference & Decision Studio: 5 Microsoft Foundry Blueprints, 6 Zero-Backend Calculators, 4 Enterprise Topologies & 7 MIT CI Gates',
       },
     ],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: `${siteUrl}og-card.png` }],
+    ['meta', { name: 'twitter:image', content: `${siteUrl}og-card.png?v=2` }],
     [
       'script',
       {

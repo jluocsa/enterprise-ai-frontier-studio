@@ -129,10 +129,10 @@ const filteredArchitectures = computed(() => {
 })
 
 const platformProof = [
-  { label: 'Capacity Engineering', value: '2.56× Lower Peak PTUs', note: '170 PTUs at 80% cache hit vs. 435 PTUs un-tuned' },
-  { label: 'FinOps Economics', value: '71% Peak TCO Saved', note: 'Steady PTU-M baseline + APIM Retry-After PAYG spillover' },
-  { label: 'Resiliency & Governance', value: '<15s RTO · ≤5m ACL', note: 'Cold-cache surge proof BCP + Purview DSPM enforcement' },
-  { label: 'Automated Verification', value: '64 Gates · 7 MIT Kits', note: 'Zero-dependency Python CLIs, APIM XML & KQL workbooks' },
+  { label: 'Capacity Modeling', value: '2.56× Lower Peak PTUs', note: 'Modeled on 100 RPM · 10K in / 500 out (170 vs. 435 PTUs)' },
+  { label: 'Seasonal Economics', value: '71% Cliff TCO Modeled', note: 'Steady PTU-M baseline + APIM Retry-After PAYG spillover' },
+  { label: 'Resiliency Targets', value: '<15s RTO · ≤5m ACL', note: 'Cold-cache surge buffering + Purview DSPM revocation target' },
+  { label: 'Executable Gates', value: '64 Gates · 7 MIT Kits', note: 'Zero-dependency Python CLIs, APIM XML & KQL workbooks' },
 ]
 </script>
 
