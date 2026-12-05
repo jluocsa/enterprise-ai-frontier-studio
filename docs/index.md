@@ -1,7 +1,7 @@
 ---
 title: Enterprise AI Frontier Studio
-titleTemplate: Flagship Foundry Hub
-description: Production reference architectures, 5 full-stack Microsoft Foundry blueprints (39 chapters), 6 interactive engineering simulators, and 7 executable MIT release gates for enterprise Microsoft Foundry & Azure AI deployments.
+titleTemplate: Microsoft Foundry Reference & Decision Studio
+description: Open-source production reference architectures, 5 full-stack Microsoft Foundry blueprints (39 chapters), 6 browser-native engineering calculators, and 7 executable MIT CI gates for large-scale enterprise Azure AI deployments.
 layout: page
 sidebar: false
 ---

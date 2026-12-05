@@ -4,7 +4,6 @@ import { withBase } from 'vitepress'
 import IntroVideoShowcase from './IntroVideoShowcase.vue'
 import { useVerifiedStamp } from '../useVerifiedStamp'
 
-const copiedPitch = ref(false)
 const introVideoRef = ref<InstanceType<typeof IntroVideoShowcase> | null>(null)
 const selectedLayerIdx = ref(0)
 const activeArchFilter = ref<'all' | 'regulated' | 'agentic' | 'sovereign'>('all')
@@ -14,24 +13,6 @@ const verifiedStamp = useVerifiedStamp()
 
 function watchIntroVideo() {
   introVideoRef.value?.playFromStart()
-}
-
-async function copyCustomerPitch() {
-  const pitch = [
-    `Enterprise AI Frontier Studio — Flagship Foundry Hub (v2.1 · Verified ${verifiedStamp.value})`,
-    `• Full-Stack Scope: 5 Microsoft Foundry production blueprints (39 chapters) covering Prompt Caching & PTU Economics (GPT-5.6/6/6.1), Multi-Backend APIM AI Gateway, Multi-Region BCP & Residency, 3-Tier ACA MicroVM Agentic RAG + Deterministic Evals, and Unified AI Data Strategy (Fabric IQ, Purview DSPM & Cosmos DiskANN+RRF).`,
-    `• Flagship Reference Architectures: 4 industry-grade topologies (Regulated Financial/Assurance, 3-Tier MicroVM Agent Platform, Sovereign Multi-Region BCP, Fabric–Foundry Data Plane).`,
-    `• Verified Engineering Outcomes: 2.56× PTU capacity spike eliminated · 71% peak-season TCO saved · <15s gateway failover RTO · ≤5m regulated ACL tombstoning · 64 automated CI gates.`,
-    `• Interactive Platform & MIT Kits: 6 browser-native engineering simulators + 7 zero-dependency Python CLIs, APIM XML policy & App Insights KQL workbooks.`,
-    `• Platform URL: https://jluocsa.github.io/enterprise-ai-frontier-studio/`,
-  ].join('\n')
-  try {
-    await navigator.clipboard.writeText(pitch)
-    copiedPitch.value = true
-    setTimeout(() => {
-      copiedPitch.value = false
-    }, 2400)
-  } catch {}
 }
 
 const stackLayers = [
@@ -107,23 +88,23 @@ const activeLayer = computed(() => stackLayers[selectedLayerIdx.value] || stackL
 const headlineStats = [
   {
     value: '2.56×',
-    label: 'PTU Capacity Spike Eliminated',
-    detail: '170 PTUs at 80% prefix cache reuse vs. 435 PTUs on an un-tuned 0%-hit migration across GPT-5.6 / 6 / 6.1.',
+    label: 'PTU Spike Avoided (Modeled)',
+    detail: '170 PTUs at 80% prefix cache reuse vs. 435 PTUs at 0% hit on a 100 RPM · 10K in / 500 out GPT-5.6 / 6 / 6.1 baseline.',
   },
   {
     value: '71%',
-    label: 'Peak-Season AI TCO Saved',
-    detail: 'Right-sized steady PTU-M baseline paired with APIM 429 Retry-After spillover to Standard PAYG during 4× filing cliffs.',
+    label: 'Seasonal TCO Saved (Modeled)',
+    detail: 'Right-sized steady PTU-M baseline paired with APIM 429 Retry-After spillover to Standard PAYG across 4× 2-month filing cliffs.',
   },
   {
     value: '<15s RTO',
-    label: 'Sovereign Multi-Region Failover',
-    detail: 'Cold-cache surge budgeting, pinned model snapshot parity, and quarterly Game-Day failover verification.',
+    label: 'Multi-Region Failover Target',
+    detail: 'Cold-cache surge budgeting, pinned model snapshot parity checks, and quarterly Game-Day failover verification.',
   },
   {
     value: '64 Gates · 6 Tools',
-    label: 'Interactive Studio & MIT CI Kits',
-    detail: 'Browser-native PTU/APIM/BCP/Sandbox/Data simulators backed by 7 zero-dependency Python, XML & KQL CI gates.',
+    label: 'Open-Source Studio & MIT CI Kits',
+    detail: 'Zero-backend PTU/APIM/BCP/Sandbox/Data calculators backed by 7 zero-dependency Python, XML & KQL CI gates.',
   },
 ]
 
@@ -339,27 +320,27 @@ const filteredCatalog = computed(() => {
 
 <template>
   <div class="hh-page">
-    <!-- Executive Flagship Hero -->
+    <!-- Production Reference Hero -->
     <section class="hh-hero">
       <div class="hh-hero-bg" aria-hidden="true"></div>
       <div class="ms-container hh-hero-grid">
         <div class="hh-hero-copy">
           <div class="ms-eyebrow">
             <span class="ms-eyebrow-dot"></span>
-            <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; FLAGSHIP ENTERPRISE PLATFORM</span>
+            <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; OPEN-SOURCE PRODUCTION REFERENCE</span>
           </div>
 
           <h1 class="hh-title">
             Enterprise AI Frontier Studio
-            <span class="ms-hero-accent">Flagship Foundry Hub</span>
+            <span class="ms-hero-accent">Production Reference &amp; Decision Studio</span>
           </h1>
 
           <p class="hh-lead">
-            Enterprise AI programs rarely stall in a prototype—they stall at production scale when
+            Enterprise AI programs rarely stall in a prototype—they stall at production cutover when
             <strong>reasoning-model capacity spikes, gateway 429 throttling, regional sovereignty, and agent safety collide</strong>.
-            An authoritative engineering platform uniting <strong>5 full-stack Microsoft Foundry blueprints (39 chapters)</strong>,
-            <strong>6 interactive browser simulators</strong>, <strong>4 flagship industry reference architectures</strong>,
-            and <strong>7 executable MIT release gates</strong>.
+            Distilled from large regulated Microsoft Foundry deployments into <strong>5 full-stack blueprints (39 chapters)</strong>,
+            <strong>6 zero-backend browser calculators</strong>, <strong>4 enterprise reference topologies</strong>,
+            and <strong>7 executable MIT CI gates</strong>.
           </p>
 
           <div class="hh-actions no-print">
@@ -382,10 +363,7 @@ const filteredCatalog = computed(() => {
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path fill="currentColor" d="M4.5 2.75a.75.75 0 0 1 1.14-.64l8 5a.75.75 0 0 1 0 1.28l-8 5A.75.75 0 0 1 4.5 12.75v-10Z" />
               </svg>
-              <span>Watch 5:45 Film</span>
-            </button>
-            <button type="button" class="ms-btn ms-btn-ghost" @click="copyCustomerPitch">
-              {{ copiedPitch ? '✓ Copied Executive Brief' : 'Copy Executive Brief' }}
+              <span>Watch Walkthrough</span>
             </button>
             <a
               class="ms-btn ms-btn-star"
@@ -418,7 +396,7 @@ const filteredCatalog = computed(() => {
               <span class="hh-stack-kicker">INTERACTIVE ARCHITECTURE STACK &middot; CLICK ANY LAYER</span>
               <strong class="hh-stack-heading">Five Production Layers of Enterprise Azure AI</strong>
             </div>
-            <span class="hh-sanitized-pill">Live v2.0</span>
+            <span class="hh-sanitized-pill">v2.1</span>
           </div>
 
           <div class="hh-stack-list" role="tablist" aria-label="Production architecture layers">
@@ -475,15 +453,15 @@ const filteredCatalog = computed(() => {
       </div>
     </section>
 
-    <!-- Section 01: Flagship Enterprise Reference Architectures -->
+    <!-- Section 01: Enterprise Reference Architectures -->
     <section id="architectures" class="hh-section">
       <div class="ms-container">
         <div class="hh-sec-head-row">
           <div>
-            <span class="hh-step-kicker">01 &middot; FLAGSHIP ENTERPRISE REFERENCE ARCHITECTURES</span>
-            <h2 class="hh-h2">Four Production Topologies Engineered for Regulated Scale</h2>
+            <span class="hh-step-kicker">01 &middot; ENTERPRISE REFERENCE ARCHITECTURES</span>
+            <h2 class="hh-h2">Four Production Topologies for Regulated Enterprise Scale</h2>
             <p class="hh-sub">
-              Sanitized Fortune-500 reference architectures uniting Microsoft Foundry capacity math, APIM spillover gateways,
+              Sanitized reference patterns distilled from large-scale enterprise deployments—uniting Microsoft Foundry capacity math, APIM spillover gateways,
               ACA microVM sandboxes, sovereign multi-region DR stamps, and Fabric–Purview–Cosmos AI data planes.
             </p>
           </div>
@@ -549,7 +527,7 @@ const filteredCatalog = computed(() => {
       </div>
     </section>
 
-    <!-- Section 02: Flagship Platform Walkthrough Film -->
+    <!-- Section 02: Full-Stack Walkthrough Film -->
     <IntroVideoShowcase ref="introVideoRef" />
 
     <!-- Section 03: End-to-End Connected Reference Architecture -->
@@ -559,8 +537,8 @@ const filteredCatalog = computed(() => {
           <span class="hh-step-kicker">02 &middot; UNIFIED PRODUCTION TOPOLOGY</span>
           <h2 class="hh-h2">How All Five Foundry Layers Interlock on One Request Path</h2>
           <p class="hh-sub">
-            Disjointed point guidance leaves fatal seams between data estates, runtimes, gateways, KV caches, and DR stamps.
-            This flagship studio aligns every layer into one cohesive Microsoft Foundry production blueprint.
+            Disjointed point guidance leaves costly seams between data estates, runtimes, gateways, KV caches, and DR stamps.
+            These five blueprints align every layer into one connected Microsoft Foundry reference architecture.
           </p>
         </div>
 

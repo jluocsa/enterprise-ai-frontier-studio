@@ -143,16 +143,16 @@ const platformProof = [
       <div class="ms-container ea-hero-inner">
         <div class="ms-eyebrow">
           <span class="ms-eyebrow-dot"></span>
-          <span>FLAGSHIP ENTERPRISE REFERENCE ARCHITECTURES &middot; MICROSOFT FOUNDRY</span>
+          <span>ENTERPRISE REFERENCE ARCHITECTURES &middot; MICROSOFT FOUNDRY</span>
         </div>
         <h1 class="ea-title">
           Production Reference Architectures
-          <span class="ms-hero-accent">Four Flagship Enterprise Topologies Engineered for Scale</span>
+          <span class="ms-hero-accent">Four Enterprise Topologies Distilled From Large-Scale Workloads</span>
         </h1>
         <p class="ea-lead">
-          Each reference architecture composes this platform's interlocking <strong>Blueprints</strong>,
-          <strong>Interactive Decision Studio Simulators</strong>, and <strong>MIT CI Release Gates</strong> to solve a
-          distinct Fortune-500 production boundary—from regulated ethical walls and filing-season cliffs to microVM agent
+          Each sanitized reference topology composes the hub's interlocking <strong>Blueprints</strong>,
+          <strong>Browser-Native Calculators</strong>, and <strong>MIT CI Release Gates</strong> to address a recurring
+          large-enterprise production boundary—from regulated ethical walls and filing-season cliffs to microVM agent
           isolation, sovereign regional failover, and unified Fabric–Foundry data governance.
         </p>
 
@@ -170,8 +170,8 @@ const platformProof = [
       <div class="ms-container">
         <div class="ea-toolbar">
           <div>
-            <span class="ea-kicker">INDUSTRY-GRADE TOPOLOGIES &middot; FILTER BY ENTERPRISE REQUIREMENT</span>
-            <h2 class="ea-h2">Flagship Customer Reference Archetypes</h2>
+            <span class="ea-kicker">SANITIZED ENTERPRISE TOPOLOGIES &middot; FILTER BY WORKLOAD BOUNDARY</span>
+            <h2 class="ea-h2">Large-Scale Enterprise Reference Archetypes</h2>
           </div>
 
           <div class="ea-pills" role="group" aria-label="Filter reference architectures by domain">

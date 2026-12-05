@@ -182,24 +182,24 @@ function buildOgCardHtml() {
     <div class="top-row">
       <div class="eyebrow">
         <span class="dot"></span>
-        <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; FLAGSHIP ENTERPRISE PLATFORM</span>
+        <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; OPEN-SOURCE PRODUCTION REFERENCE</span>
       </div>
-      <div class="edition-pill">PRODUCTION ARCHITECTURE &middot; V2.1</div>
+      <div class="edition-pill">MIT &amp; CC BY 4.0 &middot; V2.1</div>
     </div>
 
     <div class="hero">
       <h1>
         Enterprise AI Frontier Studio
-        <span class="accent">Flagship Foundry Hub</span>
+        <span class="accent">Production Reference &amp; Decision Studio</span>
       </h1>
       <p class="lead">
-        <strong>5 Full-Stack Production Blueprints (39 Chapters)</strong>, <strong>6 Browser-Native Engineering Simulators</strong>,
-        4 Flagship Industry Reference Architectures &amp; <strong>7 Executable MIT Release Gates</strong>.
+        <strong>5 Full-Stack Blueprints (39 Chapters)</strong>, <strong>6 Browser-Native Engineering Calculators</strong>,
+        4 Enterprise Reference Topologies &amp; <strong>7 Executable MIT CI Gates</strong>.
       </p>
       <div class="kpi-strip">
-        <div class="kpi-chip"><strong>2.56×</strong> PTU Spike Eliminated</div>
-        <div class="kpi-chip teal"><strong>71%</strong> Seasonal TCO Saved</div>
-        <div class="kpi-chip amber"><strong>&lt;15s</strong> Multi-Region RTO</div>
+        <div class="kpi-chip"><strong>2.56×</strong> Modeled PTU Spike Avoided</div>
+        <div class="kpi-chip teal"><strong>71%</strong> Seasonal TCO Modeled</div>
+        <div class="kpi-chip amber"><strong>&lt;15s</strong> Target Regional RTO</div>
         <div class="kpi-chip violet"><strong>64 Gates</strong> + Action @v1</div>
       </div>
     </div>
@@ -260,8 +260,8 @@ function buildPosterHtml(withPlayButton) {
           <svg viewBox="0 0 24 24" width="34" height="34"><path fill="#ffffff" d="M8 5.14v14l11-7-11-7Z"/></svg>
         </div>
         <div class="play-text">
-          <div class="play-main">Watch Full-Stack Architecture Film (5:45)</div>
-          <div class="play-sub">1080p HD &middot; Studio Voiceover + Score &middot; 11 Chapters &amp; Captions</div>
+          <div class="play-main">Watch Full-Stack Architecture Walkthrough (5:47)</div>
+          <div class="play-sub">1080p HD &middot; Voiceover + Score &middot; 11 Chapters &amp; Captions</div>
         </div>
       </div>
     </div>`
@@ -457,11 +457,11 @@ function buildPosterHtml(withPlayButton) {
         <div class="mark">
           <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#ffffff" d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.7 8 12 11.7 5.3 8 12 4.3ZM5 9.8l6 3.3v6.6l-6-3.3V9.8Zm14 6.6-6 3.3v-6.6l6-3.3v6.6Z"/></svg>
         </div>
-        MICROSOFT FOUNDRY &amp; AZURE AI &middot; <span>FLAGSHIP ENTERPRISE PLATFORM</span>
+        MICROSOFT FOUNDRY &amp; AZURE AI &middot; <span>OPEN-SOURCE PRODUCTION REFERENCE</span>
       </div>
       <div class="top-badges">
-        <div class="tbadge">PRODUCTION EDITION &middot; V2.1</div>
-        <div class="tbadge teal">&bull; FULL-STACK ARCHITECTURE BRIEFING</div>
+        <div class="tbadge">MIT &amp; CC BY 4.0 &middot; V2.1</div>
+        <div class="tbadge teal">&bull; FULL-STACK ARCHITECTURE WALKTHROUGH</div>
       </div>
     </div>
 
@@ -470,15 +470,15 @@ function buildPosterHtml(withPlayButton) {
         <div class="win-chrome">
           <div class="dots"><i></i><i></i><i></i></div>
           <div class="url-bar">https://jluocsa.github.io/enterprise-ai-frontier-studio/</div>
-          <div class="win-meta">LIVE PLATFORM &middot; MIT &amp; CC BY 4.0</div>
+          <div class="win-meta">OPEN SOURCE &middot; ZERO TELEMETRY</div>
         </div>
         <div class="win-body">
-          <div class="win-kicker">PRODUCTION ARCHITECTURE, SIMULATORS &amp; RELEASE GATES FOR MICROSOFT FOUNDRY</div>
-          <div class="win-title">Enterprise AI Frontier Studio &mdash; <span>Flagship Foundry Hub</span></div>
+          <div class="win-kicker">PRODUCTION BLUEPRINTS, CALCULATORS &amp; CI GATES FOR MICROSOFT FOUNDRY</div>
+          <div class="win-title">Enterprise AI Frontier Studio &mdash; <span>Reference Hub</span></div>
           <div class="win-lead">
-            End-to-end engineering platform uniting <strong>5 full-stack Microsoft Foundry blueprints (39 chapters)</strong>,
-            <strong>4 flagship enterprise reference architectures</strong>,
-            <strong>6 interactive engineering simulators</strong>, and <strong>7 executable MIT CI/CD release gates</strong>.
+            Open-source engineering workbench distilled from large regulated deployments: <strong>5 full-stack Microsoft Foundry blueprints (39 chapters)</strong>,
+            <strong>4 enterprise reference architectures</strong>,
+            <strong>6 zero-backend calculators</strong>, and <strong>7 executable MIT CI/CD gates</strong>.
           </div>
           <div class="pills">
             <span class="pill">GPT-5.6 / 6 / 6.1 Caching &amp; PTU</span>
@@ -503,13 +503,13 @@ function buildPosterHtml(withPlayButton) {
         </div>
         <div class="kpi k3">
           <div class="kval">4 Topologies</div>
-          <div class="klbl">Flagship Industry Stacks</div>
+          <div class="klbl">Enterprise Reference Stacks</div>
           <div class="ktxt">Regulated Ethical Walls, 3-Tier MicroVM Agents, Sovereign Multi-Region DR &amp; Fabric–Foundry Data.</div>
         </div>
         <div class="kpi k4">
           <div class="kval">64 Gates</div>
           <div class="klbl">7 MIT Kits + Action @v1</div>
-          <div class="ktxt">2.56&times; PTU spike eliminated &middot; 71% seasonal TCO saved &middot; &lt;15s RTO &middot; &le;5m ACL SLA.</div>
+          <div class="ktxt">Modeled 2.56&times; PTU spike avoided &middot; 71% seasonal TCO &middot; &lt;15s RTO target &middot; &le;5m ACL SLA.</div>
         </div>
       </div>
 
@@ -517,7 +517,7 @@ function buildPosterHtml(withPlayButton) {
     </div>
 
     <div class="bottombar">
-      <div><strong>Enterprise AI Frontier Studio &mdash; Flagship Foundry Hub</strong> &middot; 5 Blueprints &middot; 6 Simulators &middot; 7 MIT Kits &middot; 64 Gates</div>
+      <div><strong>Enterprise AI Frontier Studio</strong> &middot; 5 Blueprints &middot; 6 Simulators &middot; 7 MIT Kits &middot; 64 Gates</div>
       <code>https://jluocsa.github.io/enterprise-ai-frontier-studio/</code>
     </div>
   </div>

@@ -17,57 +17,69 @@ causing 2.56× PTU spikes, HTTP 429 storms, cold-cache failovers,
 and unguarded agent tools.
 
 5
-00:00:14.089 --> 00:00:17.257
-Meet Enterprise AI Frontier Studio, v2.1.
+00:00:14.089 --> 00:00:17.866
+We sanitized those production lessons into Enterprise AI Frontier Studio,
 
 6
-00:00:17.257 --> 00:00:22.974
-An open-source Microsoft Foundry platform uniting 5 full-stack blueprints,
+00:00:18.353 --> 00:00:24.475
+v2.1— an open-source Microsoft Foundry reference uniting 5 full-stack blueprints,
 
 7
-00:00:22.974 --> 00:00:27.811
-4 flagship topologies, 6 browser simulators, and 64 CI gates.
+00:00:24.475 --> 00:00:29.266
+4 enterprise topologies, 6 browser calculators, and 64 CI gates.
 
 8
-00:00:28.537 --> 00:00:35.102
-Inside the zero-backend Decision Studio, model production economics live.
+00:00:29.989 --> 00:00:33.464
+Inside the zero-backend Decision Studio,
 
 9
-00:00:35.102 --> 00:00:39.083
-Drop prefix cache reuse from 80% to zero—
+00:00:33.464 --> 00:00:37.040
+plug in your own traffic numbers locally.
 
 10
-00:00:39.083 --> 00:00:41.305
-watching GPT-5.6 jump from 170 to 435 PTUs.
+00:00:37.446 --> 00:00:39.020
+On a 100 RPM baseline,
 
 11
-00:00:41.305 --> 00:00:45.102
-Then export APIM spillover XML and
+00:00:39.020 --> 00:00:42.423
+dropping cache reuse from 80% to zero
 
 12
-00:00:45.102 --> 00:00:47.531
-Fabric IQ data sizing in one click.
+00:00:42.423 --> 00:00:45.281
+jumps GPT-5.6 demand from 170 to 435 PTUs.
 
 13
-00:00:48.178 --> 00:00:49.638
-Every rule is enforced in code.
+00:00:45.281 --> 00:00:49.054
+Then export APIM spillover XML and
 
 14
-00:00:49.638 --> 00:00:54.646
-Zero-dependency MIT Python gates block cache misses, agent trace breaks,
+00:00:49.054 --> 00:00:51.484
+Fabric IQ data sizing in one click.
 
 15
-00:00:54.646 --> 00:00:57.239
-and data-plane drift before merge—
+00:00:52.132 --> 00:00:53.822
+Every rule is backed by runnable code.
 
 16
-00:00:57.239 --> 00:01:00.583
-via one GitHub Action @v1 and 3 App Insights KQL workbooks.
+00:00:53.822 --> 00:00:58.799
+Zero-dependency MIT Python gates catch cache misses, agent trace breaks,
 
 17
-00:01:01.305 --> 00:01:05.109
-Open-source under MIT and CC BY 4.0, with zero telemetry.
+00:00:58.799 --> 00:01:01.207
+and data-plane drift before merge—
 
 18
-00:01:05.109 --> 00:01:09.440
-Explore the live Decision Studio and full walkthrough today.
+00:01:01.207 --> 00:01:04.550
+via one GitHub Action @v1 and 3 App Insights KQL workbooks.
+
+19
+00:01:05.274 --> 00:01:09.806
+Open-source under MIT and CC BY 4.0, with zero telemetry.
+
+20
+00:01:10.096 --> 00:01:12.816
+Run the browser calculators on your own workload
+
+21
+00:01:12.816 --> 00:01:15.211
+or drop the CI gates into your repo today.

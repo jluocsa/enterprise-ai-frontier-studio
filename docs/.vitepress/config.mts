@@ -10,7 +10,7 @@ const buildVerifiedStamp = formatPacificTimestamp(buildTimestamp)
 export default defineConfig({
   title: 'Enterprise AI Frontier Studio',
   description:
-    'Enterprise AI Frontier Studio — Flagship Foundry Hub: Production reference architectures, 5 full-stack Microsoft Foundry blueprints (39 chapters), 6 interactive engineering simulators, and 7 executable MIT release gates.',
+    'Enterprise AI Frontier Studio: Open-source production reference architectures, 5 full-stack Microsoft Foundry blueprints (39 chapters), 6 browser-native engineering calculators, and 7 executable MIT CI gates.',
   lang: 'en-US',
   base,
   cleanUrls: true,
@@ -30,7 +30,7 @@ export default defineConfig({
     ['link', { rel: 'icon', sizes: '48x48 32x32 16x16', href: `${base}favicon.ico?v=3` }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}apple-touch-icon.png?v=3` }],
     ['meta', { name: 'theme-color', content: '#0a224a' }],
-    ['meta', { property: 'og:site_name', content: 'Enterprise AI Frontier Studio — Flagship Foundry Hub' }],
+    ['meta', { property: 'og:site_name', content: 'Enterprise AI Frontier Studio — Microsoft Foundry Reference & Decision Studio' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
     ['meta', { property: 'og:image', content: `${siteUrl}og-card.png` }],
@@ -41,7 +41,7 @@ export default defineConfig({
       {
         property: 'og:image:alt',
         content:
-          'Enterprise AI Frontier Studio — Flagship Foundry Hub: 5 Production Blueprints, 6 Interactive Engineering Simulators, 4 Flagship Reference Architectures & 7 MIT Release Gates',
+          'Enterprise AI Frontier Studio — Microsoft Foundry Reference & Decision Studio: 5 Production Blueprints, 6 Interactive Calculators, 4 Enterprise Reference Architectures & 7 MIT CI Gates',
       },
     ],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
@@ -61,12 +61,12 @@ export default defineConfig({
     const canonicalUrl = `${siteUrl}${relPath}`
     const pageTitle =
       pageData.relativePath === 'index.md'
-        ? 'Enterprise AI Frontier Studio — Flagship Foundry Hub'
+        ? 'Enterprise AI Frontier Studio — Microsoft Foundry Reference & Decision Studio'
         : `${pageData.title} | Enterprise AI Frontier Studio`
     const pageDesc =
       pageData.description ||
       pageData.frontmatter.description ||
-      'Flagship enterprise Microsoft Foundry platform: production reference architectures, 5 full-stack blueprints, 6 interactive simulators, and 7 MIT CI/CD release gates.'
+      'Open-source Microsoft Foundry production reference: 4 enterprise topologies, 5 full-stack blueprints, 6 browser-native calculators, and 7 MIT CI/CD release gates.'
 
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],
@@ -553,7 +553,7 @@ export default defineConfig({
 
     footer: {
       message:
-        'Enterprise AI Frontier Studio — Flagship Foundry Hub &middot; Grounded in public <a href="https://learn.microsoft.com/en-us/azure/foundry/" target="_blank" rel="noopener">Microsoft Learn</a> documentation.',
+        'Enterprise AI Frontier Studio &middot; Open-source Microsoft Foundry reference grounded in public <a href="https://learn.microsoft.com/en-us/azure/foundry/" target="_blank" rel="noopener">Microsoft Learn</a> documentation.',
       copyright:
         '&copy; 2026 John Luo (@jluocsa) &middot; Documentation under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> &middot; Code, Policies &amp; Engineering Kits under <a href="https://github.com/jluocsa/enterprise-ai-frontier-studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>',
     },

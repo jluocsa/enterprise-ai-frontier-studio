@@ -76,7 +76,7 @@ import { withBase } from 'vitepress'
 
 ## 4. Companion Open-Source Reference Accelerators
 
-Explore how these accelerators fit into full production topologies in **[Flagship Reference Architectures →](/architectures/)**:
+Explore how these accelerators fit into end-to-end production topologies in **[Enterprise Reference Architectures →](/architectures/)**:
 
 - **[`personal-assistant-agent-harness`](https://github.com/jluocsa/personal-assistant-agent-harness):** Reference 3-tier isolated app-operating agent harness (`Frontend + FastAPI Orchestrator + ACA Dynamic Sessions MicroVM + Foundry IQ + Content Understanding` over AG-UI SSE).
 - **[`agentic-rag-scanner`](https://github.com/jluocsa/agentic-rag-scanner):** Effective-date aware regulatory horizon-scanning agentic RAG pipeline built on **.NET 10** and **Microsoft Agent Framework**.

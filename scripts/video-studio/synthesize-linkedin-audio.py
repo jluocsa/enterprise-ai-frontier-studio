@@ -64,25 +64,25 @@ SCENES = [
     {
         "id": "02-platform",
         "chapter": "02 · Enterprise AI Frontier Studio v2.1",
-        "shortLabel": "02 · The Platform",
-        "kicker": "MICROSOFT FOUNDRY & AZURE AI · V2.1",
-        "title": "Enterprise AI Frontier Studio — Flagship Foundry Hub",
+        "shortLabel": "02 · The Workbench",
+        "kicker": "MICROSOFT FOUNDRY & AZURE AI · OPEN SOURCE V2.1",
+        "title": "Enterprise AI Frontier Studio — Production Reference & Decision Studio",
         "narration": (
-            "Meet Enterprise AI Frontier Studio, version two-point-one. "
-            "An open-source Microsoft Foundry platform uniting five full-stack blueprints, "
-            "four flagship topologies, six browser simulators, and sixty-four CI gates."
+            "We sanitized those production lessons into Enterprise AI Frontier Studio, version two-point-one—"
+            "an open-source Microsoft Foundry reference uniting five full-stack blueprints, "
+            "four enterprise topologies, six browser calculators, and sixty-four CI gates."
         ),
     },
     {
         "id": "03-studio-live",
         "chapter": "03 · Live Browser Decision Studio",
         "shortLabel": "03 · Live Studio",
-        "kicker": "LIVE PRODUCT PROOF · ZERO-BACKEND SIMULATORS",
+        "kicker": "LIVE PRODUCT PROOF · ZERO-BACKEND CALCULATORS",
         "title": "Model Real PTU Economics, APIM XML & AI Data Strategy Live",
         "narration": (
-            "Inside the zero-backend Decision Studio, model production economics live. "
-            "Drop prefix cache reuse from eighty percent to zero—"
-            "watching GPT-5.6 jump from one hundred seventy to four hundred thirty-five PTUs. "
+            "Inside the zero-backend Decision Studio, plug in your own traffic numbers locally. "
+            "On a one-hundred-RPM baseline, dropping cache reuse from eighty percent to zero "
+            "jumps GPT-5.6 demand from one hundred seventy to four hundred thirty-five PTUs. "
             "Then export APIM spillover XML and Fabric IQ data sizing in one click."
         ),
     },
@@ -93,21 +93,21 @@ SCENES = [
         "kicker": "EXECUTABLE PROOF · GITHUB ACTION @V1",
         "title": "Block Cache, Agent & Data Regressions Before Merge",
         "narration": (
-            "Every rule is enforced in code. "
-            "Zero-dependency MIT Python gates block cache misses, agent trace breaks, "
+            "Every rule is backed by runnable code. "
+            "Zero-dependency MIT Python gates catch cache misses, agent trace breaks, "
             "and data-plane drift before merge—via one GitHub Action "
             "and three Application Insights KQL workbooks."
         ),
     },
     {
         "id": "05-cta",
-        "chapter": "05 · Open Source · Explore Live",
-        "shortLabel": "05 · Explore Live",
+        "chapter": "05 · Open Source · Try It Locally",
+        "shortLabel": "05 · Try It Live",
         "kicker": "OPEN SOURCE · MIT & CC BY 4.0",
-        "title": "Ship Predictable AI. Cut TCO. Enforce Every Gate.",
+        "title": "Take What Helps. Verify in Your Subscription.",
         "narration": (
             "Open-source under MIT and CC BY 4.0, with zero telemetry. "
-            "Explore the live Decision Studio and full walkthrough today."
+            "Run the browser calculators on your own workload or drop the CI gates into your repo today."
         ),
     },
 ]
@@ -117,9 +117,10 @@ CAPTION_REPLACEMENTS = [
     (r"\bversion two-point-one\b", "v2.1"),
     (r"\btwo-point-one\b", "2.1"),
     (r"\bfive full-stack blueprints\b", "5 full-stack blueprints"),
-    (r"\bfour flagship topologies\b", "4 flagship topologies"),
-    (r"\bsix browser simulators\b", "6 browser simulators"),
+    (r"\bfour enterprise topologies\b", "4 enterprise topologies"),
+    (r"\bsix browser calculators\b", "6 browser calculators"),
     (r"\bsixty-four\b", "64"),
+    (r"\bone-hundred-RPM\b", "100 RPM"),
     (r"\beighty percent\b", "80%"),
     (r"\bone hundred seventy\b", "170"),
     (r"\bfour hundred thirty-five\b", "435"),

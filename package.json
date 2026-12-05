@@ -3,7 +3,7 @@
   "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Enterprise AI Frontier Studio — Flagship Foundry Hub: Production reference architectures, 5 Microsoft Foundry blueprints (39 chapters), 6 interactive simulators & 7 MIT CI/CD release gates.",
+  "description": "Enterprise AI Frontier Studio: Open-source Microsoft Foundry production reference architectures, 5 full-stack blueprints (39 chapters), 6 browser-native calculators & 7 MIT CI/CD release gates.",
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
