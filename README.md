@@ -1,80 +1,68 @@
 <div align="center">
 
 <a href="https://jluocsa.github.io/enterprise-ai-frontier-studio/">
-  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio — Flagship Foundry Hub: 2026 Frontier AI Showcase" width="100%" />
+  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio — Flagship Foundry Hub" width="100%" />
 </a>
 
 # Enterprise AI Frontier Studio — Flagship Foundry Hub
 
-[![Live Showcase](https://img.shields.io/badge/Live_Showcase-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/enterprise-ai-frontier-studio/)
-[![Frontier Projects](https://img.shields.io/badge/Frontier_Projects-6_Live_Systems-7C3AED?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/showcase/)
-[![2026 AI Trends](https://img.shields.io/badge/2026_AI_Trends-6_Frontier_Shifts-0F766E?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/trends/)
+[![Live Platform](https://img.shields.io/badge/Live_Platform-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/enterprise-ai-frontier-studio/)
 [![Decision Studio](https://img.shields.io/badge/Decision_Studio-6_Live_Simulators-0284C7?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/)
+[![Blueprints](https://img.shields.io/badge/Blueprints-5_Tracks_%C2%B7_39_Chapters-0F766E?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/)
+[![Architecture Radar](https://img.shields.io/badge/Architecture_Radar-2026_Edition-7C3AED?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/radar/)
 [![MIT Kits & Gates](https://img.shields.io/badge/MIT_Kits-7_Kits_%C2%B7_64_Gates-D97706?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
 
-[![Connect on LinkedIn](https://img.shields.io/badge/LinkedIn-John_Luo-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jluous/)
 [![GitHub Release](https://img.shields.io/github/v/release/jluocsa/enterprise-ai-frontier-studio?style=flat-square&color=0078D4)](https://github.com/jluocsa/enterprise-ai-frontier-studio/releases)
 [![Last Commit](https://img.shields.io/github/last-commit/jluocsa/enterprise-ai-frontier-studio?style=flat-square&color=7C3AED)](https://github.com/jluocsa/enterprise-ai-frontier-studio/commits/main)
 [![License: MIT & CC BY 4.0](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-1D4ED8?style=flat-square)](./LICENSE)
 
 </div>
 
-> **Quick Navigation:** [**Live Flagship Site**](https://jluocsa.github.io/enterprise-ai-frontier-studio/) &middot; [**6 Frontier AI Projects**](https://jluocsa.github.io/enterprise-ai-frontier-studio/showcase/) &middot; [**2026 AI Trends Radar**](https://jluocsa.github.io/enterprise-ai-frontier-studio/trends/) &middot; [**6-Tool Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**5 Production Blueprints (39 Ch)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) &middot; [**7 MIT Kits &amp; 64 Gates**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
+> **Direct Entry:** [**6-Tool Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**Flagship Reference Architectures**](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/) &middot; [**2026 Architecture Radar**](https://jluocsa.github.io/enterprise-ai-frontier-studio/radar/) &middot; [**5 Production Blueprints (39 Ch)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) &middot; [**7 MIT Release Kits &amp; 64 Gates**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
 
-**Enterprise AI Frontier Studio — Flagship Foundry Hub** is a flagship technical showcase curated by [**John Luo**](https://www.linkedin.com/in/jluous/) demonstrating what it takes to move **Microsoft Foundry** and **Azure AI** systems from prototype demos to **sovereign, zero-downtime, cost-engineered production scale**.
+**Enterprise AI Frontier Studio — Flagship Foundry Hub** is a full-stack production architecture platform, interactive engineering decision studio, and automated CI/CD release-gate suite built for **mission-critical Microsoft Foundry &amp; Azure AI deployments** at flagship enterprise scale.
 
-| **`2.56×` PTU Spike Eliminated** | **`71%` Peak-Season TCO Saved** | **`<15s` Multi-Region Failover RTO** | **`6` Live Frontier Systems · `64` CI Gates** |
+| **`2.56×` PTU Spike Eliminated** | **`71%` Peak-Season TCO Saved** | **`<15s` Multi-Region Failover RTO** | **`64` Automated CI &amp; OTel Gates** |
 | :--- | :--- | :--- | :--- |
-| Deterministic Pos 1–6 KV prefix caching + `>15 RPM` sharding across GPT-5.6 / 6 / 6.1 | Steady PTU-M baseline + APIM `Retry-After` spillover to Standard PAYG during `4×` bursts | Cold-cache surge budgeting + paired Data Zone / Regional stamp Game-Day drills | Open-source agent harnesses, multi-agent MAF critics, safety evals, 6 simulators &amp; 7 MIT kits |
+| Deterministic Pos 1–6 KV prefix caching + `>15 RPM` key sharding across GPT-5.6 / 6 / 6.1 | Steady PTU-M baseline + APIM `Retry-After` spillover to Standard PAYG during `4×` filing cliffs | Cold-cache surge budgeting + paired Data Zone / Regional stamp Game-Day verification | 7 zero-dependency MIT Python CLIs, APIM XML policy, 3 KQL workbooks &amp; reusable Action `@v1` |
 
 ---
 
-## Flagship Frontier Project Showcase (6 Live Systems)
+## Flagship Enterprise Reference Architectures
 
-Every showcase entry links directly to live interactive software, verifiable public repositories, and deep-dive production architecture blueprints ([**Explore Interactive Showcase →**](https://jluocsa.github.io/enterprise-ai-frontier-studio/showcase/)):
+Four sanitized, industry-grade Microsoft Foundry topologies composing this platform's blueprints, browser simulators, and release gates ([**Inspect Full Architectures →**](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/)):
 
-| # | Frontier Project | 2026 Trend Pillar | Highlights &amp; Proof | Links |
+| # | Enterprise Topology | Production Failure Mode Prevented | Measured Outcome | Live Tool &amp; Blueprint |
 | :-: | :--- | :--- | :--- | :--- |
-| **01** | **Enterprise AI Frontier Studio &amp; 6-Tool Workbench** | Reasoning Economics, Sovereign Gateway &amp; AI Data Plane | 6 zero-backend browser simulators (PTU/TCO, APIM XML, BCP Cold-Cache Surge, MicroVM/Eval, Data Strategy, Triage), 5 full-stack blueprints (39 ch), 7 MIT gates &amp; Action `@v1` | [**Live Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**5 Blueprints**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) |
-| **02** | **Sandboxed App-Operating Agent Harness** (`personal-assistant-agent-harness`) | App-Operating Agents, AG-UI Streaming &amp; MicroVMs | Embedded AI copilot operating real web app state (navigation, CRUD, grounded RAG, document ops) across a 3-tier isolated stack (**FastAPI + ACA Dynamic Sessions MicroVM + Foundry IQ + AG-UI SSE**) | [**GitHub Repo**](https://github.com/jluocsa/personal-assistant-agent-harness) &middot; [**Sandbox Blueprint**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/02-sandboxed-agent-harness) |
-| **03** | **Multi-Agent PR Triage &amp; Self-Review Critic Suite** (`oss-tracker-agent` + `oss-status-tracker`) | Multi-Agent Critic Loops &amp; Declarative MAF + MCP | Production **Microsoft Agent Framework (MAF)** pipeline on Azure OpenAI: *Analyzer → Gated CI Deep-Dive → Deterministic Executor → Drafter → Independent Self-Review Critic*, plus declarative MCP `WatcherAgent` + `TrackerAgent` | [**oss-tracker-agent**](https://github.com/jluocsa/oss-tracker-agent) &middot; [**oss-status-tracker**](https://github.com/jluocsa/oss-status-tracker) |
-| **04** | **Sentinel Evals &amp; Deterministic CI Contracts** (`sentinel-evals` + `agent_release_gate.py`) | Multi-Turn Adversarial Safety &amp; CI Eval Contracts | Clean-room multi-turn safety benchmark expanding scenarios via role-play, stateful confirmation, language mixing &amp; obfuscation (PyTorch baselines, unsafe-allow vs. over-refusal) + zero-dep `ARG001–007` CI gates | [**sentinel-evals**](https://github.com/jluocsa/sentinel-evals) &middot; [**Eval Builder**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#agent-eval) |
-| **05** | **Regulatory Horizon-Scanning Agentic RAG** (`agentic-rag-scanner`) | Regulated Enterprise RAG &amp; `.NET 10` AI | **.NET 10 + Microsoft Agent Framework** agentic RAG scanner for regulated compliance—distinguishing publication date vs. in-force date vs. tax-year applicability with versioned audit exports | [**agentic-rag-scanner**](https://github.com/jluocsa/agentic-rag-scanner) &middot; [**Ethical-Wall Profile**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/profiles/regulated-multi-engagement) |
-| **06** | **24/7 Dual-Agent Self-Evolving Architecture Engine** | Autonomous Software Evolution &amp; Critic Separation | Closed-loop dual-agent engineering architecture pairing an isolated Git-worktree **Author Agent** (`--deny-tool` guardrails) with a separate **Read-Only ARB Critic** emitting deterministic JSON verdicts | [**Architecture Spotlight**](https://jluocsa.github.io/enterprise-ai-frontier-studio/showcase/#autonomous-dual-agent-blueprint) &middot; [**Agent Specs**](./.github/agents/) |
+| **01** | **Regulated Financial &amp; Assurance AI** | Cross-engagement KV cache leaks, `2.56×` PTU migration spikes &amp; `4×` seasonal filing-cliff `429` storms | `2.56×` lower peak PTUs &middot; `71%` seasonal TCO saved | [PTU Simulator](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu) &middot; [Ethical-Wall Profile](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/profiles/regulated-multi-engagement) |
+| **02** | **3-Tier MicroVM Agentic RAG Platform** | Tenant bleed from in-process tool execution, buffered SSE stalls, ungrounded citations &amp; flaky LLM-only CI | `100%` microVM isolation &middot; `≥95%` citation precision | [Sandbox &amp; Eval Builder](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#agent-eval) &middot; [Blueprint 04](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/02-sandboxed-agent-harness) |
+| **03** | **Sovereign Multi-Region Foundry BCP** | Secondary-region meltdowns from `0%`-warm cold KV caches (`2×+` TPM surge) &amp; drifted model snapshots | `<15s` APIM gateway failover &middot; `0` snapshot drift | [BCP Surge Advisor](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#bcp) &middot; [Blueprint 03](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/multi-region-bcp/01-executive-thesis) |
+| **04** | **Unified Fabric–Foundry AI Data Plane** | Hallucinated KPI math from flat vector dumps, stripped Purview labels &amp; stale 24h ACL crawlers | `≤5m` regulated ACL revocation &middot; `100%` label inheritance | [AI Data Advisor](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#data-strategy) &middot; [Blueprint 05](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/ai-data-strategy/01-executive-thesis) |
 
 ---
 
-## 2026 Enterprise Frontier AI Trends Covered
+## Executable Engineering Proof: Zero-Dependency MIT CI Gates
 
-Explore the interactive [**2026 Enterprise Frontier AI Trends Radar →**](https://jluocsa.github.io/enterprise-ai-frontier-studio/trends/) contrasting legacy pilot traps against 2026 production standards:
+Every architectural standard in this platform is enforced by runnable, zero-dependency Python CLIs, production APIM XML, and Log Analytics KQL workbooks ([**Preview &amp; Download All 7 Kits →**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)).
 
-| 2026 Frontier Shift | Production Architecture Pattern | Interactive Tool &amp; Blueprint |
-| :--- | :--- | :--- |
-| **01 · Reasoning-Era Inference Economics** (`GPT-5.6 → 6.1`) | Pos 1–6 `Scope × Volatility` KV prefixes, `>15 RPM` key sharding, two-regime PTU math &amp; PAYG spillover | [PTU &amp; TCO Simulator](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu) &middot; [Blueprint 01](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis) |
-| **02 · App-Operating Agents &amp; AG-UI MicroVMs** | Stateless orchestrator + ephemeral **ACA Dynamic Sessions** microVMs + unbuffered **AG-UI SSE** | [Sandbox Pool Builder](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#agent-eval) &middot; [Blueprint 04](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/02-sandboxed-agent-harness) |
-| **03 · Multi-Agent Critic Loops &amp; MCP** | Specialist **Microsoft Agent Framework** graphs gated by independent Self-Review Critics &amp; MCP | [MAF Showcase](https://jluocsa.github.io/enterprise-ai-frontier-studio/showcase/#multi-agent-critic-pipeline) &middot; [30-Min Triage](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#triage) |
-| **04 · Deterministic Eval Contracts + Red-Teaming** | CI acceptance contracts (`ARG001–007`, `PCR001–006`, `DRG001–007`) + multi-turn adversarial safety suites | [Eval Contract Builder](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#agent-eval) &middot; [Eval Blueprint](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/04-deterministic-eval-contracts) |
-| **05 · Unified AI Data Plane &amp; Purview DSPM** | Tri-store grounding (**Fabric IQ / OneLake**, **Foundry IQ**, **Cosmos DiskANN + RRF**) + `≤5m` ACL tombstoning | [AI Data Advisor](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#data-strategy) &middot; [Blueprint 05](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/ai-data-strategy/01-executive-thesis) |
-| **06 · Sovereign AI Gateways &amp; Cold-Cache BCP** | Azure APIM Managed Identity RBAC, `Retry-After` breakers, Data Zone residency &amp; `<15s` Game-Day failover | [APIM Builder](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#apim) &middot; [BCP Surge Advisor](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#bcp) |
+Sample real output from `pcr_lint.py` catching four production KV-cache regressions before PR merge:
 
----
+```text
+$ python docs/public/kits/pcr_lint.py ./src
+src/agent_node.py:6: [PCR003] json.dumps(tool_schema) lacks sort_keys=True; key-order drift breaks Pos 1-4 prefix caching.
+src/agent_node.py:7: [PCR001] prompt_cache_key interpolates high-cardinality identifier (f'agent-{user_id}'); shard by hash(thread_id) % N instead.
+src/agent_node.py:7: [PCR005] prompt_cache_retention is deprecated on GPT-5.6+; use prompt_cache_options={'ttl': '30m'|'12h'}.
+src/agent_node.py:5: [PCR002] Live timestamp/UUID detected near system/developer prompt; keep Pos 1-3 100% static.
 
-## Flagship Platform Walkthrough Film (5:45 · 1080p HD with Studio Voiceover)
+FAILED: 4 scan integrity or prompt-caching readiness issue(s) detected.
+```
 
-<a href="https://jluocsa.github.io/enterprise-ai-frontier-studio/#studio-film" title="Watch the 5:45 Flagship Studio Film with Voiceover & Synchronized Captions">
-  <img src="./docs/public/video/readme-video-card.png" alt="Watch the 5:45 Enterprise AI Frontier Studio Film (1080p HD with Voiceover, Score & Synchronized Captions)" width="100%" />
-</a>
+### Drop-In GitHub Action (`jluocsa/enterprise-ai-frontier-studio@v1`)
 
-> **▶ Watch Online with Sound:** [**Open Interactive Cinema Player (Voiceover + Captions)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#studio-film) &middot; [**Download 1080p MP4**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.mp4) &middot; [**Stream 1080p WebM**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.webm)
-
----
-
-## Drop-In GitHub Action: Run All 4 MIT Release Gates in CI
-
-Use the bundled zero-dependency Python CI gates (`pcr_lint.py`, `agent_release_gate.py`, `bcp_snapshot_gate.py`, `data_readiness_gate.py`) directly in GitHub Actions with inline PR annotations and Markdown job summaries:
+Run `pcr-lint` (`PCR000–PCR006`), `agent-release` (`ARG001–ARG007`), `bcp-snapshot`, or `data-readiness` (`DRG001–DRG007`) directly in GitHub Actions with inline PR annotations and Markdown job summaries:
 
 ```yaml
-- name: Check Azure AI Prompt Caching Readiness (PCR000-PCR006)
+- name: Enforce Azure AI Prompt Caching Readiness (PCR000-PCR006)
   uses: jluocsa/enterprise-ai-frontier-studio@v1
   with:
     gate: pcr-lint
@@ -88,52 +76,82 @@ Use the bundled zero-dependency Python CI gates (`pcr_lint.py`, `agent_release_g
     contract: ./artifacts/data-readiness-contract.json
 ```
 
-Supported `gate` values: `pcr-lint` (default), `agent-release`, `bcp-snapshot`, and `data-readiness`.
+---
+
+## 2026 Microsoft Foundry Architecture Radar
+
+Clear **Adopt / Architect Carefully / Retire** decisions grounded in `[M]` Microsoft Learn specs and production telemetry ([**Open Interactive Radar →**](https://jluocsa.github.io/enterprise-ai-frontier-studio/radar/)):
+
+| Ring | 2026 Production Standard | Legacy 2024–25 Pattern to Retire | Live Simulator &amp; Blueprint |
+| :--- | :--- | :--- | :--- |
+| **ADOPT NOW** | Pos 1–6 KV Prefix Engineering &amp; Two-Regime PTU Sizing (`GPT-5.6 / 6 / 6.1`) | Pos-1 timestamps, unsorted `tools[]` &amp; unsharded `>15 RPM` keys | [PTU Simulator](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu) &middot; [Blueprint 01](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis) |
+| **ADOPT NOW** | Managed-Identity APIM `Retry-After` Spillover &amp; Cold-Cache BCP (`<15s` RTO) | Direct SDK API keys, buffered SSE &amp; untested paper DR runbooks | [APIM &amp; BCP Builders](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#apim) &middot; [Blueprints 02–03](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/apim-gateway/01-executive-thesis) |
+| **ADOPT NOW** | 3-Tier ACA Dynamic Sessions MicroVMs + AG-UI SSE + Foundry IQ Citations | In-process untrusted tool execution inside shared web tiers | [Sandbox Builder](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#agent-eval) &middot; [Blueprint 04](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/02-sandboxed-agent-harness) |
+| **ADOPT NOW** | Tri-Store Grounding (**Fabric IQ · AI Search · Cosmos DiskANN+RRF**) + Purview DSPM | Flat vector dumps of BI tables &amp; 24-hour ACL re-crawl lag | [Data Strategy Advisor](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#data-strategy) &middot; [Blueprint 05](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/ai-data-strategy/01-executive-thesis) |
+| **ADOPT NOW** | Deterministic CI Acceptance Contracts (`ARG001–007`) + Multi-Turn Safety Suites | Flaky LLM-only vibe checks passing clean single-turn prompts | [Eval Builder](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#agent-eval) &middot; [Eval Blueprint](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/04-deterministic-eval-contracts) |
+| **ARCHITECT CAREFULLY** | Privilege-Separated Multi-Agent Critic Loops &amp; Bounded Autonomy | Unrestricted write-access agent swarms without independent critics | [Dual-Agent Governance](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/#autonomous-governance-engine) &middot; [Triage](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#triage) |
 
 ---
 
-## Repository Architecture
+## Full-Stack Architecture &amp; Decision Studio Walkthrough (5:45 · 1080p HD)
+
+<a href="https://jluocsa.github.io/enterprise-ai-frontier-studio/#studio-film" title="Watch the 5:45 Full-Stack Architecture Film with Studio Voiceover & Synchronized Captions">
+  <img src="./docs/public/video/readme-video-card.png" alt="Watch the 5:45 Enterprise AI Frontier Studio Architecture Film (1080p HD with Voiceover, Score & Synchronized Captions)" width="100%" />
+</a>
+
+> **▶ Watch Online with Sound:** [**Open Interactive Cinema Player (Voiceover + Captions)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#studio-film) &middot; [**Download 1080p MP4**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.mp4) &middot; [**Stream 1080p WebM**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.webm)
+
+---
+
+## Five Production Blueprints &amp; 6-Tool Interactive Decision Studio
+
+| Module | Scope | Direct Link |
+| :--- | :--- | :--- |
+| **Blueprint 01 · Prompt Caching &amp; PTU Economics** | 15 chapters + Regulated Ethical-Wall Profile (`GPT-5.6 / 6 / 6.1`, `Pos 1–6`, `>15 RPM` sharding, `C1–C15`) | [Open Blueprint 01](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis) |
+| **Blueprint 02 · Multi-Backend APIM AI Gateway** | 6 chapters (Managed Identity, `Retry-After` spillover, SKU rewrites, unbuffered SSE, FinOps OTel, `G1–G12`) | [Open Blueprint 02](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/apim-gateway/01-executive-thesis) |
+| **Blueprint 03 · Multi-Region Foundry BCP &amp; DR** | 6 chapters (Global/Data-Zone/Regional residency, cold-cache surge math, Cosmos/Search stamps, `B1–B12`) | [Open Blueprint 03](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/multi-region-bcp/01-executive-thesis) |
+| **Blueprint 04 · Sandboxed Agentic RAG &amp; Evals** | 6 chapters (ACA Dynamic Sessions, AG-UI SSE, Foundry IQ MCP, deterministic contracts, `gen_ai.*` OTel, `A1–A12`) | [Open Blueprint 04](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/01-executive-thesis) |
+| **Blueprint 05 · AI Data Strategy &amp; Governance** | 6 chapters (Fabric / OneLake &amp; Fabric IQ, Purview DSPM, `≤5m` ACL tombstoning, Cosmos DiskANN+RRF, `D1–D12`) | [Open Blueprint 05](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/ai-data-strategy/01-executive-thesis) |
+| **6-Tool Interactive Decision Studio** | Zero-backend browser simulators: PTU/TCO, APIM XML, BCP Surge, ACA Sandbox/Eval, Data Strategy &amp; 30-Min Triage | [Launch Studio](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) |
+| **White Papers &amp; 64 Checklists** | Print-ready executive blueprints (`@media print`) + copy-paste PR cutover checklists (`C/G/B/A/D`) | [Open Papers &amp; Kits](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/) |
+
+---
+
+## Repository Architecture &amp; Local Verification
 
 ```text
 enterprise-ai-frontier-studio/
 ├─ docs/
-│  ├─ showcase/                        # Flagship 6-Project Frontier Showcase & Dual-Agent Spotlight
-│  ├─ trends/                          # 2026 Enterprise Frontier AI Trends Radar
-│  ├─ studio/                          # Interactive 6-Tool Browser Decision Studio (zero backend)
-│  ├─ playbooks/                       # 5 Full-Stack Microsoft Foundry Blueprints (39 chapters)
+│  ├─ architectures/                   # 4 Flagship Enterprise Reference Architectures & Dual-Agent Loop
+│  ├─ radar/                           # 2026 Microsoft Foundry Architecture Radar (Adopt / Architect / Retire)
+│  ├─ studio/                          # 6-Tool Interactive Browser Decision Studio (zero backend)
+│  ├─ playbooks/                       # 5 Full-Stack Microsoft Foundry Blueprints (39 chapters + Profile)
 │  ├─ papers/                          # Print-ready Executive White Papers, 7 MIT Kits & 64 Checklists
-│  ├─ .vitepress/theme/components/     # Vue 3 Simulators, Showcase, Trends Radar & Design System
+│  ├─ .vitepress/theme/components/     # Vue 3 Simulators, Architectures, Radar & Design System
 │  └─ public/
-│     ├─ og-card.png                   # 1200x630 LinkedIn / OpenGraph flagship social card
+│     ├─ og-card.png                   # 1200x630 OpenGraph card
 │     ├─ kits/                         # 7 runnable MIT Python, APIM XML & KQL release-gate kits
 │     └─ video/                        # 1080p studio film MP4, WebM, poster PNG & WebVTT captions
 ├─ scripts/
-│  ├─ build-marketing-cards.mjs        # Headless Chromium renderer for OG & studio social cards
-│  ├─ build-intro-video.mjs            # Deterministic 1080p film, neural VO & ambient score builder
+│  ├─ build-marketing-cards.mjs        # Headless Chromium renderer for OG & video studio cards
 │  ├─ check-sanitized.mjs              # Automated confidentiality, GUID & leak verification gate
 │  ├─ check-links.py / check-apim-xml.py / check-studio-*.test.mjs
 │  └─ deploy-gh-pages.mjs              # Verified static site publisher to GitHub Pages
 ├─ action.yml                          # Reusable GitHub Action wrapping all 4 Python MIT gates
-├─ CHANGELOG.md                        # Release history
-├─ CITATION.cff                        # Native GitHub citation metadata
-├─ LICENSE / LICENSE-DOCS              # MIT (code & kits) / CC BY 4.0 (blueprints & papers)
-└─ .github/agents/                     # Dual-agent Author + Read-Only ARB Critic definitions
+├─ CHANGELOG.md / CITATION.cff / LICENSE (MIT) / LICENSE-DOCS (CC BY 4.0)
+└─ .github/agents/                     # Privilege-separated Author + Read-Only ARB Critic specs
 ```
-
-### Local Preview & Verification
 
 ```bash
 npm install
-npm run verify        # Sanitization + Kit CLI tests + Studio unit tests + Build + Links + APIM XML
-npm run docs:dev      # Launch local VitePress preview server
-npm run cards:build   # Re-render 1200x630 OG card & 1920x1080 video studio cards
+npm run verify        # Sanitization + Kit CLI tests + 36 Studio unit tests + Build + Links + APIM XML
+npm run docs:dev      # Launch local VitePress dev server
 ```
 
 ---
 
-## Licensing & Disclaimer
+## Licensing &amp; Disclaimer
 
 - **Code, CLI Release Gates, APIM XML Policies, KQL Workbooks &amp; GitHub Action:** [MIT License](./LICENSE)
 - **Architecture Blueprints, Diagrams &amp; White Papers:** [CC BY 4.0](./LICENSE-DOCS)
-- **Curated By:** [**John Luo**](https://www.linkedin.com/in/jluous/) (`@jluocsa`) — Star this repository to bookmark updates and new frontier showcases.
-- **Disclaimer:** Technical showcase and reference patterns grounded in public [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/) documentation. Personal architectural showcase; not official Microsoft product documentation or contractual SLA guidance.
+- **Disclaimer:** Reference architecture platform grounded in public [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/) documentation. Independent architectural engineering work; not official Microsoft product documentation or contractual SLA guidance.

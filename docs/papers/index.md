@@ -74,13 +74,11 @@ import { withBase } from 'vitepress'
 
 - **[Open Unified Readiness Checklists (`C1–C15`, `G1–G12`, `B1–B12`, `A1–A12`, `D1–D12`) →](/papers/migration-readiness-checklist)** — Copy-ready Markdown templates for `.github/pull_request_template.md` and Azure DevOps release gates.
 
-## 4. Featured Open-Source Frontier Repositories
+## 4. Companion Open-Source Reference Accelerators
 
-Explore all six flagship projects in the interactive **[Frontier Project Showcase →](/showcase/)**:
+Explore how these accelerators fit into full production topologies in **[Flagship Reference Architectures →](/architectures/)**:
 
 - **[`personal-assistant-agent-harness`](https://github.com/jluocsa/personal-assistant-agent-harness):** Reference 3-tier isolated app-operating agent harness (`Frontend + FastAPI Orchestrator + ACA Dynamic Sessions MicroVM + Foundry IQ + Content Understanding` over AG-UI SSE).
-- **[`oss-tracker-agent`](https://github.com/jluocsa/oss-tracker-agent):** Daily multi-agent OSS PR triage pipeline on **Microsoft Agent Framework** & Azure OpenAI (`Analyzer + Gated CI Deep-Dive + Deterministic Executor + Digest Drafter + Self-Review Critic`).
-- **[`oss-status-tracker`](https://github.com/jluocsa/oss-status-tracker):** Dual-mode deterministic `gh`-CLI refresher paired with a declarative **Microsoft Agent Framework** + MCP workflow (`WatcherAgent` + `TrackerAgent`).
-- **[`sentinel-evals`](https://github.com/jluocsa/sentinel-evals):** Clean-room, reproducible multi-turn adversarial LLM safety evaluation harness with PyTorch baselines and HTML diagnostics.
 - **[`agentic-rag-scanner`](https://github.com/jluocsa/agentic-rag-scanner):** Effective-date aware regulatory horizon-scanning agentic RAG pipeline built on **.NET 10** and **Microsoft Agent Framework**.
+- **[`sentinel-evals`](https://github.com/jluocsa/sentinel-evals):** Clean-room, reproducible multi-turn adversarial LLM safety evaluation harness with PyTorch baselines and HTML diagnostics.
 - **[`microsoft/waza`](https://github.com/microsoft/waza):** CLI and evaluation framework for creating, testing, and measuring agent skill quality and trigger/trajectory effectiveness.

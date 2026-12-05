@@ -1,9 +1,9 @@
 {
   "name": "enterprise-ai-frontier-studio",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Enterprise AI Frontier Studio — Flagship Foundry Hub: 6 live frontier AI projects, 2026 Enterprise AI Trends Radar, 5 full-stack Microsoft Foundry blueprints (39 chapters), 6 interactive simulators & 7 MIT release gates.",
+  "description": "Enterprise AI Frontier Studio — Flagship Foundry Hub: Production reference architectures, 2026 Architecture Radar, 5 Microsoft Foundry blueprints (39 chapters), 6 interactive simulators & 7 MIT CI/CD release gates.",
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",

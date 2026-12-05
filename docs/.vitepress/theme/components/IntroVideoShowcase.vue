@@ -102,14 +102,14 @@ defineExpose({ playFromStart })
           <div>
             <span class="ivs-kicker">
               <span class="ivs-rec-dot" aria-hidden="true"></span>
-              <span>FLAGSHIP STUDIO FILM &middot; FULL-STACK EDITION (5:45 &middot; 1080p HD &middot; STUDIO VOICEOVER + SCORE)</span>
+              <span>PLATFORM ARCHITECTURE BRIEFING &middot; FULL-STACK EDITION (5:45 &middot; 1080p HD &middot; STUDIO VOICEOVER + SCORE)</span>
             </span>
-            <h2 class="ivs-title">Executive Full-Stack Platform Walkthrough Film</h2>
+            <h2 class="ivs-title">Full-Stack Architecture &amp; Decision Studio Walkthrough</h2>
             <p class="ivs-sub">
-              5:45, 11-chapter visual briefing across the entire Enterprise AI Frontier Studio&mdash;from GPT-5.6/6/6.1
-              KV prefix caching and two-regime PTU economics through Multi-Backend APIM AI Gateways, Multi-Region BCP,
-              ACA microVM Sandboxed Agentic RAG &amp; Deterministic Evals, AI Data Strategy (Fabric IQ, Purview DSPM &amp;
-              Cosmos DiskANN+RRF), the 6-tool live Decision Studio, 7 MIT release kits, and autonomous dual-agent workflows.
+              5:45, 11-chapter technical walkthrough across Enterprise AI Frontier Studio&mdash;covering GPT-5.6/6/6.1
+              KV prefix caching and two-regime PTU economics, Multi-Backend APIM AI Gateways, Multi-Region BCP &amp;
+              cold-cache failover surges, 3-tier ACA microVM Agentic RAG &amp; deterministic CI evals, Unified AI Data
+              Strategy (Fabric IQ, Purview DSPM &amp; Cosmos DiskANN+RRF), the 6-tool Decision Studio, and 7 MIT release gates.
             </p>
           </div>
 

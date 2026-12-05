@@ -7,7 +7,7 @@ authors:
     website: "https://www.linkedin.com/in/jluous/"
 repository-code: "https://github.com/jluocsa/enterprise-ai-frontier-studio"
 url: "https://jluocsa.github.io/enterprise-ai-frontier-studio/"
-abstract: "Flagship Enterprise AI & Microsoft Foundry showcase uniting 6 live frontier AI projects (AG-UI + ACA microVM harness, Microsoft Agent Framework + MCP multi-agent critics, multi-turn adversarial safety evals, .NET 10 agentic RAG, and autonomous dual-agent loops), a 2026 Enterprise AI Trends Radar, 5 full-stack blueprints (39 chapters), 6 interactive browser simulators, and 7 executable MIT release gates."
+abstract: "Production architecture platform, interactive engineering decision studio, and automated CI/CD release-gate suite for mission-critical Microsoft Foundry & Azure AI workloads — uniting 4 flagship enterprise reference architectures, a 2026 Architecture Radar (Adopt/Architect/Retire), 5 full-stack blueprints (39 chapters), 6 browser-native simulators, and 7 zero-dependency MIT kits."
 keywords:
   - microsoft-foundry
   - azure-ai-foundry
@@ -24,5 +24,5 @@ keywords:
   - cosmos-db
   - finops
 license: MIT
-version: "2.0.0"
+version: "2.1.0"
 date-released: "2026-12-04"
