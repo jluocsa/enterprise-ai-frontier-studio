@@ -7,8 +7,9 @@ All notable platform releases, interactive studio simulators, architecture bluep
 ### Changed — Flagship Enterprise Platform Identity (Phase A)
 
 - **Flagship Enterprise Reference Architectures (`/architectures/`):** Replaced personal portfolio showcase framing with 4 industry-grade Microsoft Foundry production topologies (Regulated Financial & Assurance Ethical Walls, 3-Tier ACA MicroVM Agentic RAG & Evals, Sovereign Multi-Region BCP Failover, and Unified Fabric IQ / Purview DSPM / Cosmos DiskANN+RRF Data Plane) plus the privilege-separated Dual-Agent Governance Loop.
-- **2026 Microsoft Foundry Architecture Radar (`/radar/`):** Upgraded trend guidance into an authoritative **Adopt Now / Architect Carefully / Retire Legacy Pattern** engineering radar backed by `[M]` Microsoft Learn specs, live simulators, and a 6-row legacy deprecation register.
-- **Executable Proof & Authoritative Visuals:** Added verified `pcr_lint.py` CLI output directly in `README.md`, regenerated `og-card.png` (1200×630) and 1080p video studio cards without portfolio/showcase boilerplate, and streamlined navigation to `Overview`, `Architectures`, `2026 Radar`, `Blueprints`, `Decision Studio`, and `Kits & Papers`.
+- **Streamlined Platform Navigation:** Simplified top-level navigation to `Overview`, `Architectures`, `Blueprints`, `Decision Studio`, and `Kits & Papers` (removing the legacy radar route in `6a79c0d`).
+- **Executable Proof & Authoritative Visuals:** Added verified `pcr_lint.py` CLI output directly in `README.md`, regenerated `og-card.png` (1200×630) and 1080p video studio cards without portfolio/showcase boilerplate, updated the 5:45 full-stack walkthrough film to v2.1 (fixing the 11-column progress bar and removing internal CSA Forum copy), and added a dedicated 60–75s LinkedIn marketing trailer pipeline (`npm run video:linkedin`).
+- **Public-Repo Sanitization Hygiene:** Moved all private customer, stakeholder, internal-org, and invention-disclosure denylist entries out of committed `scripts/check-sanitized.mjs` into the gitignored `.sanitize-local.txt` loader.
 
 ## [2.0.0] - 2026-12-04
 

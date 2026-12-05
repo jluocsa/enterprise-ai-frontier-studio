@@ -115,6 +115,20 @@ defineExpose({ playFromStart })
 
           <div class="ivs-actions">
             <a
+              class="ms-btn ms-btn-primary ivs-dl-btn"
+              :href="withBase('/video/enterprise-ai-frontier-studio-linkedin.mp4')"
+              download="enterprise-ai-frontier-studio-linkedin.mp4"
+              @click="trackVideoEvent('hub-video-download-linkedin-mp4', 'LinkedIn 1:12 Showcase Trailer Downloaded')"
+            >
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M8.75 1.75a.75.75 0 0 0-1.5 0v6.69L4.97 6.16a.75.75 0 0 0-1.06 1.06l3.56 3.56a.75.75 0 0 0 1.06 0l3.56-3.56a.75.75 0 1 0-1.06-1.06L8.75 8.44V1.75ZM2.5 11.75a.75.75 0 0 0-1.5 0v1.5A1.75 1.75 0 0 0 2.75 15h10.5A1.75 1.75 0 0 0 15 13.25v-1.5a.75.75 0 0 0-1.5 0v1.5a.25.25 0 0 1-.25.25H2.75a.25.25 0 0 1-.25-.25v-1.5Z"
+                />
+              </svg>
+              <span>Download 1:12 LinkedIn Trailer (MP4)</span>
+            </a>
+            <a
               class="ms-btn ms-btn-secondary ivs-dl-btn"
               :href="withBase('/video/enterprise-ai-frontier-studio-intro.mp4')"
               download="enterprise-ai-frontier-studio-intro.mp4"
@@ -126,7 +140,7 @@ defineExpose({ playFromStart })
                   d="M8.75 1.75a.75.75 0 0 0-1.5 0v6.69L4.97 6.16a.75.75 0 0 0-1.06 1.06l3.56 3.56a.75.75 0 0 0 1.06 0l3.56-3.56a.75.75 0 1 0-1.06-1.06L8.75 8.44V1.75ZM2.5 11.75a.75.75 0 0 0-1.5 0v1.5A1.75 1.75 0 0 0 2.75 15h10.5A1.75 1.75 0 0 0 15 13.25v-1.5a.75.75 0 0 0-1.5 0v1.5a.25.25 0 0 1-.25.25H2.75a.25.25 0 0 1-.25-.25v-1.5Z"
                 />
               </svg>
-              <span>Download 1080p MP4 (Keynote / Briefing)</span>
+              <span>Download 5:45 Full Film (MP4)</span>
             </a>
           </div>
         </div>

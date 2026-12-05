@@ -31,11 +31,10 @@ const BUILD_DIR = path.join(ROOT, 'cache', 'video-build')
 const PUBLIC_VIDEO_DIR = path.join(ROOT, 'docs', 'public', 'video')
 const STAGE_HTML = path.join(__dirname, 'video-studio', 'stage.html')
 const AUDIO_SCRIPT = path.join(__dirname, 'video-studio', 'synthesize-audio.py')
-const CARD_SCRIPT = path.join(__dirname, 'video-studio', 'make-readme-card.py')
+const CARDS_SCRIPT = path.join(__dirname, 'build-marketing-cards.mjs')
 
 const OUT_MP4 = path.join(PUBLIC_VIDEO_DIR, 'enterprise-ai-frontier-studio-intro.mp4')
 const OUT_WEBM = path.join(PUBLIC_VIDEO_DIR, 'enterprise-ai-frontier-studio-intro.webm')
-const OUT_POSTER = path.join(PUBLIC_VIDEO_DIR, 'enterprise-ai-frontier-studio-intro-poster.png')
 
 const FPS = Number(process.env.VIDEO_FPS || 30)
 const DSF = Number(process.env.VIDEO_DSF || 1)
@@ -250,19 +249,6 @@ async function captureKeyframesAndPoster(browserBin, timeline) {
       fs.writeFileSync(outFile, Buffer.from(shot.data, 'base64'))
       console.log(`   ✓ ${path.basename(outFile)} @ t=${sampleT}s`)
     }
-
-    // Poster frame from Scene 02 full reveal (Hub v2.0 + all 4 KPIs visible)
-    const posterT = Number((timeline.scenes[1].start + (timeline.scenes[1].end - timeline.scenes[1].start) * 0.96).toFixed(2))
-    await cdp.send('Emulation.setDeviceMetricsOverride', {
-      width: 1920,
-      height: 1080,
-      deviceScaleFactor: 1,
-      mobile: false,
-    })
-    await cdp.send('Runtime.evaluate', { expression: `window.renderAt(${posterT});` })
-    const posterShot = await cdp.send('Page.captureScreenshot', { format: 'png' })
-    fs.writeFileSync(OUT_POSTER, Buffer.from(posterShot.data, 'base64'))
-    console.log(`✅ Poster saved: ${OUT_POSTER}`)
   } finally {
     await cdp.close()
   }
@@ -371,11 +357,10 @@ async function main() {
   const timeline = JSON.parse(fs.readFileSync(timelinePath, 'utf8'))
 
   await captureKeyframesAndPoster(browserBin, timeline)
-  execFileSync(pyResolved.cmd, [...pyResolved.prefixArgs, CARD_SCRIPT], {
+  execFileSync(process.execPath, [CARDS_SCRIPT], {
     cwd: ROOT,
     stdio: 'inherit',
     windowsHide: true,
-    env: { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' },
   })
   if (keyframesOnly) return
 

@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1" />
+<title>Enterprise AI Frontier Studio v2.1 — LinkedIn Showcase Trailer Stage</title>
+<style>
+  :root {
+    --font-sans: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+    --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+    --bg-deep: #040a15;
+    --bg-card: rgba(11, 22, 41, 0.88);
+    --border-subtle: rgba(148, 163, 184, 0.22);
+    --txt-primary: #f8fafc;
+    --txt-secondary: #cbd5e1;
+    --txt-muted: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg-deep);
+    color: var(--txt-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    user-select: none;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 18%, #0d2444 0%, #061122 58%, #030812 100%);
+  }
+
+  #bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 0;
+  }
+
+  .blueprint-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 88% 78% at 50% 42%, #000 42%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 42%, #000 42%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .top-ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    z-index: 40;
+    background: linear-gradient(90deg, #0078d4 0%, #00b7c3 50%, #8b5cf6 100%);
+  }
+
+  .top-bar {
+    position: absolute;
+    top: 26px;
+    left: 72px;
+    right: 72px;
+    height: 48px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0078d4 0%, #00b7c3 62%, #7c3aed 100%);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 24px rgba(0, 183, 195, 0.42);
+  }
+
+  .brand-text {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: #e2e8f0;
+  }
+
+  .brand-text span { color: #38bdf8; }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chapter-pill {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(12, 26, 48, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+  }
+
+  .edition-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(20, 184, 166, 0.16);
+    border: 1px solid rgba(45, 212, 191, 0.44);
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    color: #5eead4;
+  }
+
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 12px #10b981;
+  }
+
+  /* Leave generous lower safe zone (bottom: 136px) so burned-in mobile captions NEVER overlap scene content */
+  .scene {
+    position: absolute;
+    top: 92px;
+    left: 72px;
+    right: 72px;
+    bottom: 142px;
+    z-index: 12;
+    opacity: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(0, 120, 212, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #7dd3fc;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .h-hero {
+    font-size: 74px;
+    font-weight: 850;
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+    color: #ffffff;
+  }
+
+  .h-section {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.09;
+    letter-spacing: -0.028em;
+    color: #ffffff;
+  }
+
+  .grad-text {
+    background: linear-gradient(92deg, #38bdf8 0%, #2dd4bf 52%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .grad-danger {
+    background: linear-gradient(92deg, #fb7185 0%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(16px);
+  }
+
+  /* ==================== SCENE 01: HOOK ==================== */
+  .hook-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 38px;
+  }
+
+  .hook-card {
+    padding: 28px 26px 26px;
+    border-top: 5px solid #ef4444;
+  }
+
+  .hook-card.amber { border-top-color: #f59e0b; }
+  .hook-card.violet { border-top-color: #a78bfa; }
+
+  .hook-num {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fca5a5;
+    margin-bottom: 12px;
+  }
+
+  .hook-card.amber .hook-num { color: #fcd34d; }
+  .hook-card.violet .hook-num { color: #ddd6fe; }
+
+  .hook-stat {
+    font-size: 48px;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    color: #f87171;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .hook-card.amber .hook-stat { color: #fbbf24; }
+  .hook-card.violet .hook-stat { color: #c4b5fd; }
+
+  .hook-title {
+    font-size: 24px;
+    font-weight: 780;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .hook-sub {
+    font-size: 17px;
+    line-height: 1.4;
+    color: #cbd5e1;
+  }
+
+  /* ==================== SCENE 02: PLATFORM REVEAL ==================== */
+  .p2-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 26px;
+  }
+
+  .p2-kpi {
+    padding: 24px 26px;
+    border-top: 4px solid #38bdf8;
+  }
+
+  .p2-kpi:nth-child(2) { border-top-color: #2dd4bf; }
+  .p2-kpi:nth-child(3) { border-top-color: #f59e0b; }
+  .p2-kpi:nth-child(4) { border-top-color: #a78bfa; }
+
+  .p2-kpi-val {
+    font-size: 48px;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    color: #38bdf8;
+    line-height: 1.05;
+  }
+
+  .p2-kpi:nth-child(2) .p2-kpi-val { color: #2dd4bf; }
+  .p2-kpi:nth-child(3) .p2-kpi-val { color: #fbbf24; }
+  .p2-kpi:nth-child(4) .p2-kpi-val { color: #c4b5fd; }
+
+  .p2-kpi-lbl {
+    font-size: 21px;
+    font-weight: 750;
+    color: #ffffff;
+    margin-top: 6px;
+  }
+
+  .p2-kpi-sub {
+    font-size: 15.5px;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+
+  .p2-layers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .p2-layer {
+    padding: 22px 20px;
+    border-top: 4px solid #38bdf8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 186px;
+  }
+
+  .p2-layer:nth-child(2) { border-top-color: #a78bfa; }
+  .p2-layer:nth-child(3) { border-top-color: #2dd4bf; }
+  .p2-layer:nth-child(4) { border-top-color: #fbbf24; }
+  .p2-layer:nth-child(5) { border-top-color: #34d399; }
+
+  .p2-lk {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    color: #38bdf8;
+    margin-bottom: 8px;
+  }
+
+  .p2-layer:nth-child(2) .p2-lk { color: #c4b5fd; }
+  .p2-layer:nth-child(3) .p2-lk { color: #2dd4bf; }
+  .p2-layer:nth-child(4) .p2-lk { color: #fbbf24; }
+  .p2-layer:nth-child(5) .p2-lk { color: #34d399; }
+
+  .p2-lt {
+    font-size: 22px;
+    font-weight: 780;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .p2-ld {
+    font-size: 15.5px;
+    line-height: 1.38;
+    color: #cbd5e1;
+  }
+
+  /* ==================== SCENE 03: REAL DECISION STUDIO SHOWCASE ==================== */
+  .s3-wrap {
+    display: grid;
+    grid-template-columns: 1.38fr 0.62fr;
+    gap: 26px;
+    margin-top: 20px;
+    height: 676px;
+    align-items: stretch;
+  }
+
+  .browser-frame {
+    border-radius: 18px;
+    background: #081223;
+    border: 1.5px solid rgba(56, 189, 248, 0.42);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62), 0 0 42px rgba(0, 120, 212, 0.22);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .browser-top {
+    height: 46px;
+    padding: 0 20px;
+    background: rgba(6, 14, 28, 0.96);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .b-dots { display: flex; gap: 8px; }
+  .b-dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+
+  .b-url {
+    padding: 5px 22px;
+    border-radius: 999px;
+    background: rgba(15, 29, 52, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.30);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: #7dd3fc;
+  }
+
+  .b-tag {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #5eead4;
+  }
+
+  .browser-viewport {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #0b1220;
+  }
+
+  .studio-shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    opacity: 0;
+    transform-origin: center top;
+  }
+
+  .s3-side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    justify-content: center;
+  }
+
+  .s3-stat-card {
+    padding: 22px 24px;
+    border-left: 5px solid #2dd4bf;
+  }
+
+  .s3-stat-card.danger { border-left-color: #ef4444; }
+  .s3-stat-card.blue { border-left-color: #38bdf8; }
+  .s3-stat-card.violet { border-left-color: #a78bfa; }
+
+  .s3-sk {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #5eead4;
+    text-transform: uppercase;
+  }
+
+  .s3-stat-card.danger .s3-sk { color: #fca5a5; }
+  .s3-stat-card.blue .s3-sk { color: #7dd3fc; }
+  .s3-stat-card.violet .s3-sk { color: #ddd6fe; }
+
+  .s3-sv {
+    font-size: 42px;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin: 4px 0;
+    line-height: 1.08;
+  }
+
+  .s3-sd {
+    font-size: 16.5px;
+    line-height: 1.38;
+    color: #cbd5e1;
+  }
+
+  /* ==================== SCENE 04: REAL TERMINAL + GITHUB ACTION ==================== */
+  .s4-grid {
+    display: grid;
+    grid-template-columns: 1.24fr 0.76fr;
+    gap: 24px;
+    margin-top: 22px;
+    height: 650px;
+  }
+
+  .term-box {
+    border-radius: 18px;
+    background: #060d19;
+    border: 1.5px solid rgba(56, 189, 248, 0.38);
+    box-shadow: 0 26px 68px rgba(0, 0, 0, 0.58);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .term-head {
+    height: 46px;
+    padding: 0 20px;
+    background: rgba(15, 28, 49, 0.94);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .term-title {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #93c5fd;
+  }
+
+  .term-body {
+    padding: 26px 28px;
+    font-family: var(--font-mono);
+    font-size: 18.5px;
+    line-height: 1.62;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .t-cmd { color: #38bdf8; font-weight: 700; font-size: 20px; }
+  .t-line { opacity: 0; }
+  .t-code { color: #fbbf24; font-weight: 800; }
+  .t-file { color: #94a3b8; }
+  .t-fail {
+    margin-top: 8px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #fecaca;
+    font-weight: 800;
+    font-size: 19px;
+    opacity: 0;
+  }
+
+  .s4-right {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    justify-content: space-between;
+  }
+
+  .gates-strip {
+    padding: 18px 22px;
+    border-left: 4px solid #38bdf8;
+  }
+
+  .gates-strip strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .gates-strip span {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: #7dd3fc;
+  }
+
+  .action-card {
+    padding: 24px 26px;
+    border-top: 4px solid #a78bfa;
+  }
+
+  .action-yaml {
+    margin-top: 12px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: rgba(4, 10, 21, 0.9);
+    border: 1px solid rgba(167, 139, 250, 0.30);
+    font-family: var(--font-mono);
+    font-size: 16.5px;
+    line-height: 1.56;
+    color: #e2e8f0;
+  }
+
+  .y-k { color: #7dd3fc; }
+  .y-v { color: #5eead4; font-weight: 700; }
+  .y-c { color: #94a3b8; }
+
+  .kit-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .kit-pill {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(11, 24, 44, 0.92);
+    border: 1px solid rgba(45, 212, 191, 0.32);
+  }
+
+  .kit-pill strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 15.5px;
+    color: #5eead4;
+    margin-bottom: 4px;
+  }
+
+  .kit-pill span {
+    font-size: 14.5px;
+    color: #cbd5e1;
+  }
+
+  /* ==================== SCENE 05: CTA ==================== */
+  .s5-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .s5-pillars {
+    display: flex;
+    gap: 22px;
+    margin-top: 32px;
+    justify-content: center;
+  }
+
+  .s5-pillar {
+    padding: 18px 32px;
+    border-radius: 16px;
+    background: rgba(12, 26, 48, 0.90);
+    border: 1.5px solid rgba(56, 189, 248, 0.44);
+    font-size: 32px;
+    font-weight: 850;
+    color: #ffffff;
+  }
+
+  .s5-pillar.teal { border-color: rgba(45, 212, 191, 0.55); color: #5eead4; }
+  .s5-pillar.violet {
+    border-color: rgba(167, 139, 250, 0.55);
+    background: linear-gradient(90deg, rgba(0, 120, 212, 0.30), rgba(139, 92, 246, 0.28));
+  }
+
+  .s5-badges {
+    display: flex;
+    gap: 16px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .s5-badge {
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(15, 29, 52, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.30);
+    font-size: 18px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .s5-url-box {
+    margin-top: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 42px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(0, 120, 212, 0.36), rgba(0, 183, 195, 0.30));
+    border: 2px solid rgba(56, 189, 248, 0.78);
+    box-shadow: 0 0 54px rgba(0, 183, 195, 0.38);
+  }
+
+  .s5-url-box span {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+    color: #bae6fd;
+  }
+
+  .s5-url-box code {
+    font-family: var(--font-mono);
+    font-size: 27px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  /* ==================== BURNED-IN MOBILE-FIRST CAPTIONS ==================== */
+  .caption-dock {
+    position: absolute;
+    left: 110px;
+    right: 110px;
+    bottom: 42px;
+    z-index: 35;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  #caption-pill {
+    max-width: 1460px;
+    padding: 14px 30px;
+    border-radius: 14px;
+    background: rgba(3, 9, 20, 0.90);
+    border: 1.5px solid rgba(56, 189, 248, 0.42);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    text-align: center;
+    opacity: 0;
+  }
+
+  /* ==================== 5-SEGMENT PROGRESS BAR ==================== */
+  .bottom-bar {
+    position: absolute;
+    left: 72px;
+    right: 72px;
+    bottom: 16px;
+    z-index: 30;
+  }
+
+  .seg-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    height: 6px;
+  }
+
+  .seg-track {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .seg-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0078d4, #38bdf8, #2dd4bf);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg-canvas" width="1920" height="1080"></canvas>
+  <div class="blueprint-grid"></div>
+  <div class="top-ribbon"></div>
+
+  <header class="top-bar">
+    <div class="brand-lockup">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="#fff" stroke-width="2" />
+          <circle cx="12" cy="12" r="3.5" fill="#fff" />
+        </svg>
+      </div>
+      <div class="brand-text">ENTERPRISE AI FRONTIER STUDIO &middot; <span>FLAGSHIP FOUNDRY HUB</span></div>
+    </div>
+    <div class="top-right">
+      <div id="chapter-indicator" class="chapter-pill">01 / 05 &middot; THE PRODUCTION CLIFF</div>
+      <div class="edition-badge">
+        <span class="live-dot"></span>
+        <span>OPEN SOURCE &middot; V2.1</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SCENE 01: HOOK ==================== -->
+  <section id="scene-0" class="scene">
+    <div id="s0-eyebrow" class="eyebrow">MICROSOFT FOUNDRY &amp; AZURE AI &middot; PRODUCTION ARCHITECTURE</div>
+    <h1 class="h-hero">
+      <span id="s0-h1" style="display:block;">Enterprise AI Prototypes Are Easy.</span>
+      <span id="s0-h2" class="grad-danger" style="display:block;">Production Cutover Is Where They Break.</span>
+    </h1>
+
+    <div class="hook-grid">
+      <div id="s0-c0" class="glass-card hook-card">
+        <div class="hook-num">FAILURE MODE 01</div>
+        <div class="hook-stat">2.56&times;</div>
+        <div class="hook-title">PTU Capacity Spike</div>
+        <p class="hook-sub">Silent KV prefix misses jump GPT-5.6 / 6 demand from 170 to 435 PTUs.</p>
+      </div>
+      <div id="s0-c1" class="glass-card hook-card">
+        <div class="hook-num">FAILURE MODE 02</div>
+        <div class="hook-stat">HTTP 429</div>
+        <div class="hook-title">Gateway Storms</div>
+        <p class="hook-sub">Direct SDK calls saturate PTU-M pools and stall buffered SSE streams.</p>
+      </div>
+      <div id="s0-c2" class="glass-card hook-card amber">
+        <div class="hook-num">FAILURE MODE 03</div>
+        <div class="hook-stat">0% Hit</div>
+        <div class="hook-title">Cold-Cache Failover</div>
+        <p class="hook-sub">Secondary DR stamps surge 2&times;+ TPM during 15-minute regional cutovers.</p>
+      </div>
+      <div id="s0-c3" class="glass-card hook-card violet">
+        <div class="hook-num">FAILURE MODE 04</div>
+        <div class="hook-stat">Unguarded</div>
+        <div class="hook-title">Agents &amp; Data Drift</div>
+        <p class="hook-sub">Shared-process tools, stale ACL crawlers, and flaky LLM-only CI gates.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 02: PLATFORM REVEAL ==================== -->
+  <section id="scene-1" class="scene">
+    <div id="s1-eyebrow" class="eyebrow">INTRODUCING ENTERPRISE AI FRONTIER STUDIO &middot; V2.1</div>
+    <h2 id="s1-title" class="h-section">
+      One Open-Source Platform for <span class="grad-text">Full-Stack Microsoft Foundry</span>
+    </h2>
+
+    <div class="p2-kpis">
+      <div id="s1-k0" class="glass-card p2-kpi">
+        <div class="p2-kpi-val">5 Blueprints</div>
+        <div class="p2-kpi-lbl">39 Deep-Dive Chapters</div>
+        <div class="p2-kpi-sub">Evidence-tagged to Microsoft Learn</div>
+      </div>
+      <div id="s1-k1" class="glass-card p2-kpi">
+        <div class="p2-kpi-val">6 Simulators</div>
+        <div class="p2-kpi-lbl">Browser-Native Studio</div>
+        <div class="p2-kpi-sub">Zero backend &middot; Zero telemetry</div>
+      </div>
+      <div id="s1-k2" class="glass-card p2-kpi">
+        <div class="p2-kpi-val">4 Topologies</div>
+        <div class="p2-kpi-lbl">Flagship Architectures</div>
+        <div class="p2-kpi-sub">Regulated, Agentic, BCP &amp; Data</div>
+      </div>
+      <div id="s1-k3" class="glass-card p2-kpi">
+        <div class="p2-kpi-val">64 CI Gates</div>
+        <div class="p2-kpi-lbl">7 MIT Kits + Action @v1</div>
+        <div class="p2-kpi-sub">Python CLIs, APIM XML &amp; KQL</div>
+      </div>
+    </div>
+
+    <div class="p2-layers">
+      <div id="s1-l0" class="glass-card p2-layer">
+        <div>
+          <div class="p2-lk">LAYER 01 &middot; ECONOMICS</div>
+          <div class="p2-lt">KV Caching &amp; PTU</div>
+          <div class="p2-ld">Pos 1–6 ordering, &gt;15 RPM sharding &amp; 71% TCO cut.</div>
+        </div>
+      </div>
+      <div id="s1-l1" class="glass-card p2-layer">
+        <div>
+          <div class="p2-lk">LAYER 02 &middot; GATEWAY</div>
+          <div class="p2-lt">APIM AI Gateway</div>
+          <div class="p2-ld">Retry-After 429 spillover, SSE &amp; FinOps OTel.</div>
+        </div>
+      </div>
+      <div id="s1-l2" class="glass-card p2-layer">
+        <div>
+          <div class="p2-lk">LAYER 03 &middot; BCP</div>
+          <div class="p2-lt">Multi-Region DR</div>
+          <div class="p2-ld">Data Zone residency &amp; &lt;15s failover RTO.</div>
+        </div>
+      </div>
+      <div id="s1-l3" class="glass-card p2-layer">
+        <div>
+          <div class="p2-lk">LAYER 04 &middot; AGENTS</div>
+          <div class="p2-lt">ACA MicroVMs</div>
+          <div class="p2-ld">Sandboxed sessions, Foundry IQ &amp; ARG001–007.</div>
+        </div>
+      </div>
+      <div id="s1-l4" class="glass-card p2-layer">
+        <div>
+          <div class="p2-lk">LAYER 05 &middot; DATA PLANE</div>
+          <div class="p2-lt">Fabric &middot; Purview</div>
+          <div class="p2-ld">Fabric IQ, &le;5m ACL SLA &amp; Cosmos DiskANN+RRF.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 03: REAL DECISION STUDIO SHOWCASE ==================== -->
+  <section id="scene-2" class="scene">
+    <div id="s2-eyebrow" class="eyebrow">LIVE PRODUCT FOOTAGE &middot; ZERO-BACKEND DECISION STUDIO</div>
+    <h2 id="s2-title" class="h-section">
+      Simulate <span class="grad-text">PTU Economics, APIM XML &amp; AI Data Strategy</span> Live
+    </h2>
+
+    <div class="s3-wrap">
+      <div id="s2-browser" class="browser-frame">
+        <div class="browser-top">
+          <div class="b-dots">
+            <i style="background:#ef4444"></i>
+            <i style="background:#f59e0b"></i>
+            <i style="background:#10b981"></i>
+          </div>
+          <div id="s2-url" class="b-url">jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu</div>
+          <div id="s2-mode" class="b-tag">LIVE VUE 3 CALCULATOR</div>
+        </div>
+        <div class="browser-viewport">
+          <img id="shot-ptu-80" class="studio-shot" alt="Live PTU Calculator at 80% Cache Hit" />
+          <img id="shot-ptu-0" class="studio-shot" alt="Live PTU Calculator at 0% Cache Hit" />
+          <img id="shot-apim" class="studio-shot" alt="Live APIM XML Policy Builder" />
+          <img id="shot-data" class="studio-shot" alt="Live AI Data Strategy Advisor" />
+        </div>
+      </div>
+
+      <div class="s3-side">
+        <div id="s2-stat0" class="glass-card s3-stat-card">
+          <div class="s3-sk">TUNED &middot; 80% PREFIX HIT</div>
+          <div class="s3-sv">170 PTUs</div>
+          <div class="s3-sd">Saves 265 PTUs &amp; ~68–71% seasonal TCO with APIM PAYG spillover.</div>
+        </div>
+        <div id="s2-stat1" class="glass-card s3-stat-card danger">
+          <div class="s3-sk">UN-TUNED &middot; 0% PREFIX HIT</div>
+          <div class="s3-sv">435 PTUs</div>
+          <div class="s3-sd">2.56&times; capacity spike from a single un-sorted schema or timestamp.</div>
+        </div>
+        <div id="s2-stat2" class="glass-card s3-stat-card blue">
+          <div class="s3-sk">1-CLICK PRODUCTION EXPORTS</div>
+          <div class="s3-sv">XML + JSON</div>
+          <div class="s3-sd">Body-safe APIM 429 spillover XML, BCP surge plans &amp; Data contracts.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 04: REAL EXECUTABLE CI GATES ==================== -->
+  <section id="scene-3" class="scene">
+    <div id="s3-eyebrow" class="eyebrow">EXECUTABLE ENGINEERING PROOF &middot; 7 MIT KITS + GITHUB ACTION @V1</div>
+    <h2 id="s3-title" class="h-section">
+      Enforce Every Rule Automatically <span class="grad-text">Before PR Merge</span>
+    </h2>
+
+    <div class="s4-grid">
+      <div id="s3-term" class="term-box">
+        <div class="term-head">
+          <div class="b-dots">
+            <i style="background:#ef4444"></i>
+            <i style="background:#f59e0b"></i>
+            <i style="background:#10b981"></i>
+          </div>
+          <div class="term-title">bash &mdash; pcr_lint.py (zero-dependency MIT CLI)</div>
+          <div class="b-tag">REAL CLI OUTPUT</div>
+        </div>
+        <div class="term-body">
+          <div id="t-cmd" class="t-cmd">$ python docs/public/kits/pcr_lint.py ./src</div>
+          <div id="t-l0" class="t-line"><span class="t-file">src/agent_node.py:6:</span> <span class="t-code">[PCR003]</span> json.dumps(tool_schema) lacks sort_keys=True; key drift breaks Pos 1–4 caching.</div>
+          <div id="t-l1" class="t-line"><span class="t-file">src/agent_node.py:7:</span> <span class="t-code">[PCR001]</span> prompt_cache_key interpolates user_id; shard by hash(thread_id) % N instead.</div>
+          <div id="t-l2" class="t-line"><span class="t-file">src/agent_node.py:7:</span> <span class="t-code">[PCR005]</span> prompt_cache_retention deprecated on GPT-5.6+; use prompt_cache_options.</div>
+          <div id="t-l3" class="t-line"><span class="t-file">src/agent_node.py:5:</span> <span class="t-code">[PCR002]</span> Live timestamp near system prompt; keep Pos 1–3 100% static.</div>
+          <div id="t-fail" class="t-fail">FAILED (exit 1): 4 prompt-caching regressions blocked in CI.</div>
+        </div>
+      </div>
+
+      <div class="s4-right">
+        <div id="s3-action" class="glass-card action-card">
+          <div class="s3-sk" style="color:#c4b5fd;">DROP-IN GITHUB ACTION</div>
+          <div class="action-yaml">
+            <div><span class="y-c"># Run in any PR workflow</span></div>
+            <div>- <span class="y-k">uses:</span> <span class="y-v">jluocsa/enterprise-ai-frontier-studio@v1</span></div>
+            <div>  <span class="y-k">with:</span></div>
+            <div>    <span class="y-k">gate:</span> <span class="y-v">pcr-lint</span> <span class="y-c"># | agent-release | bcp | data</span></div>
+            <div>    <span class="y-k">paths:</span> <span class="y-v">./src</span></div>
+          </div>
+        </div>
+
+        <div id="s3-gates" class="glass-card gates-strip">
+          <strong>64 Automated Cutover &amp; PR Release Controls</strong>
+          <span>C1–C15 &middot; G1–G12 &middot; B1–B12 &middot; A1–A12 &middot; D1–D12</span>
+        </div>
+
+        <div class="kit-pills">
+          <div id="s3-k0" class="kit-pill">
+            <strong>pcr_lint.py</strong>
+            <span>PCR000–006 AST cache linter</span>
+          </div>
+          <div id="s3-k1" class="kit-pill">
+            <strong>agent_release_gate.py</strong>
+            <span>ARG001–007 trace contracts</span>
+          </div>
+          <div id="s3-k2" class="kit-pill">
+            <strong>data_readiness_gate.py</strong>
+            <span>DRG001–007 Purview &amp; ACLs</span>
+          </div>
+          <div id="s3-k3" class="kit-pill">
+            <strong>APIM XML + 3 KQL</strong>
+            <span>429 spillover &amp; OTel gates</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 05: CTA ==================== -->
+  <section id="scene-4" class="scene s5-center">
+    <div id="s4-eyebrow" class="eyebrow" style="align-self:center;">OPEN SOURCE &middot; PRODUCTION-READY MICROSOFT FOUNDRY</div>
+    <h1 id="s4-h1" class="h-hero" style="font-size:66px;max-width:1600px;">
+      Enterprise AI Frontier Studio <span class="grad-text">v2.1</span>
+    </h1>
+
+    <div class="s5-pillars">
+      <div id="s4-p0" class="s5-pillar">Ship Predictable AI.</div>
+      <div id="s4-p1" class="s5-pillar teal">Cut TCO 71%.</div>
+      <div id="s4-p2" class="s5-pillar violet">Enforce Every Gate.</div>
+    </div>
+
+    <div id="s4-badges" class="s5-badges">
+      <span class="s5-badge">MIT + CC BY 4.0</span>
+      <span class="s5-badge">6 Live Browser Simulators</span>
+      <span class="s5-badge">5 Blueprints &middot; 39 Chapters</span>
+      <span class="s5-badge">Full 5:45 Deep-Dive Film Inside</span>
+    </div>
+
+    <div id="s4-url" class="s5-url-box">
+      <span>EXPLORE LIVE</span>
+      <code>jluocsa.github.io/enterprise-ai-frontier-studio</code>
+    </div>
+  </section>
+
+  <!-- ==================== BURNED-IN MOBILE-FIRST CAPTIONS ==================== -->
+  <div class="caption-dock">
+    <div id="caption-pill"></div>
+  </div>
+
+  <!-- ==================== 5-SEGMENT PROGRESS BAR ==================== -->
+  <footer class="bottom-bar">
+    <div class="seg-bar">
+      <div class="seg-track"><div id="seg-0" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-1" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-2" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-3" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-4" class="seg-fill"></div></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  window.TIMELINE = { totalDuration: 70, scenes: [], cues: [] };
+  window.ASSETS = {};
+
+  window.initStage = function (timeline, assets) {
+    if (timeline) window.TIMELINE = timeline;
+    if (assets) {
+      window.ASSETS = assets;
+      const map = {
+        'shot-ptu-80': assets.ptu80,
+        'shot-ptu-0': assets.ptu0,
+        'shot-apim': assets.apim,
+        'shot-data': assets.data,
+      };
+      for (const [id, src] of Object.entries(map)) {
+        const img = document.getElementById(id);
+        if (img && src) img.src = src;
+      }
+    }
+  };
+
+  const CHAPTER_LABELS = [
+    "01 / 05 · THE PRODUCTION CLIFF",
+    "02 / 05 · ENTERPRISE AI FRONTIER STUDIO V2.1",
+    "03 / 05 · LIVE BROWSER DECISION STUDIO",
+    "04 / 05 · EXECUTABLE MIT CI GATES",
+    "05 / 05 · OPEN SOURCE · EXPLORE LIVE"
+  ];
+
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function easeOutCubic(x) { const c = clamp(x, 0, 1); return 1 - Math.pow(1 - c, 3); }
+  function easeOutBack(x) {
+    const c = clamp(x, 0, 1);
+    const c1 = 1.45, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+  }
+  function enterProgress(t, tStart, dur = 0.50) { return easeOutCubic((t - tStart) / dur); }
+
+  function applyReveal(el, p, dy = 24, scaleFrom = 0.96) {
+    if (!el) return;
+    const c = clamp(p, 0, 1);
+    const y = (1 - c) * dy;
+    const s = scaleFrom + (1 - scaleFrom) * c;
+    el.style.opacity = c.toFixed(4);
+    el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+  }
+
+  function highlightCard(el, strength, rgb = "56, 189, 248") {
+    if (!el) return;
+    const a = clamp(strength, 0, 1);
+    el.style.boxShadow = a > 0.05
+      ? `0 22px 54px rgba(0,0,0,0.52), 0 0 ${(34 * a).toFixed(1)}px rgba(${rgb}, ${(0.48 * a).toFixed(3)})`
+      : `0 22px 54px rgba(0,0,0,0.46)`;
+  }
+
+  const canvas = document.getElementById("bg-canvas");
+  const ctx = canvas.getContext("2d");
+  const NODES = Array.from({ length: 30 }, (_, i) => ({
+    x0: ((i * 211 + 79) % 1920),
+    y0: ((i * 277 + 113) % 1080),
+    vx: ((i % 2 === 0 ? 1 : -1) * (14 + (i % 6) * 4)),
+    vy: ((i % 3 === 0 ? -1 : 1) * (9 + (i % 5) * 3)),
+    r: 1.8 + (i % 4) * 0.75
+  }));
+
+  function drawBackground(t, activeIdx) {
+    ctx.clearRect(0, 0, 1920, 1080);
+    const palettes = [
+      ["rgba(239, 68, 68, 0.16)", "rgba(245, 158, 11, 0.15)"],
+      ["rgba(0, 120, 212, 0.25)", "rgba(0, 183, 195, 0.20)"],
+      ["rgba(0, 120, 212, 0.22)", "rgba(45, 212, 191, 0.20)"],
+      ["rgba(139, 92, 246, 0.22)", "rgba(56, 189, 248, 0.20)"],
+      ["rgba(0, 120, 212, 0.28)", "rgba(45, 212, 191, 0.24)"]
+    ];
+    const pal = palettes[clamp(activeIdx, 0, palettes.length - 1)];
+
+    const gx1 = 500 + Math.sin(t * 0.28) * 190;
+    const gy1 = 270 + Math.cos(t * 0.22) * 90;
+    const g1 = ctx.createRadialGradient(gx1, gy1, 20, gx1, gy1, 760);
+    g1.addColorStop(0, pal[0]);
+    g1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    const gx2 = 1440 + Math.cos(t * 0.24) * 180;
+    const gy2 = 740 + Math.sin(t * 0.19) * 100;
+    const g2 = ctx.createRadialGradient(gx2, gy2, 20, gx2, gy2, 720);
+    g2.addColorStop(0, pal[1]);
+    g2.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    const pts = NODES.map(n => {
+      let x = (n.x0 + n.vx * t) % 1920;
+      let y = (n.y0 + n.vy * t) % 1080;
+      if (x < 0) x += 1920;
+      if (y < 0) y += 1080;
+      return { x, y, r: n.r };
+    });
+
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 250 * 250) {
+          const alpha = (1 - Math.sqrt(d2) / 250) * 0.095;
+          ctx.strokeStyle = `rgba(125, 211, 252, ${alpha.toFixed(4)})`;
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    for (const p of pts) {
+      ctx.fillStyle = "rgba(125, 211, 252, 0.28)";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function renderCaption(t) {
+    const pill = document.getElementById("caption-pill");
+    if (!pill) return;
+    const cues = window.TIMELINE.cues || [];
+    let active = null;
+    for (const c of cues) {
+      if (t >= c.start - 0.04 && t <= c.end + 0.04) {
+        active = c;
+        break;
+      }
+    }
+    if (!active) {
+      pill.style.opacity = "0";
+      return;
+    }
+    pill.textContent = active.text;
+    const fadeIn = clamp((t - (active.start - 0.04)) / 0.14, 0, 1);
+    const fadeOut = clamp(((active.end + 0.04) - t) / 0.14, 0, 1);
+    pill.style.opacity = Math.min(fadeIn, fadeOut).toFixed(4);
+  }
+
+  window.renderAt = function (t) {
+    const scenes = window.TIMELINE.scenes || [];
+    const nScenes = scenes.length;
+    let activeIdx = 0;
+    for (let i = 0; i < nScenes; i++) {
+      if (t >= scenes[i].start) activeIdx = i;
+    }
+
+    drawBackground(t, activeIdx);
+    renderCaption(t);
+
+    const chapEl = document.getElementById("chapter-indicator");
+    if (chapEl) chapEl.textContent = CHAPTER_LABELS[activeIdx] || CHAPTER_LABELS[0];
+
+    for (let i = 0; i < nScenes; i++) {
+      const seg = document.getElementById(`seg-${i}`);
+      const sc = scenes[i];
+      if (!seg || !sc) continue;
+      const pct = clamp((t - sc.start) / Math.max(0.1, sc.end - sc.start), 0, 1) * 100;
+      seg.style.width = `${pct.toFixed(2)}%`;
+    }
+
+    for (let i = 0; i < nScenes; i++) {
+      const el = document.getElementById(`scene-${i}`);
+      const sc = scenes[i];
+      if (!el || !sc) continue;
+      const fadeDur = 0.36;
+      let op = 0;
+      if (t >= sc.start - fadeDur && t <= sc.end + fadeDur) {
+        const fadeIn = i === 0 ? easeOutCubic(t / 0.40) : easeOutCubic((t - (sc.start - fadeDur * 0.5)) / fadeDur);
+        const fadeOut = i === nScenes - 1 ? 1 : 1 - easeOutCubic((t - (sc.end - fadeDur * 0.5)) / fadeDur);
+        op = clamp(Math.min(fadeIn, fadeOut), 0, 1);
+      }
+      el.style.opacity = op.toFixed(4);
+      el.style.transform = `scale(${(0.992 + 0.008 * op).toFixed(4)})`;
+    }
+
+    // ---- SCENE 01: HOOK ----
+    if (scenes[0] && t <= scenes[0].end + 0.5) {
+      const lt = t - scenes[0].start;
+      const dur = Math.max(8, scenes[0].end - scenes[0].start);
+      applyReveal(document.getElementById("s0-eyebrow"), enterProgress(lt, 0.05, 0.40), 16);
+      applyReveal(document.getElementById("s0-h1"), enterProgress(lt, 0.25, 0.50), 22);
+      applyReveal(document.getElementById("s0-h2"), enterProgress(lt, 2.0, 0.55), 24);
+
+      const cStarts = [dur * 0.42, dur * 0.56, dur * 0.69, dur * 0.81];
+      const glows = ["239, 68, 68", "239, 68, 68", "245, 158, 11", "167, 139, 250"];
+      for (let i = 0; i < 4; i++) {
+        const card = document.getElementById(`s0-c${i}`);
+        applyReveal(card, easeOutBack((lt - cStarts[i]) / 0.48), 28);
+        const hot = lt >= cStarts[i] && (i === 3 || lt < cStarts[i + 1] + 0.25) ? 1 : 0.25;
+        highlightCard(card, hot, glows[i]);
+      }
+    }
+
+    // ---- SCENE 02: PLATFORM REVEAL ----
+    if (scenes[1] && t >= scenes[1].start - 0.5 && t <= scenes[1].end + 0.5) {
+      const lt = t - scenes[1].start;
+      const dur = Math.max(10, scenes[1].end - scenes[1].start);
+      applyReveal(document.getElementById("s1-eyebrow"), enterProgress(lt, 0.05, 0.40), 16);
+      applyReveal(document.getElementById("s1-title"), enterProgress(lt, 0.20, 0.50), 22);
+      for (let k = 0; k < 4; k++) {
+        const ks = dur * (0.28 + k * 0.14);
+        applyReveal(document.getElementById(`s1-k${k}`), easeOutBack((lt - ks) / 0.46), 24);
+      }
+      for (let l = 0; l < 5; l++) {
+        const ls = dur * (0.16 + l * 0.07);
+        applyReveal(document.getElementById(`s1-l${l}`), enterProgress(lt, ls, 0.42), 20);
+      }
+    }
+
+    // ---- SCENE 03: REAL DECISION STUDIO SHOWCASE ----
+    if (scenes[2] && t >= scenes[2].start - 0.5 && t <= scenes[2].end + 0.5) {
+      const lt = t - scenes[2].start;
+      const dur = Math.max(12, scenes[2].end - scenes[2].start);
+      const frac = clamp(lt / dur, 0, 1);
+
+      applyReveal(document.getElementById("s2-eyebrow"), enterProgress(lt, 0.05, 0.40), 14);
+      applyReveal(document.getElementById("s2-title"), enterProgress(lt, 0.18, 0.46), 18);
+      applyReveal(document.getElementById("s2-browser"), enterProgress(lt, 0.25, 0.55), 22, 0.97);
+
+      const sPtu80 = document.getElementById("shot-ptu-80");
+      const sPtu0 = document.getElementById("shot-ptu-0");
+      const sApim = document.getElementById("shot-apim");
+      const sData = document.getElementById("shot-data");
+      const urlEl = document.getElementById("s2-url");
+      const modeEl = document.getElementById("s2-mode");
+
+      // Phase windows across Scene 03:
+      // 0.00 - 0.36: Real PTU Simulator (80% hit -> 170 PTUs)
+      // 0.36 - 0.64: Real PTU Simulator (0% hit -> 435 PTUs, 2.56x spike!)
+      // 0.64 - 0.82: Real APIM XML Policy Builder
+      // 0.82 - 1.00: Real AI Data Strategy Advisor
+      const p0 = 1 - clamp((frac - 0.33) / 0.06, 0, 1);
+      const p1 = clamp((frac - 0.33) / 0.06, 0, 1) * (1 - clamp((frac - 0.61) / 0.06, 0, 1));
+      const p2 = clamp((frac - 0.61) / 0.06, 0, 1) * (1 - clamp((frac - 0.79) / 0.06, 0, 1));
+      const p3 = clamp((frac - 0.79) / 0.06, 0, 1);
+
+      const setShot = (img, op, zoomPhase) => {
+        if (!img) return;
+        img.style.opacity = op.toFixed(4);
+        const z = 1.0 + 0.035 * clamp(zoomPhase, 0, 1);
+        img.style.transform = `scale(${z.toFixed(4)})`;
+      };
+      setShot(sPtu80, p0, frac / 0.36);
+      setShot(sPtu0, p1, (frac - 0.33) / 0.31);
+      setShot(sApim, p2, (frac - 0.61) / 0.21);
+      setShot(sData, p3, (frac - 0.79) / 0.21);
+
+      if (urlEl && modeEl) {
+        if (frac < 0.36) {
+          urlEl.textContent = "jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu (80% Hit)";
+          modeEl.textContent = "PTU SIMULATOR · 170 PTUs";
+        } else if (frac < 0.64) {
+          urlEl.textContent = "jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu (0% Hit)";
+          modeEl.textContent = "2.56× SPIKE · 435 PTUs";
+        } else if (frac < 0.82) {
+          urlEl.textContent = "jluocsa.github.io/enterprise-ai-frontier-studio/studio/#apim";
+          modeEl.textContent = "APIM XML POLICY BUILDER";
+        } else {
+          urlEl.textContent = "jluocsa.github.io/enterprise-ai-frontier-studio/studio/#data-strategy";
+          modeEl.textContent = "AI DATA STRATEGY ADVISOR";
+        }
+      }
+
+      applyReveal(document.getElementById("s2-stat0"), Math.max(0.45, easeOutBack((lt - 0.35) / 0.45)), 16);
+      applyReveal(document.getElementById("s2-stat1"), Math.max(0.42, easeOutBack((lt - dur * 0.33) / 0.45)), 16);
+      applyReveal(document.getElementById("s2-stat2"), Math.max(0.42, easeOutBack((lt - dur * 0.61) / 0.45)), 16);
+
+      highlightCard(document.getElementById("s2-stat0"), frac < 0.36 ? 1 : 0.15, "45, 212, 191");
+      highlightCard(document.getElementById("s2-stat1"), frac >= 0.36 && frac < 0.64 ? 1 : 0.15, "239, 68, 68");
+      highlightCard(document.getElementById("s2-stat2"), frac >= 0.64 ? 1 : 0.15, "56, 189, 248");
+    }
+
+    // ---- SCENE 04: REAL EXECUTABLE PROOF ----
+    if (scenes[3] && t >= scenes[3].start - 0.5 && t <= scenes[3].end + 0.5) {
+      const lt = t - scenes[3].start;
+      const dur = Math.max(10, scenes[3].end - scenes[3].start);
+      applyReveal(document.getElementById("s3-eyebrow"), enterProgress(lt, 0.05, 0.40), 14);
+      applyReveal(document.getElementById("s3-title"), enterProgress(lt, 0.18, 0.46), 18);
+      applyReveal(document.getElementById("s3-term"), enterProgress(lt, 0.25, 0.50), 22, 0.97);
+      applyReveal(document.getElementById("s3-action"), enterProgress(lt, dur * 0.40, 0.50), 22, 0.97);
+      applyReveal(document.getElementById("s3-gates"), enterProgress(lt, dur * 0.48, 0.48), 18, 0.97);
+
+      const lineTimes = [0.8, 1.6, 2.4, 3.2];
+      for (let i = 0; i < 4; i++) {
+        applyReveal(document.getElementById(`t-l${i}`), enterProgress(lt, lineTimes[i], 0.32), 10, 1);
+      }
+      applyReveal(document.getElementById("t-fail"), easeOutBack((lt - 4.1) / 0.42), 14);
+
+      for (let k = 0; k < 4; k++) {
+        applyReveal(document.getElementById(`s3-k${k}`), easeOutBack((lt - (dur * 0.54 + k * 0.35)) / 0.42), 18);
+      }
+    }
+
+    // ---- SCENE 05: CTA ----
+    if (scenes[4] && t >= scenes[4].start - 0.5) {
+      const lt = t - scenes[4].start;
+      applyReveal(document.getElementById("s4-eyebrow"), enterProgress(lt, 0.05, 0.40), 14);
+      applyReveal(document.getElementById("s4-h1"), enterProgress(lt, 0.20, 0.50), 22);
+      applyReveal(document.getElementById("s4-p0"), easeOutBack((lt - 0.85) / 0.45), 22);
+      applyReveal(document.getElementById("s4-p1"), easeOutBack((lt - 1.55) / 0.45), 22);
+      applyReveal(document.getElementById("s4-p2"), easeOutBack((lt - 2.25) / 0.45), 22);
+      applyReveal(document.getElementById("s4-badges"), enterProgress(lt, 3.1, 0.55), 18);
+      applyReveal(document.getElementById("s4-url"), easeOutBack((lt - 3.8) / 0.55), 22, 0.94);
+    }
+  };
+</script>
+</body>
+</html>
