@@ -1,13 +1,12 @@
 cff-version: 1.2.0
-title: "Enterprise AI Frontier Studio — Flagship Foundry Hub"
+title: "Enterprise AI Frontier Studio — Microsoft Foundry Reference & Decision Studio"
 message: "If you use these playbooks, Decision Studio calculators, or MIT release gates (pcr_lint.py, agent_release_gate.py, bcp_snapshot_gate.py, data_readiness_gate.py, APIM XML, or KQL workbooks) in your architecture reviews, papers, or engineering standards, please cite this repository."
 type: software
 authors:
-  - name: "John Luo (@jluocsa)"
-    website: "https://www.linkedin.com/in/jluous/"
+  - name: "Enterprise AI Frontier Studio Contributors"
 repository-code: "https://github.com/jluocsa/enterprise-ai-frontier-studio"
 url: "https://jluocsa.github.io/enterprise-ai-frontier-studio/"
-abstract: "Production architecture platform, interactive engineering decision studio, and automated CI/CD release-gate suite for mission-critical Microsoft Foundry & Azure AI workloads — uniting 4 flagship enterprise reference architectures, 5 full-stack blueprints (39 chapters), 6 browser-native simulators, and 7 zero-dependency MIT kits."
+abstract: "Open-source production reference architectures, browser-native engineering calculators, and CI/CD release-gate toolkit for large-scale enterprise Microsoft Foundry & Azure AI deployments — uniting 4 sanitized enterprise topologies, 5 full-stack blueprints (39 chapters), 6 zero-backend simulators, and 7 zero-dependency MIT kits."
 keywords:
   - microsoft-foundry
   - azure-ai-foundry

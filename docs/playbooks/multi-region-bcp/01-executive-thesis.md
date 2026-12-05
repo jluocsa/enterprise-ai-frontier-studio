@@ -9,7 +9,7 @@ description: Business continuity architecture for regulated Microsoft Foundry wo
   track="03 · Multi-Region Foundry BCP, Residency & Failover Drills"
   provenance="Customer-Zero Validated (Regulated Multi-Region Enterprise AI Stamp)"
   governance="Sanitized · Peer Reviewed · IP Screened"
-  owners="John Luo (@jluocsa) · Co-Authors Welcome"
+  owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-19 22:12 PST"
   status="Live v2.0"
   paperHref="/papers/enterprise-foundry-platform-blueprint"
