@@ -25,32 +25,62 @@ const TEXT_EXTS = new Set([
   '.json',
 ])
 
-// Forbidden customer, stakeholder, internal-org, confidentiality, email, GUID & active-IDF patterns
+// Generic public-safe confidentiality, internal-email, GUID & internal-feed patterns.
+// Sensitive customer, stakeholder, org-code, and invention-disclosure denylist terms
+// belong exclusively in the gitignored `.sanitize-local.txt` file (never committed).
 const FORBIDDEN_RULES = [
-  { id: 'CUSTOMER_NAME', regex: /\b(deloitte|vanguard)\b/gi, reason: 'Customer identifier must be stripped' },
-  { id: 'STAKEHOLDER_NAME', regex: /\b(balaji|venkatesh|steve\s+wight)\b/gi, reason: 'Individual stakeholder/reviewer name must be stripped' },
-  { id: 'CONFIDENTIAL_BANNER', regex: /\b(customer-confidential|microsoft\s+confidential)\b/gi, reason: 'Confidentiality banner not permitted in public-ready hub' },
-  { id: 'INTERNAL_ORG_JARGON', regex: /\b(US\s+PRO|Majors\s+ATU|\bATU\b|\bCSU\b|CONFIRM\s+WITH\s+PG)\b/g, reason: 'Internal org/sales/PG-queue acronym must be generalized' },
-  { id: 'INTERNAL_EMAIL', regex: /[a-z0-9._%+-]+@(microsoft|deloitte)\.com\b/gi, reason: 'Internal/customer email address detected' },
+  { id: 'CONFIDENTIAL_BANNER', regex: /\b(customer-confidential|microsoft\s+confidential|internal\s+use\s+only|do\s+not\s+distribute)\b/gi, reason: 'Confidentiality banner not permitted in public-ready hub' },
+  { id: 'INTERNAL_EMAIL', regex: /[a-z0-9._%+-]+@microsoft\.com\b/gi, reason: 'Corporate email address detected' },
   { id: 'RAW_GUID', regex: /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, reason: 'Raw tenant/subscription/object GUID detected' },
   { id: 'INTERNAL_FEED', regex: /pkgs\.visualstudio\.com/gi, reason: 'Internal Azure Artifacts npm feed URL must not appear in lockfiles or docs' },
-  { id: 'ACTIVE_IDF', regex: /\b(AuthorizationSeparableAgentMemory|AdaptiveTopologyControlPlane|96311)\b/gi, reason: 'Un-cleared invention-disclosure identifier detected' },
 ]
 
-// Optional gitignored local-only term list (.sanitize-local.txt, one term per line)
+// Optional gitignored local-only term list (.sanitize-local.txt, one entry per line).
+// Supports:
+//   - plain terms (case-insensitive word-boundary match, spaces match \s+)
+//   - `case:TERM` (case-sensitive word-boundary match for short acronyms)
+//   - `@domain.com` (case-insensitive corporate/customer email domain match)
 const localTermsPath = path.join(ROOT, '.sanitize-local.txt')
 if (fs.existsSync(localTermsPath)) {
-  const extra = fs
-    .readFileSync(localTermsPath, 'utf8')
-    .split(/\r?\n/)
-    .map(s => s.trim())
-    .filter(s => s && !s.startsWith('#'))
-    .map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-  if (extra.length > 0) {
+  const escapeTerm = s =>
+    s
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/\s+/g, '\\s+')
+  const ciTerms = []
+  const csTerms = []
+  const emailDomains = []
+
+  for (const rawLine of fs.readFileSync(localTermsPath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim()
+    if (!line || line.startsWith('#')) continue
+    if (line.startsWith('@') && line.length > 1) {
+      emailDomains.push(escapeTerm(line.slice(1)))
+    } else if (line.startsWith('case:') && line.length > 5) {
+      csTerms.push(escapeTerm(line.slice(5).trim()))
+    } else {
+      ciTerms.push(escapeTerm(line))
+    }
+  }
+
+  if (ciTerms.length > 0) {
     FORBIDDEN_RULES.push({
       id: 'LOCAL_DENYLIST',
-      regex: new RegExp(`\\b(${extra.join('|')})\\b`, 'g'),
+      regex: new RegExp(`\\b(${ciTerms.join('|')})\\b`, 'gi'),
       reason: 'Local denylist identifier must be stripped',
+    })
+  }
+  if (csTerms.length > 0) {
+    FORBIDDEN_RULES.push({
+      id: 'LOCAL_DENYLIST_CASE',
+      regex: new RegExp(`\\b(${csTerms.join('|')})\\b`, 'g'),
+      reason: 'Local case-sensitive denylist acronym must be stripped',
+    })
+  }
+  if (emailDomains.length > 0) {
+    FORBIDDEN_RULES.push({
+      id: 'LOCAL_EMAIL_DOMAIN',
+      regex: new RegExp(`[a-z0-9._%+-]+@(${emailDomains.join('|')})\\b`, 'gi'),
+      reason: 'Local denylist email address detected',
     })
   }
 }

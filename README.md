@@ -84,7 +84,9 @@ Run `pcr-lint` (`PCR000–PCR006`), `agent-release` (`ARG001–ARG007`), `bcp-sn
   <img src="./docs/public/video/readme-video-card.png" alt="Watch the 5:45 Enterprise AI Frontier Studio Architecture Film (1080p HD with Voiceover, Score & Synchronized Captions)" width="100%" />
 </a>
 
-> **▶ Watch Online with Sound:** [**Open Interactive Cinema Player (Voiceover + Captions)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#studio-film) &middot; [**Download 1080p MP4**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.mp4) &middot; [**Stream 1080p WebM**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.webm)
+> **▶ Watch Online with Sound:** [**Open Interactive Cinema Player (Voiceover + Captions)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#studio-film) &middot; [**Download 5:45 Full Film (MP4)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.mp4) &middot; [**Stream 5:45 (WebM)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.webm)
+>
+> **🎬 Social &amp; Executive Trailer (1:12 · LinkedIn Ready):** [**Download 1080p LinkedIn Trailer (MP4)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-linkedin.mp4) &middot; [**LinkedIn Captions (.srt)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-linkedin.srt) &middot; [**Cover Thumbnail (PNG)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-linkedin-poster.png)
 
 ---
 

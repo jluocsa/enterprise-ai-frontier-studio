@@ -1,0 +1,71 @@
+1
+00:00:00,650 --> 00:00:02,892
+Enterprise AI prototypes are easy.
+
+2
+00:00:03,194 --> 00:00:05,554
+Production cutover is where architectures break—
+
+3
+00:00:05,683 --> 00:00:11,689
+causing 2.56× PTU spikes, HTTP 429 storms, cold-cache failovers,
+
+4
+00:00:11,805 --> 00:00:13,378
+and unguarded agent tools.
+
+5
+00:00:14,089 --> 00:00:17,257
+Meet Enterprise AI Frontier Studio, v2.1.
+
+6
+00:00:17,257 --> 00:00:22,974
+An open-source Microsoft Foundry platform uniting 5 full-stack blueprints,
+
+7
+00:00:22,974 --> 00:00:27,811
+4 flagship topologies, 6 browser simulators, and 64 CI gates.
+
+8
+00:00:28,537 --> 00:00:35,102
+Inside the zero-backend Decision Studio, model production economics live.
+
+9
+00:00:35,102 --> 00:00:39,083
+Drop prefix cache reuse from 80% to zero—
+
+10
+00:00:39,083 --> 00:00:41,305
+watching GPT-5.6 jump from 170 to 435 PTUs.
+
+11
+00:00:41,305 --> 00:00:45,102
+Then export APIM spillover XML and
+
+12
+00:00:45,102 --> 00:00:47,531
+Fabric IQ data sizing in one click.
+
+13
+00:00:48,178 --> 00:00:49,638
+Every rule is enforced in code.
+
+14
+00:00:49,638 --> 00:00:54,646
+Zero-dependency MIT Python gates block cache misses, agent trace breaks,
+
+15
+00:00:54,646 --> 00:00:57,239
+and data-plane drift before merge—
+
+16
+00:00:57,239 --> 00:01:00,583
+via one GitHub Action @v1 and 3 App Insights KQL workbooks.
+
+17
+00:01:01,305 --> 00:01:05,109
+Open-source under MIT and CC BY 4.0, with zero telemetry.
+
+18
+00:01:05,109 --> 00:01:09,440
+Explore the live Decision Studio and full walkthrough today.

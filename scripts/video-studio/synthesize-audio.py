@@ -50,7 +50,7 @@ SCENES = [
         "id": "01-production-cliff",
         "chapter": "01 · The Production Cliff",
         "shortLabel": "01 · Production Cliff",
-        "kicker": "CSA FORUM BRIEFING · THE FULL-STACK BOTTLENECK",
+        "kicker": "ENTERPRISE FOUNDRY BRIEFING · THE FULL-STACK BOTTLENECK",
         "title": "Prototypes Are Easy. Production Cutover Is Where Enterprise AI Stalls.",
         "narration": (
             "In enterprise AI, building a prototype is easy—surviving production cutover is where architectures stall. "
@@ -64,16 +64,16 @@ SCENES = [
     },
     {
         "id": "02-hub-overview",
-        "chapter": "02 · Enterprise AI Frontier Studio v2.0",
+        "chapter": "02 · Enterprise AI Frontier Studio v2.1",
         "shortLabel": "02 · Flagship Foundry Hub",
         "kicker": "MICROSOFT FOUNDRY & AZURE AI · FLAGSHIP FOUNDRY HUB",
         "title": "Enterprise AI Frontier Studio — Flagship Foundry Hub",
         "narration": (
-            "Welcome to the Enterprise AI Frontier Studio — Flagship Foundry Hub, version two-point-zero. "
-            "Across the Home Overview, Architecture Catalog, and fifty-two verified subpages, "
-            "this governed workbench unites five live Customer-Zero playbooks spanning thirty-nine chapters, "
-            "a Regulated Multi-Engagement Profile, a six-tool Decision Studio, "
-            "two printable white papers, seven MIT kits, and sixty-four cutover controls."
+            "Welcome to the Enterprise AI Frontier Studio — Flagship Foundry Hub, version two-point-one. "
+            "Across fifty-two verified pages and four flagship industry reference architectures, "
+            "this open-source platform unites five full-stack Microsoft Foundry blueprints spanning thirty-nine chapters, "
+            "a Regulated Ethical-Wall Profile, a six-tool Decision Studio, "
+            "two printable white papers, seven MIT release kits, and sixty-four automated CI gates."
         ),
     },
     {
@@ -182,41 +182,43 @@ SCENES = [
     },
     {
         "id": "10-factory-delivery-autonomy",
-        "chapter": "10 · 5-Stage Factory, 3-Wk Scope & Autonomous Loop",
-        "shortLabel": "10 · Factory & Auto-Loop",
+        "chapter": "10 · Governance Model, 3-Wk Sprint & Autonomous Loop",
+        "shortLabel": "10 · Governance & Auto-Loop",
         "kicker": "GOVERNED OPERATING MODEL, 3-WEEK SPRINT & 24/7 DUAL-AGENT LOOP",
-        "title": "5-Stage Factory, 3-Week Delivery & Continuous Self-Recursive Loop",
+        "title": "5-Stage Governance Pipeline, 3-Week Delivery & Continuous Dual-Agent Loop",
         "narration": (
-            "The three Operating Model subpages govern how field wins scale: a five-stage Customer-Zero factory "
-            "with automated sanitization, four-tier Microsoft Learn evidence tags, tri-path IP routing, "
-            "and a bounded three-week delivery sprint across four workstreams. "
+            "The three Operating Model pages show how proven production patterns scale cleanly across enterprise teams: "
+            "a five-stage governance pipeline with automated sanitization, four-tier Microsoft Learn evidence tags, "
+            "and a bounded three-week delivery sprint across four engineering workstreams. "
             "Meanwhile, a built-in twenty-four-seven dual-agent loop pairs an isolated worktree improver agent "
-            "with an independent ARB reviewer agent to continuously harden tests, kits, and GitHub Pages."
+            "with an independent architecture reviewer agent to continuously harden tests, kits, and GitHub Pages."
         ),
     },
     {
         "id": "11-call-to-action",
-        "chapter": "11 · CSA Forum Call to Action",
-        "shortLabel": "11 · Call to Action",
-        "kicker": "SCALE FULL-STACK INDUSTRIALIZED LEVERAGE",
+        "chapter": "11 · Get Started With Enterprise AI Frontier Studio",
+        "shortLabel": "11 · Get Started",
+        "kicker": "OPEN-SOURCE PRODUCTION ARCHITECTURE FOR MICROSOFT FOUNDRY",
         "title": "Solve Once. Govern Cleanly. Scale Everywhere.",
         "narration": (
-            "Put all fifty-two subpages to work on your next Foundry architecture review: "
-            "simulate sizing, gateway policies, and data strategy in the Decision Studio, "
-            "wire the seven MIT kits and sixty-four checklists into CI, "
-            "and bring your toughest Customer-Zero breakthrough into the factory—"
+            "Put all fifty-two verified pages to work on your next Microsoft Foundry architecture review: "
+            "simulate PTU sizing, APIM policies, and AI data strategy in the zero-backend Decision Studio, "
+            "wire the seven MIT kits and GitHub Action into CI, "
+            "and benchmark your deployment against sixty-four production gates—"
             "so every team can solve once, govern cleanly, and scale everywhere."
         ),
     },
 ]
 
 CAPTION_REPLACEMENTS = [
+    (r"\bfifty-two verified pages\b", "52 verified pages"),
     (r"\bfifty-two verified subpages\b", "52 verified subpages"),
     (r"\bfifty-two subpages\b", "52 subpages"),
     (r"\bthirty-nine chapters\b", "39 chapters"),
     (r"\bsixty-four\b", "64"),
     (r"\bsix-tool\b", "6-tool"),
     (r"\bnine-boundary\b", "9-boundary"),
+    (r"\bseven MIT release kits\b", "7 MIT release kits"),
     (r"\bseven MIT kits\b", "7 MIT kits"),
     (r"\bseven zero-dependency MIT kits\b", "7 zero-dependency MIT kits"),
     (r"\bsub-five-minute\b", "<5-minute"),
@@ -225,6 +227,7 @@ CAPTION_REPLACEMENTS = [
     (r"\bforty-five-page\b", "45-page"),
     (r"\bforty-five pages\b", "45 pages"),
     (r"\btwo-point-five-six-times\b", "2.56×"),
+    (r"\btwo-point-one\b", "2.1"),
     (r"\btwo-point-zero\b", "2.0"),
     (r"\bslash-playbooks\b", "/playbooks/"),
     (r"\bslash-studio\b", "/studio/"),
@@ -821,7 +824,7 @@ async def main() -> None:
     vtt_path.write_text("\n".join(vtt_lines), encoding="utf-8")
 
     timeline = {
-        "title": "Enterprise AI Frontier Studio — Flagship Foundry Hub v2.0 (CSA Forum Introduction)",
+        "title": "Enterprise AI Frontier Studio — Flagship Foundry Hub v2.1 (Full-Stack Walkthrough)",
         "voice": VOICE_NAME,
         "sampleRate": SAMPLE_RATE,
         "totalDuration": total_duration,
