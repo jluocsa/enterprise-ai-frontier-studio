@@ -485,22 +485,6 @@ const filteredCatalog = computed(() => {
             </a>
           </div>
 
-          <div class="ms-companion-bar no-print">
-            <span class="ms-companion-badge">FLAGSHIP FRONTIER EDITION (v2.0)</span>
-            <span>
-              Curated by <strong>John Luo (@jluocsa)</strong> &middot; <strong>6 live frontier projects</strong>,
-              <strong>2026 AI Trends</strong>, <strong>5 Foundry blueprints (39 ch)</strong> &amp; <strong>6 live simulators</strong>.
-            </span>
-            <a
-              class="ms-companion-link"
-              href="https://www.linkedin.com/in/jluous/"
-              target="_blank"
-              rel="noopener"
-            >
-              Connect on LinkedIn &nearr;
-            </a>
-          </div>
-
           <div class="hh-trust-strip">
             <span class="ev-badge ev-m">[M] Learn Verified</span>
             <span class="ev-badge ev-arch">[Arch] Production Blueprints</span>
