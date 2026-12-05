@@ -12,7 +12,7 @@ const searchQuery = ref('')
 const verifiedStamp = useVerifiedStamp()
 
 function watchIntroVideo() {
-  introVideoRef.value?.playFromStart()
+  introVideoRef.value?.playFromStart('trailer')
 }
 
 const stackLayers = [
@@ -363,7 +363,7 @@ const filteredCatalog = computed(() => {
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path fill="currentColor" d="M4.5 2.75a.75.75 0 0 1 1.14-.64l8 5a.75.75 0 0 1 0 1.28l-8 5A.75.75 0 0 1 4.5 12.75v-10Z" />
               </svg>
-              <span>Watch Walkthrough</span>
+              <span>Watch 1:18 Trailer</span>
             </button>
             <a
               class="ms-btn ms-btn-star"
