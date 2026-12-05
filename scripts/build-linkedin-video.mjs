@@ -437,8 +437,8 @@ function buildLinkedInPosterHtml(durationLabel) {
     <div class="ribbon"></div>
     <div class="grid"></div>
     <div class="top">
-      <div class="pill"><span class="dot"></span><span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; OPEN SOURCE V2.1</span></div>
-      <div class="badge">SHOWCASE TRAILER &middot; ${durationLabel} &middot; 1080P HD</div>
+      <div class="pill"><span class="dot"></span><span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; OPEN-SOURCE REFERENCE V2.1</span></div>
+      <div class="badge">WALKTHROUGH TRAILER &middot; ${durationLabel} &middot; 1080P HD</div>
     </div>
     <div class="hero">
       <h1>
@@ -446,18 +446,18 @@ function buildLinkedInPosterHtml(durationLabel) {
         <span class="accent">From Prototype to Production Cutover</span>
       </h1>
       <p class="sub">
-        <strong>5 Blueprints (39 Chapters)</strong> &middot; <strong>6 Live Simulators</strong> &middot;
+        <strong>5 Blueprints (39 Chapters)</strong> &middot; <strong>6 Zero-Backend Calculators</strong> &middot;
         <strong>7 MIT CI Gates + Action @v1</strong>
       </p>
     </div>
     <div class="metrics">
-      <div class="mcard"><div class="mval">2.56&times;</div><div class="mlbl">PTU Spike Eliminated</div></div>
-      <div class="mcard c2"><div class="mval">71%</div><div class="mlbl">Seasonal TCO Saved</div></div>
-      <div class="mcard c3"><div class="mval">&lt;15s</div><div class="mlbl">Multi-Region RTO</div></div>
+      <div class="mcard"><div class="mval">2.56&times;</div><div class="mlbl">PTU Spike Avoided (100 RPM)</div></div>
+      <div class="mcard c2"><div class="mval">71%</div><div class="mlbl">Seasonal TCO Modeled</div></div>
+      <div class="mcard c3"><div class="mval">&lt;15s</div><div class="mlbl">Target Regional RTO</div></div>
       <div class="mcard c4"><div class="mval">64 Gates</div><div class="mlbl">7 MIT Kits + Action</div></div>
     </div>
     <div class="foot">
-      <div>MIT Code &amp; CC BY 4.0 Blueprints &middot; Zero Backend &middot; Real Live Studio Demo</div>
+      <div>MIT Code &amp; CC BY 4.0 Blueprints &middot; Zero Telemetry &middot; Live Browser Studio Demo</div>
       <code>jluocsa.github.io/enterprise-ai-frontier-studio</code>
     </div>
   </div>

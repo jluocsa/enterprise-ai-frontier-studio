@@ -102,11 +102,11 @@ defineExpose({ playFromStart })
           <div>
             <span class="ivs-kicker">
               <span class="ivs-rec-dot" aria-hidden="true"></span>
-              <span>PLATFORM ARCHITECTURE BRIEFING &middot; FULL-STACK EDITION (5:45 &middot; 1080p HD &middot; STUDIO VOICEOVER + SCORE)</span>
+              <span>ARCHITECTURE WALKTHROUGH &middot; FULL-STACK EDITION (5:47 &middot; 1080p HD &middot; VOICEOVER + CAPTIONS)</span>
             </span>
             <h2 class="ivs-title">Full-Stack Architecture &amp; Decision Studio Walkthrough</h2>
             <p class="ivs-sub">
-              5:45, 11-chapter technical walkthrough across Enterprise AI Frontier Studio&mdash;covering GPT-5.6/6/6.1
+              5:47, 11-chapter technical walkthrough across Enterprise AI Frontier Studio&mdash;covering GPT-5.6/6/6.1
               KV prefix caching and two-regime PTU economics, Multi-Backend APIM AI Gateways, Multi-Region BCP &amp;
               cold-cache failover surges, 3-tier ACA microVM Agentic RAG &amp; deterministic CI evals, Unified AI Data
               Strategy (Fabric IQ, Purview DSPM &amp; Cosmos DiskANN+RRF), the 6-tool Decision Studio, and 7 MIT release gates.
@@ -118,7 +118,7 @@ defineExpose({ playFromStart })
               class="ms-btn ms-btn-primary ivs-dl-btn"
               :href="withBase('/video/enterprise-ai-frontier-studio-linkedin.mp4')"
               download="enterprise-ai-frontier-studio-linkedin.mp4"
-              @click="trackVideoEvent('hub-video-download-linkedin-mp4', 'LinkedIn 1:12 Showcase Trailer Downloaded')"
+              @click="trackVideoEvent('hub-video-download-linkedin-mp4', 'LinkedIn 1:18 Quick Trailer Downloaded')"
             >
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
                 <path
@@ -126,7 +126,7 @@ defineExpose({ playFromStart })
                   d="M8.75 1.75a.75.75 0 0 0-1.5 0v6.69L4.97 6.16a.75.75 0 0 0-1.06 1.06l3.56 3.56a.75.75 0 0 0 1.06 0l3.56-3.56a.75.75 0 1 0-1.06-1.06L8.75 8.44V1.75ZM2.5 11.75a.75.75 0 0 0-1.5 0v1.5A1.75 1.75 0 0 0 2.75 15h10.5A1.75 1.75 0 0 0 15 13.25v-1.5a.75.75 0 0 0-1.5 0v1.5a.25.25 0 0 1-.25.25H2.75a.25.25 0 0 1-.25-.25v-1.5Z"
                 />
               </svg>
-              <span>Download 1:12 LinkedIn Trailer (MP4)</span>
+              <span>Download 1:18 Quick Trailer (MP4)</span>
             </a>
             <a
               class="ms-btn ms-btn-secondary ivs-dl-btn"
@@ -140,7 +140,7 @@ defineExpose({ playFromStart })
                   d="M8.75 1.75a.75.75 0 0 0-1.5 0v6.69L4.97 6.16a.75.75 0 0 0-1.06 1.06l3.56 3.56a.75.75 0 0 0 1.06 0l3.56-3.56a.75.75 0 1 0-1.06-1.06L8.75 8.44V1.75ZM2.5 11.75a.75.75 0 0 0-1.5 0v1.5A1.75 1.75 0 0 0 2.75 15h10.5A1.75 1.75 0 0 0 15 13.25v-1.5a.75.75 0 0 0-1.5 0v1.5a.25.25 0 0 1-.25.25H2.75a.25.25 0 0 1-.25-.25v-1.5Z"
                 />
               </svg>
-              <span>Download 5:45 Full Film (MP4)</span>
+              <span>Download 5:47 Full Walkthrough (MP4)</span>
             </a>
           </div>
         </div>
@@ -180,7 +180,7 @@ defineExpose({ playFromStart })
             v-if="!isPlaying && !hasStarted"
             type="button"
             class="ivs-play-overlay"
-            aria-label="Play 5:45 Full-Stack Studio Walkthrough Film with sound"
+            aria-label="Play 5:47 Full-Stack Architecture Walkthrough with sound"
             @click="playWithSound"
           >
             <span class="ivs-play-pill">
@@ -190,8 +190,8 @@ defineExpose({ playFromStart })
                 </svg>
               </span>
               <span class="ivs-play-copy">
-                <strong>Play Full-Stack Studio Film (5:45)</strong>
-                <span>1080p HD &middot; Baritone Voiceover + Score &middot; Sound On</span>
+                <strong>Play Full-Stack Walkthrough (5:47)</strong>
+                <span>1080p HD &middot; Voiceover + Score &middot; Synchronized Captions</span>
               </span>
             </span>
           </button>
