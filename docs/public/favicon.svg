@@ -1,21 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Enterprise AI Frontier Studio">
   <defs>
-    <linearGradient id="hub-top" x1="12" y1="8" x2="52" y2="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#0078D4"/>
+    <!-- Deep Midnight Sapphire-to-Indigo Jewel Base -->
+    <linearGradient id="fs-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#041024"/>
+      <stop offset="52%" stop-color="#0a224a"/>
+      <stop offset="100%" stop-color="#171645"/>
     </linearGradient>
-    <linearGradient id="hub-left" x1="10" y1="22" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0078D4"/>
-      <stop offset="100%" stop-color="#004E8C"/>
+
+    <!-- Studio Key-Light Cyan & Mint Ambient Glow -->
+    <radialGradient id="fs-aura-tl" cx="24%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#041024" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fs-aura-br" cx="82%" cy="84%" r="64%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#041024" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Luminous Frontier Bezel (pops on both light & dark browser tabs) -->
+    <linearGradient id="fs-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.96"/>
     </linearGradient>
-    <linearGradient id="hub-right" x1="32" y1="22" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#14B8A6"/>
-      <stop offset="100%" stop-color="#0F766E"/>
+
+    <!-- 4-Faceted 3D Frontier Diamond Prism (echoing Flagship Foundry Hub palette) -->
+    <linearGradient id="fs-tl" x1="0.1" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="fs-tr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="fs-bl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0078d4"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="fs-br" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="55%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+
+    <!-- Central Core Bloom & Frontier North Star -->
+    <radialGradient id="fs-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58"/>
+      <stop offset="65%" stop-color="#2dd4bf" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#041024" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fs-star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#a5f3fc"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#0B1628"/>
-  <path d="M32 11L51 21.8L32 32.6L13 21.8L32 11Z" fill="url(#hub-top)"/>
-  <path d="M13 21.8L32 32.6V53L13 42.2V21.8Z" fill="url(#hub-left)"/>
-  <path d="M51 21.8L32 32.6V53L51 42.2V21.8Z" fill="url(#hub-right)"/>
-  <circle cx="32" cy="32.6" r="4.2" fill="#FFFFFF"/>
+
+  <!-- Edge-to-Edge Jewel Squircle -->
+  <rect width="64" height="64" rx="14.5" fill="url(#fs-bg)"/>
+  <rect width="64" height="64" rx="14.5" fill="url(#fs-aura-tl)"/>
+  <rect width="64" height="64" rx="14.5" fill="url(#fs-aura-br)"/>
+  <rect x="1" y="1" width="62" height="62" rx="13.5" fill="none" stroke="url(#fs-rim)" stroke-width="2"/>
+
+  <!-- Subtle Studio Corner Nodes -->
+  <circle cx="13.5" cy="13.5" r="1.8" fill="#7dd3fc" fill-opacity="0.72"/>
+  <circle cx="50.5" cy="13.5" r="1.8" fill="#5eead4" fill-opacity="0.72"/>
+  <circle cx="13.5" cy="50.5" r="1.8" fill="#60a5fa" fill-opacity="0.65"/>
+  <circle cx="50.5" cy="50.5" r="1.8" fill="#a78bfa" fill-opacity="0.72"/>
+
+  <!-- 4-Faceted 3D Frontier Diamond Frame (seam-overlapped for zero anti-alias gaps) -->
+  <path d="M55.8 32 L32 55.8 L32 45.2 L45.2 32 Z" fill="url(#fs-br)"/>
+  <path d="M8.2 32 L32.2 55.8 L32.2 45.2 L18.8 32 Z" fill="url(#fs-bl)"/>
+  <path d="M31.8 8.2 L55.8 32.2 L45.2 32.2 L31.8 18.8 Z" fill="url(#fs-tr)"/>
+  <path d="M32.2 8.2 L8.2 32.2 L18.8 32.2 L32.2 18.8 Z" fill="url(#fs-tl)"/>
+
+  <!-- Crisp Specular Top Ridge -->
+  <path d="M8.8 31.8 L32 8.6 L55.2 31.8" fill="none" stroke="#ffffff" stroke-opacity="0.68" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.8 32 L32 18.8 L45.2 32" fill="none" stroke="#cffafe" stroke-opacity="0.45" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Central Chamber Halo + Bold 4-Point Frontier North Star -->
+  <circle cx="32" cy="32" r="13.5" fill="url(#fs-core)"/>
+  <path d="M32 19.5 C33.75 27.0 37.0 30.25 44.5 32 C37.0 33.75 33.75 37.0 32 44.5 C30.25 37.0 27.0 33.75 19.5 32 C27.0 30.25 30.25 27.0 32 19.5 Z" fill="url(#fs-star)"/>
 </svg>
