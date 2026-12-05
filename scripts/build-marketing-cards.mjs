@@ -194,7 +194,7 @@ function buildOgCardHtml() {
       </h1>
       <p class="lead">
         <strong>5 Full-Stack Production Blueprints (39 Chapters)</strong>, <strong>6 Browser-Native Engineering Simulators</strong>,
-        4 Flagship Reference Architectures, 2026 Architecture Radar &amp; <strong>7 Executable MIT Release Gates</strong>.
+        4 Flagship Industry Reference Architectures &amp; <strong>7 Executable MIT Release Gates</strong>.
       </p>
       <div class="kpi-strip">
         <div class="kpi-chip"><strong>2.56×</strong> PTU Spike Eliminated</div>
@@ -477,7 +477,7 @@ function buildPosterHtml(withPlayButton) {
           <div class="win-title">Enterprise AI Frontier Studio &mdash; <span>Flagship Foundry Hub</span></div>
           <div class="win-lead">
             End-to-end engineering platform uniting <strong>5 full-stack Microsoft Foundry blueprints (39 chapters)</strong>,
-            <strong>4 flagship enterprise reference architectures</strong>, a <strong>2026 Architecture Radar</strong>,
+            <strong>4 flagship enterprise reference architectures</strong>,
             <strong>6 interactive engineering simulators</strong>, and <strong>7 executable MIT CI/CD release gates</strong>.
           </div>
           <div class="pills">

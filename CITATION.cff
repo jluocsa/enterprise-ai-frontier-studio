@@ -7,7 +7,7 @@ authors:
     website: "https://www.linkedin.com/in/jluous/"
 repository-code: "https://github.com/jluocsa/enterprise-ai-frontier-studio"
 url: "https://jluocsa.github.io/enterprise-ai-frontier-studio/"
-abstract: "Production architecture platform, interactive engineering decision studio, and automated CI/CD release-gate suite for mission-critical Microsoft Foundry & Azure AI workloads — uniting 4 flagship enterprise reference architectures, a 2026 Architecture Radar (Adopt/Architect/Retire), 5 full-stack blueprints (39 chapters), 6 browser-native simulators, and 7 zero-dependency MIT kits."
+abstract: "Production architecture platform, interactive engineering decision studio, and automated CI/CD release-gate suite for mission-critical Microsoft Foundry & Azure AI workloads — uniting 4 flagship enterprise reference architectures, 5 full-stack blueprints (39 chapters), 6 browser-native simulators, and 7 zero-dependency MIT kits."
 keywords:
   - microsoft-foundry
   - azure-ai-foundry

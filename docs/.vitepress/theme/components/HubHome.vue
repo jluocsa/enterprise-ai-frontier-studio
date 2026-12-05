@@ -20,7 +20,7 @@ async function copyCustomerPitch() {
   const pitch = [
     `Enterprise AI Frontier Studio — Flagship Foundry Hub (v2.1 · Verified ${verifiedStamp.value})`,
     `• Full-Stack Scope: 5 Microsoft Foundry production blueprints (39 chapters) covering Prompt Caching & PTU Economics (GPT-5.6/6/6.1), Multi-Backend APIM AI Gateway, Multi-Region BCP & Residency, 3-Tier ACA MicroVM Agentic RAG + Deterministic Evals, and Unified AI Data Strategy (Fabric IQ, Purview DSPM & Cosmos DiskANN+RRF).`,
-    `• Flagship Reference Architectures & 2026 Radar: 4 industry-grade topologies (Regulated Financial/Assurance, App-Operating Agent Platform, Sovereign Multi-Region BCP, Fabric–Foundry Data Plane) + Adopt/Architect/Retire technical radar.`,
+    `• Flagship Reference Architectures: 4 industry-grade topologies (Regulated Financial/Assurance, 3-Tier MicroVM Agent Platform, Sovereign Multi-Region BCP, Fabric–Foundry Data Plane).`,
     `• Verified Engineering Outcomes: 2.56× PTU capacity spike eliminated · 71% peak-season TCO saved · <15s gateway failover RTO · ≤5m regulated ACL tombstoning · 64 automated CI gates.`,
     `• Interactive Platform & MIT Kits: 6 browser-native engineering simulators + 7 zero-dependency Python CLIs, APIM XML policy & App Insights KQL workbooks.`,
     `• Platform URL: https://jluocsa.github.io/enterprise-ai-frontier-studio/`,
@@ -210,63 +210,6 @@ const filteredArchitectures = computed(() => {
   return enterpriseArchitectures.filter(a => a.domain === activeArchFilter.value)
 })
 
-const radarHighlights = [
-  {
-    num: 'ADOPT NOW · 01',
-    ring: 'adopt',
-    title: 'Pos 1–6 KV Prefix Engineering & Two-Regime PTU Math',
-    shift: 'Retire Pos-1 dynamic timestamps & flat peak PTUs → Adopt static-first prefixes, >15 RPM key sharding & APIM PAYG spillover.',
-    proof: '2.56× PTU spike eliminated · 71% TCO saved',
-    href: '/studio/#ptu',
-    cta: 'Open PTU Simulator',
-  },
-  {
-    num: 'ADOPT NOW · 02',
-    ring: 'adopt',
-    title: 'Managed-Identity APIM AI Gateway & Cold-Cache BCP',
-    shift: 'Retire direct SDK keys & paper DR plans → Adopt Retry-After breakers, unbuffered SSE, out-of-band FinOps & <15s failover.',
-    proof: '<15s gateway RTO · Zero 429s surfaced',
-    href: '/studio/#apim',
-    cta: 'Build APIM Policy',
-  },
-  {
-    num: 'ADOPT NOW · 03',
-    ring: 'adopt',
-    title: '3-Tier MicroVM-Sandboxed Agents over AG-UI SSE',
-    shift: 'Retire in-process tool execution → Adopt ephemeral ACA Dynamic Sessions microVMs + Foundry IQ grounded citations.',
-    proof: '100% microVM isolation · ≥95% citation precision',
-    href: '/playbooks/agentic-rag-evals/02-sandboxed-agent-harness',
-    cta: 'Read Sandbox Blueprint',
-  },
-  {
-    num: 'ADOPT NOW · 04',
-    ring: 'adopt',
-    title: 'Tri-Store AI Data Plane (Fabric IQ · Purview · Cosmos)',
-    shift: 'Retire flat vector BI dumps & 24h ACL crawls → Adopt Fabric IQ F-SKU isolation, Purview labels & ≤5m ACL tombstoning.',
-    proof: '≤5m ACL revocation · 0 poisoned chunks',
-    href: '/studio/#data-strategy',
-    cta: 'Launch Data Advisor',
-  },
-  {
-    num: 'ADOPT NOW · 05',
-    ring: 'adopt',
-    title: 'Deterministic CI Eval Contracts + Multi-Turn Safety',
-    shift: 'Retire flaky LLM-only CI vibes → Adopt ARG001–007 trace contracts paired with multi-turn adversarial red-teaming.',
-    proof: '0 critical regressions · Unsafe-allow tracked',
-    href: '/studio/#agent-eval',
-    cta: 'Build Eval Contract',
-  },
-  {
-    num: 'ARCHITECT CAREFULLY · 06',
-    ring: 'architect',
-    title: 'Privilege-Separated Multi-Agent Critic & Governance Loops',
-    shift: 'Retire unrestricted write-access swarms → Isolate write agents in sandboxes gated by independent Read-Only Critic verdicts.',
-    proof: 'Zero self-approval · Machine-verifiable gates',
-    href: '/architectures/#autonomous-governance-engine',
-    cta: 'Inspect Critic Topology',
-  },
-]
-
 interface CatalogCard {
   category: 'playbooks' | 'studio' | 'kits'
   badge: string
@@ -416,7 +359,7 @@ const filteredCatalog = computed(() => {
             <strong>reasoning-model capacity spikes, gateway 429 throttling, regional sovereignty, and agent safety collide</strong>.
             An authoritative engineering platform uniting <strong>5 full-stack Microsoft Foundry blueprints (39 chapters)</strong>,
             <strong>6 interactive browser simulators</strong>, <strong>4 flagship industry reference architectures</strong>,
-            a <strong>2026 Architecture Radar</strong>, and <strong>7 executable MIT release gates</strong>.
+            and <strong>7 executable MIT release gates</strong>.
           </p>
 
           <div class="hh-actions no-print">
@@ -432,8 +375,8 @@ const filteredCatalog = computed(() => {
             <a class="ms-btn ms-btn-secondary" :href="withBase('/architectures/')">
               Reference Architectures
             </a>
-            <a class="ms-btn ms-btn-secondary" :href="withBase('/radar/')">
-              2026 Architecture Radar
+            <a class="ms-btn ms-btn-secondary" :href="withBase('/playbooks/')">
+              5 Production Blueprints
             </a>
             <button type="button" class="ms-btn ms-btn-secondary" @click="watchIntroVideo">
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -606,43 +549,14 @@ const filteredCatalog = computed(() => {
       </div>
     </section>
 
-    <!-- Section 02: 2026 Microsoft Foundry Architecture Radar -->
-    <section id="radar" class="hh-section hh-section-alt">
-      <div class="ms-container">
-        <div class="hh-sec-head-row">
-          <div>
-            <span class="hh-step-kicker">02 &middot; 2026 MICROSOFT FOUNDRY ARCHITECTURE RADAR</span>
-            <h2 class="hh-h2">Adopt Now, Architect Carefully &amp; Retire Legacy Pilot Patterns</h2>
-            <p class="hh-sub">
-              Every recommendation separates proven 2026 production standards from 2024–25 anti-patterns—backed by
-              <code>[M]</code> Learn citations, interactive calculators, and automated CI rules.
-            </p>
-          </div>
-          <a class="ms-btn ms-btn-secondary no-print" :href="withBase('/radar/')">
-            Open Full Architecture Radar &rarr;
-          </a>
-        </div>
-
-        <div class="hh-trends-grid">
-          <a v-for="tr in radarHighlights" :key="tr.num" :href="withBase(tr.href)" class="hh-trend-card">
-            <span :class="['hh-week-phase', tr.ring === 'architect' ? 'is-amber' : '']">{{ tr.num }}</span>
-            <h3 class="hh-week-title">{{ tr.title }}</h3>
-            <p class="hh-week-body">{{ tr.shift }}</p>
-            <span class="hh-trend-proof">{{ tr.proof }}</span>
-            <span class="hh-week-exit">{{ tr.cta }} &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 03: Flagship Platform Walkthrough Film -->
+    <!-- Section 02: Flagship Platform Walkthrough Film -->
     <IntroVideoShowcase ref="introVideoRef" />
 
-    <!-- Section 04: End-to-End Connected Reference Architecture -->
+    <!-- Section 03: End-to-End Connected Reference Architecture -->
     <section id="reference-architecture" class="hh-section hh-section-alt">
       <div class="ms-container">
         <div class="hh-sec-head">
-          <span class="hh-step-kicker">03 &middot; UNIFIED PRODUCTION TOPOLOGY</span>
+          <span class="hh-step-kicker">02 &middot; UNIFIED PRODUCTION TOPOLOGY</span>
           <h2 class="hh-h2">How All Five Foundry Layers Interlock on One Request Path</h2>
           <p class="hh-sub">
             Disjointed point guidance leaves fatal seams between data estates, runtimes, gateways, KV caches, and DR stamps.
@@ -738,12 +652,12 @@ const filteredCatalog = computed(() => {
       </div>
     </section>
 
-    <!-- Section 05: Interactive Full-Stack Catalog -->
+    <!-- Section 04: Interactive Full-Stack Catalog -->
     <section id="catalog" class="hh-section">
       <div class="ms-container">
         <div class="hh-sec-head-row">
           <div>
-            <span class="hh-step-kicker">04 &middot; DEEP-DIVE BLUEPRINTS, STUDIO &amp; MIT KITS</span>
+            <span class="hh-step-kicker">03 &middot; DEEP-DIVE BLUEPRINTS, STUDIO &amp; MIT KITS</span>
             <h2 class="hh-h2">Explore All 5 Blueprints, 6 Simulators &amp; 7 Executable Kits</h2>
             <p class="hh-sub">
               Every chapter, white paper, and MIT CLI kit is cross-linked across capacity sizing, gateway traffic control,
