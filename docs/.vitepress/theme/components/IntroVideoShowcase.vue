@@ -47,12 +47,12 @@ const FILMS: Record<FilmId, FilmSpec> = {
     playLabel: 'Play 1:18 Overview Trailer',
     playSub: '1080p HD · Live Studio Demo + Real CI Proof · Sound On',
     ariaLabel: 'Play 1:18 Overview Trailer with sound',
-    playEvent: 'hub-video-play-trailer',
-    playEventTitle: 'Overview Trailer Played (>=3s)',
-    completeEvent: 'hub-video-complete-trailer',
-    completeEventTitle: 'Overview Trailer Completed (>=80%)',
-    downloadEvent: 'hub-video-download-linkedin-mp4',
-    downloadEventTitle: 'Overview Trailer 1:18 MP4 Downloaded',
+    playEvent: 'frontier-video-play-trailer',
+    playEventTitle: 'Frontier Studio 1:18 Trailer Played (>=3s)',
+    completeEvent: 'frontier-video-complete-trailer',
+    completeEventTitle: 'Frontier Studio 1:18 Trailer Completed (>=80%)',
+    downloadEvent: 'frontier-video-download-trailer-mp4',
+    downloadEventTitle: 'Frontier Studio 1:18 Trailer MP4 Downloaded',
   },
   full: {
     id: 'full',
@@ -72,12 +72,12 @@ const FILMS: Record<FilmId, FilmSpec> = {
     playLabel: 'Play Full-Stack Walkthrough (5:47)',
     playSub: '1080p HD · Voiceover + Score · Synchronized Captions',
     ariaLabel: 'Play 5:47 Full-Stack Architecture Walkthrough with sound',
-    playEvent: 'hub-video-play-intro',
-    playEventTitle: 'Hub Walkthrough Film Played (>=3s)',
-    completeEvent: 'hub-video-complete-intro',
-    completeEventTitle: 'Hub Walkthrough Film Completed (>=80%)',
-    downloadEvent: 'hub-video-download-mp4',
-    downloadEventTitle: 'Hub Walkthrough Film MP4 Downloaded',
+    playEvent: 'frontier-video-play-walkthrough',
+    playEventTitle: 'Frontier Studio 5:47 Walkthrough Played (>=3s)',
+    completeEvent: 'frontier-video-complete-walkthrough',
+    completeEventTitle: 'Frontier Studio 5:47 Walkthrough Completed (>=80%)',
+    downloadEvent: 'frontier-video-download-walkthrough-mp4',
+    downloadEventTitle: 'Frontier Studio 5:47 Walkthrough MP4 Downloaded',
   },
 }
 
@@ -97,7 +97,7 @@ type GoatCounterWindow = Window & {
 
 function trackVideoEvent(eventPath: string, title: string) {
   if (typeof window === 'undefined') return
-  const storageKey = `eah_gc_${eventPath}`
+  const storageKey = `efs_gc_${eventPath}`
   if (trackedEvents.has(storageKey)) return
   try {
     if (window.sessionStorage.getItem(storageKey)) {

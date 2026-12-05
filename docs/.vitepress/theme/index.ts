@@ -40,9 +40,11 @@ export default {
         const nextPath = new URL(to, window.location.origin).pathname
         if (nextPath !== lastTrackedPath) {
           lastTrackedPath = nextPath
-          const gc = (window as Window & { goatcounter?: { count?: (vars?: Record<string, unknown>) => void } })
-            .goatcounter
-          gc?.count?.({ path: nextPath })
+          window.setTimeout(() => {
+            const gc = (window as Window & { goatcounter?: { count?: (vars?: Record<string, unknown>) => void } })
+              .goatcounter
+            gc?.count?.({ path: nextPath, title: document.title })
+          }, 0)
         }
       }
     }
