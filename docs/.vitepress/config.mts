@@ -10,7 +10,7 @@ const buildVerifiedStamp = formatPacificTimestamp(buildTimestamp)
 export default defineConfig({
   title: 'Enterprise AI Frontier Studio',
   description:
-    'Enterprise AI Frontier Studio — Flagship Foundry Hub: Customer-Zero validated architecture playbooks, interactive PTU/TCO, BCP & AI Data Strategy calculators, APIM AI Gateway policies, sandboxed agentic RAG patterns, and executable MIT release gates for Microsoft Foundry.',
+    'Enterprise AI Frontier Studio — Flagship Foundry Hub: 6 live frontier AI projects, 2026 Enterprise AI Trends Radar, 5 full-stack Microsoft Foundry blueprints (39 chapters), 6 interactive browser simulators, and 7 executable MIT release gates.',
   lang: 'en-US',
   base,
   cleanUrls: true,
@@ -40,7 +40,7 @@ export default defineConfig({
       {
         property: 'og:image:alt',
         content:
-          'Enterprise AI Frontier Studio — Flagship Foundry Hub: 5 Live Playbooks, Interactive Decision Studio & Executable MIT Release Gates',
+          'Enterprise AI Frontier Studio — Flagship Foundry Hub: 6 Live Frontier AI Projects, 2026 AI Trends Radar, 5 Production Blueprints & 6 Interactive Simulators',
       },
     ],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
@@ -65,7 +65,7 @@ export default defineConfig({
     const pageDesc =
       pageData.description ||
       pageData.frontmatter.description ||
-      'Customer-Zero validated architecture playbooks, interactive PTU/TCO & BCP decision studio, and executable MIT release gates for Microsoft Foundry and Azure AI.'
+      'Flagship Enterprise AI & Microsoft Foundry showcase: 6 live frontier AI projects, 2026 AI Trends Radar, 5 full-stack blueprints, 6 interactive simulators, and 7 MIT release gates.'
 
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],
@@ -84,28 +84,13 @@ export default defineConfig({
 
     nav: [
       { text: 'Overview', link: '/' },
+      { text: 'Frontier Showcase', link: '/showcase/' },
+      { text: '2026 AI Trends', link: '/trends/' },
       {
-        text: 'Operating Model',
+        text: 'Blueprints',
         items: [
           {
-            text: '01 · 5-Stage Industrialization Factory',
-            link: '/operating-model/industrialization-pipeline',
-          },
-          {
-            text: '02 · Governance & Evidence Discipline',
-            link: '/operating-model/governance-and-quality',
-          },
-          {
-            text: '03 · 3-Week Delivery & Scoping',
-            link: '/operating-model/delivery-scoping',
-          },
-        ],
-      },
-      {
-        text: 'Playbooks',
-        items: [
-          {
-            text: 'Architecture Catalog (All 5 Live Tracks)',
+            text: 'All 5 Production Blueprints (39 Ch)',
             link: '/playbooks/',
           },
           {
@@ -136,7 +121,7 @@ export default defineConfig({
       },
       { text: 'Decision Studio', link: '/studio/' },
       {
-        text: 'Papers & Kits',
+        text: 'Kits & Papers',
         items: [
           { text: 'All White Papers & MIT Kits', link: '/papers/' },
           {
@@ -561,20 +546,16 @@ export default defineConfig({
       },
     },
 
-    editLink: {
-      pattern: 'https://github.com/jluocsa/enterprise-ai-frontier-studio/edit/main/docs/:path',
-      text: 'Suggest an edit to this page on GitHub',
-    },
-
     socialLinks: [
       { icon: 'github', link: 'https://github.com/jluocsa/enterprise-ai-frontier-studio' },
+      { icon: 'linkedin', link: 'https://www.linkedin.com/in/jluous/' },
     ],
 
     footer: {
       message:
-        'Enterprise AI Frontier Studio — Flagship Foundry Hub &middot; Customer-Zero validated patterns grounded in public <a href="https://learn.microsoft.com/en-us/azure/foundry/" target="_blank" rel="noopener">Microsoft Learn</a> documentation.',
+        'Enterprise AI Frontier Studio — Flagship Foundry Hub &middot; Curated by <a href="https://www.linkedin.com/in/jluous/" target="_blank" rel="noopener">John Luo</a> &middot; Grounded in public <a href="https://learn.microsoft.com/en-us/azure/foundry/" target="_blank" rel="noopener">Microsoft Learn</a> documentation.',
       copyright:
-        '&copy; 2026 Contributors &middot; Documentation under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> &middot; Code, Policies &amp; Engineering Kits under <a href="https://github.com/jluocsa/enterprise-ai-frontier-studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>',
+        '&copy; 2026 John Luo (@jluocsa) &middot; Documentation under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> &middot; Code, Policies &amp; Engineering Kits under <a href="https://github.com/jluocsa/enterprise-ai-frontier-studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>',
     },
   },
 })

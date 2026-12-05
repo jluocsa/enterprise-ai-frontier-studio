@@ -123,8 +123,8 @@ const tracks = [
           <span class="ms-hero-accent">39 Deep-Dive Chapters &amp; 64 Release Gates</span>
         </h1>
         <p class="ce-lead">
-          Each playbook owns one critical production layer of an enterprise Microsoft Foundry platform—complete with
-          <strong>Customer-Zero provenance</strong>, progressive SVG blueprints, <code>[M]</code> Microsoft Learn source matrices,
+          Each blueprint owns one critical production layer of an enterprise Microsoft Foundry platform—complete with
+          <strong>real-world workload patterns</strong>, progressive SVG architectures, <code>[M]</code> Microsoft Learn source matrices,
           interactive calculators, and MIT release-gate automation.
         </p>
       </div>
@@ -138,7 +138,7 @@ const tracks = [
             <span class="ce-track-status">{{ t.status }}</span>
           </div>
           <h2 class="ce-track-title">{{ t.title }}</h2>
-          <p class="ce-track-prov"><strong>Sanitized Provenance:</strong> {{ t.provenance }}</p>
+          <p class="ce-track-prov"><strong>Reference Workload Pattern:</strong> {{ t.provenance }}</p>
           <p class="ce-track-prob">{{ t.problem }}</p>
 
           <div class="ce-chap-grid">

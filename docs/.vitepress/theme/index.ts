@@ -5,6 +5,8 @@ import ApimPolicyBuilder from './components/ApimPolicyBuilder.vue'
 import BcpResidencyAdvisor from './components/BcpResidencyAdvisor.vue'
 import CatalogExplorer from './components/CatalogExplorer.vue'
 import DataStrategyAdvisor from './components/DataStrategyAdvisor.vue'
+import FrontierShowcase from './components/FrontierShowcase.vue'
+import FrontierTrends from './components/FrontierTrends.vue'
 import HubHome from './components/HubHome.vue'
 import IntakeScorecard from './components/IntakeScorecard.vue'
 import IntroVideoShowcase from './components/IntroVideoShowcase.vue'
@@ -22,6 +24,8 @@ export default {
     app.component('BcpResidencyAdvisor', BcpResidencyAdvisor)
     app.component('CatalogExplorer', CatalogExplorer)
     app.component('DataStrategyAdvisor', DataStrategyAdvisor)
+    app.component('FrontierShowcase', FrontierShowcase)
+    app.component('FrontierTrends', FrontierTrends)
     app.component('HubHome', HubHome)
     app.component('IntakeScorecard', IntakeScorecard)
     app.component('IntroVideoShowcase', IntroVideoShowcase)
