@@ -18,8 +18,6 @@ interface FilmSpec {
   webm?: string
   vtt: string
   vttDefault: boolean
-  srt?: string
-  srtFilename?: string
   playLabel: string
   playSub: string
   ariaLabel: string
@@ -46,8 +44,6 @@ const FILMS: Record<FilmId, FilmSpec> = {
     mp4Filename: 'enterprise-ai-frontier-studio-linkedin.mp4',
     vtt: '/video/enterprise-ai-frontier-studio-linkedin.vtt',
     vttDefault: false,
-    srt: '/video/enterprise-ai-frontier-studio-linkedin.srt',
-    srtFilename: 'enterprise-ai-frontier-studio-linkedin.srt',
     playLabel: 'Play 1:18 Overview Trailer',
     playSub: '1080p HD · Live Studio Demo + Real CI Proof · Sound On',
     ariaLabel: 'Play 1:18 Overview Trailer with sound',
@@ -250,15 +246,6 @@ defineExpose({ playFromStart })
                 />
               </svg>
               <span>{{ activeFilmId === 'trailer' ? 'Download 1:18 Trailer (MP4)' : 'Download 5:47 Walkthrough (MP4)' }}</span>
-            </a>
-            <a
-              v-if="activeFilm.srt"
-              class="ms-btn ms-btn-secondary ivs-dl-btn"
-              :href="withBase(activeFilm.srt)"
-              :download="activeFilm.srtFilename"
-              @click="trackVideoEvent('hub-video-download-trailer-srt', 'Overview Trailer SRT Captions Downloaded')"
-            >
-              <span>Captions (.srt)</span>
             </a>
           </div>
         </div>
