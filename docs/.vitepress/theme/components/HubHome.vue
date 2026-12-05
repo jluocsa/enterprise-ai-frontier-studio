@@ -7,7 +7,7 @@ import { useVerifiedStamp } from '../useVerifiedStamp'
 const copiedPitch = ref(false)
 const introVideoRef = ref<InstanceType<typeof IntroVideoShowcase> | null>(null)
 const selectedLayerIdx = ref(0)
-const activeShowcaseFilter = ref<'all' | 'agents' | 'safety' | 'platform'>('all')
+const activeArchFilter = ref<'all' | 'regulated' | 'agentic' | 'sovereign'>('all')
 const activeFilter = ref<'all' | 'playbooks' | 'studio' | 'kits'>('all')
 const searchQuery = ref('')
 const verifiedStamp = useVerifiedStamp()
@@ -18,11 +18,12 @@ function watchIntroVideo() {
 
 async function copyCustomerPitch() {
   const pitch = [
-    `Enterprise AI Frontier Studio — Flagship Foundry Hub (v2.0 · Verified ${verifiedStamp.value})`,
-    `• 6 Live Frontier AI Projects: 6-tool Microsoft Foundry Decision Studio, AG-UI + ACA microVM App-Operating Agent Harness, Multi-Agent MAF + MCP PR Triage & Self-Review Critic, Multi-Turn Adversarial Safety Benchmark (sentinel-evals), .NET 10 Regulatory Agentic RAG Scanner, and a 24/7 Autonomous Dual-Agent Self-Evolving Loop.`,
-    `• 2026 Frontier AI Trends & 5 Full-Stack Blueprints (39 Chapters): GPT-5.6/6/6.1 KV Prefix Caching & PTU Economics, Multi-Backend APIM AI Gateway, Multi-Region BCP & Residency, Sandboxed Agentic RAG + Deterministic Evals, and Unified AI Data Plane (Fabric IQ, Purview DSPM & Cosmos DiskANN+RRF).`,
-    `• Verified Engineering Outcomes: 2.56× PTU capacity spike eliminated · 71% peak-season TCO saved · <15s gateway failover RTO · 64 automated release gates & 7 MIT kits.`,
-    `• Explore Live Showcase: https://jluocsa.github.io/enterprise-ai-frontier-studio/`,
+    `Enterprise AI Frontier Studio — Flagship Foundry Hub (v2.1 · Verified ${verifiedStamp.value})`,
+    `• Full-Stack Scope: 5 Microsoft Foundry production blueprints (39 chapters) covering Prompt Caching & PTU Economics (GPT-5.6/6/6.1), Multi-Backend APIM AI Gateway, Multi-Region BCP & Residency, 3-Tier ACA MicroVM Agentic RAG + Deterministic Evals, and Unified AI Data Strategy (Fabric IQ, Purview DSPM & Cosmos DiskANN+RRF).`,
+    `• Flagship Reference Architectures & 2026 Radar: 4 industry-grade topologies (Regulated Financial/Assurance, App-Operating Agent Platform, Sovereign Multi-Region BCP, Fabric–Foundry Data Plane) + Adopt/Architect/Retire technical radar.`,
+    `• Verified Engineering Outcomes: 2.56× PTU capacity spike eliminated · 71% peak-season TCO saved · <15s gateway failover RTO · ≤5m regulated ACL tombstoning · 64 automated CI gates.`,
+    `• Interactive Platform & MIT Kits: 6 browser-native engineering simulators + 7 zero-dependency Python CLIs, APIM XML policy & App Insights KQL workbooks.`,
+    `• Platform URL: https://jluocsa.github.io/enterprise-ai-frontier-studio/`,
   ].join('\n')
   try {
     await navigator.clipboard.writeText(pitch)
@@ -112,23 +113,23 @@ const headlineStats = [
   {
     value: '71%',
     label: 'Peak-Season AI TCO Saved',
-    detail: 'Right-sized steady PTU-M baseline paired with APIM 429 Retry-After spillover to Standard PAYG during 4× bursts.',
+    detail: 'Right-sized steady PTU-M baseline paired with APIM 429 Retry-After spillover to Standard PAYG during 4× filing cliffs.',
   },
   {
-    value: '6 Projects',
-    label: 'Live Frontier AI Showcase',
-    detail: 'App-operating AG-UI microVM agents, multi-agent MAF+MCP critics, adversarial safety evals, .NET 10 RAG & dual-agent loops.',
+    value: '<15s RTO',
+    label: 'Sovereign Multi-Region Failover',
+    detail: 'Cold-cache surge budgeting, pinned model snapshot parity, and quarterly Game-Day failover verification.',
   },
   {
     value: '64 Gates · 6 Tools',
-    label: 'Interactive Studio & MIT Kits',
+    label: 'Interactive Studio & MIT CI Kits',
     detail: 'Browser-native PTU/APIM/BCP/Sandbox/Data simulators backed by 7 zero-dependency Python, XML & KQL CI gates.',
   },
 ]
 
-interface ShowcaseCard {
+interface EnterpriseArchCard {
   id: string
-  category: 'agents' | 'safety' | 'platform'
+  domain: 'regulated' | 'agentic' | 'sovereign'
   code: string
   metric: string
   tone: 'live' | 'gateway' | 'bcp' | 'agent' | 'profile' | 'studio'
@@ -137,161 +138,132 @@ interface ShowcaseCard {
   stack: string[]
   primaryHref: string
   primaryLabel: string
-  primaryExternal?: boolean
   secondaryHref: string
   secondaryLabel: string
 }
 
-const showcaseProjects: ShowcaseCard[] = [
+const enterpriseArchitectures: EnterpriseArchCard[] = [
   {
-    id: 'frontier-decision-studio',
-    category: 'platform',
-    code: 'FLAGSHIP 01 · INTERACTIVE STUDIO',
-    metric: '6 Live Calculators · Action @v1',
+    id: 'regulated-financial-assurance',
+    domain: 'regulated',
+    code: 'ARCH 01 · REGULATED FINANCIAL & ASSURANCE',
+    metric: '2.56× PTU Saved · 71% TCO Cut',
     tone: 'live',
-    title: 'Enterprise AI Frontier Studio & 6-Tool Workbench',
+    title: 'Multi-Engagement Ethical-Wall & Filing-Cliff Capacity Platform',
     summary:
-      'Browser-native Microsoft Foundry architecture studio combining two-regime GPT-5.6/6/6.1 PTU sizing, APIM spillover XML builder, BCP cold-cache surge modeling, ACA sandbox/eval builder, AI Data Strategy advisor & 7 MIT gates.',
-    stack: ['Microsoft Foundry', 'GPT-5.6 / 6 / 6.1', 'Azure APIM', 'Fabric IQ', 'Cosmos DiskANN'],
-    primaryHref: '/studio/',
-    primaryLabel: 'Launch Decision Studio',
-    secondaryHref: '/showcase/#frontier-decision-studio',
-    secondaryLabel: 'Case Study',
+      'Posture A zero-client-cache isolation, Pos 1–6 deterministic prefix ordering, >15 RPM prompt_cache_key sharding, out-of-band x-cost-center FinOps OTel, and steady PTU-M + APIM PAYG spillover across 4× seasonal bursts.',
+    stack: ['GPT-5.6 / 6 / 6.1', 'PTU-M + APIM Spillover', 'Ethical Walls', 'Purview DSPM', 'pcr_lint.py'],
+    primaryHref: '/studio/#ptu',
+    primaryLabel: 'Model PTU & TCO',
+    secondaryHref: '/architectures/#regulated-financial-assurance',
+    secondaryLabel: 'Full Architecture',
   },
   {
-    id: 'sandboxed-agent-harness',
-    category: 'agents',
-    code: 'FLAGSHIP 02 · AG-UI + MICROVMS',
-    metric: '3-Tier MicroVM Isolation',
+    id: 'sandboxed-agentic-platform',
+    domain: 'agentic',
+    code: 'ARCH 02 · ENTERPRISE AGENTIC PLATFORM',
+    metric: '100% MicroVM · ≥95% Citations',
     tone: 'agent',
-    title: 'Sandboxed App-Operating Agent Harness',
+    title: '3-Tier ACA MicroVM Agentic RAG & Deterministic CI Eval Stack',
     summary:
-      'Embedded AI copilot that actively operates a live web app—navigating views, mutating real CRUD records, retrieving grounded citations via Foundry IQ, and executing tools inside isolated ACA Dynamic Sessions over AG-UI SSE.',
-    stack: ['AG-UI SSE', 'ACA Dynamic Sessions', 'Foundry IQ', 'FastAPI', 'Python'],
-    primaryHref: 'https://github.com/jluocsa/personal-assistant-agent-harness',
-    primaryLabel: 'View GitHub Repo',
-    primaryExternal: true,
-    secondaryHref: '/playbooks/agentic-rag-evals/02-sandboxed-agent-harness',
-    secondaryLabel: 'Sandbox Blueprint',
+      'Stateless web orchestrator isolated from ephemeral ACA Dynamic Sessions microVMs, unbuffered AG-UI SSE streaming, Foundry IQ grounded retrieval, and deterministic ARG001–ARG007 CI acceptance contracts.',
+    stack: ['ACA Dynamic Sessions', 'AG-UI SSE', 'Foundry IQ MCP', 'ARG001–007', 'gen_ai.* OTel'],
+    primaryHref: '/studio/#agent-eval',
+    primaryLabel: 'Size Pool & Evals',
+    secondaryHref: '/architectures/#sandboxed-agentic-platform',
+    secondaryLabel: 'Full Architecture',
   },
   {
-    id: 'multi-agent-critic-pipeline',
-    category: 'agents',
-    code: 'FLAGSHIP 03 · MAF + MCP CRITIC',
-    metric: '5-Stage Multi-Agent · ★5 OSS',
-    tone: 'profile',
-    title: 'Multi-Agent PR Triage & Self-Review Critic Suite',
-    summary:
-      'Production Microsoft Agent Framework (MAF) pipelines (oss-tracker-agent & oss-status-tracker): Analyzer + gated CI log Deep-Dive + deterministic Executor + Drafter + independent Self-Review Critic, plus declarative MCP workflows.',
-    stack: ['Microsoft Agent Framework', 'MCP', 'Azure OpenAI', 'GitHub Actions', 'Python'],
-    primaryHref: 'https://github.com/jluocsa/oss-tracker-agent',
-    primaryLabel: 'View GitHub Repo',
-    primaryExternal: true,
-    secondaryHref: '/showcase/#multi-agent-critic-pipeline',
-    secondaryLabel: 'Architecture',
-  },
-  {
-    id: 'adversarial-safety-evals',
-    category: 'safety',
-    code: 'FLAGSHIP 04 · SAFETY & EVALS',
-    metric: '4 Multi-Turn Attack Vectors',
+    id: 'sovereign-multi-region-bcp',
+    domain: 'sovereign',
+    code: 'ARCH 03 · SOVEREIGN MULTI-REGION BCP',
+    metric: '<15s Gateway RTO · 0 Drift',
     tone: 'bcp',
-    title: 'Sentinel Evals & Deterministic CI Contracts',
+    title: 'Data Zone & Regional Stamp Failover with Cold-Cache Surge Buffering',
     summary:
-      'Clean-room multi-turn adversarial LLM safety benchmark (role-play, stateful confirmation, language mixing, obfuscation) tracking unsafe-allow vs. over-refusal with PyTorch baselines—paired with ARG001–ARG007 CI gates.',
-    stack: ['PyTorch', 'Multi-Turn Red-Team', 'ARG001–007', 'Waza Evals', 'Python'],
-    primaryHref: 'https://github.com/jluocsa/sentinel-evals',
-    primaryLabel: 'View GitHub Repo',
-    primaryExternal: true,
-    secondaryHref: '/studio/#agent-eval',
-    secondaryLabel: 'Eval Builder',
+      'Matches Global, Data Zone, and Regional PTU-M boundaries to regulatory sovereignty tiers, absorbs 2×+ cold-cache failover surges via Standard PAYG overflow, and syncs Cosmos DB + AI Search stamps.',
+    stack: ['Data Zone / Regional', 'Retry-After Breakers', 'Cold-Cache Surge', 'bcp_snapshot_gate.py', 'Game-Day Drills'],
+    primaryHref: '/studio/#bcp',
+    primaryLabel: 'Model Surge & DR',
+    secondaryHref: '/architectures/#sovereign-multi-region-bcp',
+    secondaryLabel: 'Full Architecture',
   },
   {
-    id: 'regulatory-agentic-rag',
-    category: 'platform',
-    code: 'FLAGSHIP 05 · .NET 10 AGENTIC RAG',
-    metric: 'Effective-Date Audit Lineage',
-    tone: 'studio',
-    title: 'Regulatory Horizon-Scanning Agentic RAG (.NET 10)',
+    id: 'unified-fabric-foundry-data-plane',
+    domain: 'sovereign',
+    code: 'ARCH 04 · UNIFIED AI DATA PLANE',
+    metric: '≤5m ACL SLA · 100% Labels',
+    tone: 'profile',
+    title: 'Tri-Store Grounding: Fabric IQ, Foundry IQ & Cosmos DiskANN + RRF',
     summary:
-      'Enterprise .NET 10 + Microsoft Agent Framework agentic RAG scanner for regulated auditors—distinguishing publication date vs. in-force date vs. tax-year scope across authoritative primary sources with versioned audit exports.',
-    stack: ['.NET 10', 'C#', 'Microsoft Agent Framework', 'Agentic RAG', 'Regulated AI'],
-    primaryHref: 'https://github.com/jluocsa/agentic-rag-scanner',
-    primaryLabel: 'View GitHub Repo',
-    primaryExternal: true,
-    secondaryHref: '/playbooks/prompt-caching/profiles/regulated-multi-engagement',
-    secondaryLabel: 'Ethical-Wall Profile',
-  },
-  {
-    id: 'autonomous-dual-agent',
-    category: 'safety',
-    code: 'FLAGSHIP 06 · AUTONOMOUS DUAL-AGENT',
-    metric: 'Zero Self-Approval Loop',
-    tone: 'gateway',
-    title: '24/7 Dual-Agent Self-Evolving Architecture Engine',
-    summary:
-      'Guardrailed autonomous engineering loop separating an isolated Git-worktree Author Agent from an independent Read-Only ARB Critic emitting deterministic JSON verdicts before merge and deployment.',
-    stack: ['Copilot SDK Agents', 'Git Worktrees', 'JSON Verdicts', '6-Gate CI', 'Node.js'],
-    primaryHref: '/showcase/#autonomous-dual-agent-blueprint',
-    primaryLabel: 'Inspect Architecture',
-    secondaryHref: '/playbooks/agentic-rag-evals/05-otel-tracing-release-gates',
-    secondaryLabel: 'Release Gates',
+      'Eliminates flat vector-dump KPI hallucinations by routing structured BI to Fabric IQ (dedicated F-SKU), corpora to AI Search aliases, and operational memory to tenant-partitioned Cosmos DiskANN + RRF under Purview DSPM.',
+    stack: ['Fabric IQ / OneLake', 'Purview DSPM', 'Cosmos DiskANN + RRF', 'DRG001–007', 'ACL Tombstoning'],
+    primaryHref: '/studio/#data-strategy',
+    primaryLabel: 'Launch Data Advisor',
+    secondaryHref: '/architectures/#unified-fabric-foundry-data-plane',
+    secondaryLabel: 'Full Architecture',
   },
 ]
 
-const filteredShowcase = computed(() => {
-  if (activeShowcaseFilter.value === 'all') return showcaseProjects
-  return showcaseProjects.filter(p => p.category === activeShowcaseFilter.value)
+const filteredArchitectures = computed(() => {
+  if (activeArchFilter.value === 'all') return enterpriseArchitectures
+  return enterpriseArchitectures.filter(a => a.domain === activeArchFilter.value)
 })
 
-const frontierTrends = [
+const radarHighlights = [
   {
-    num: 'TREND 01',
-    title: 'Reasoning-Era Inference Economics (GPT-5.6 → 6.1)',
-    shift: 'Un-tuned PAYG prompts → Pos 1–6 KV prefix caching, >15 RPM key sharding & PTU-M + PAYG spillover.',
+    num: 'ADOPT NOW · 01',
+    ring: 'adopt',
+    title: 'Pos 1–6 KV Prefix Engineering & Two-Regime PTU Math',
+    shift: 'Retire Pos-1 dynamic timestamps & flat peak PTUs → Adopt static-first prefixes, >15 RPM key sharding & APIM PAYG spillover.',
     proof: '2.56× PTU spike eliminated · 71% TCO saved',
     href: '/studio/#ptu',
     cta: 'Open PTU Simulator',
   },
   {
-    num: 'TREND 02',
-    title: 'App-Operating Agents in MicroVM Sandboxes & AG-UI',
-    shift: 'Passive chat sidebars → Embedded agents mutating real app state inside ACA Dynamic Sessions over AG-UI SSE.',
-    proof: '100% microVM session isolation · Zero SSE stalls',
+    num: 'ADOPT NOW · 02',
+    ring: 'adopt',
+    title: 'Managed-Identity APIM AI Gateway & Cold-Cache BCP',
+    shift: 'Retire direct SDK keys & paper DR plans → Adopt Retry-After breakers, unbuffered SSE, out-of-band FinOps & <15s failover.',
+    proof: '<15s gateway RTO · Zero 429s surfaced',
+    href: '/studio/#apim',
+    cta: 'Build APIM Policy',
+  },
+  {
+    num: 'ADOPT NOW · 03',
+    ring: 'adopt',
+    title: '3-Tier MicroVM-Sandboxed Agents over AG-UI SSE',
+    shift: 'Retire in-process tool execution → Adopt ephemeral ACA Dynamic Sessions microVMs + Foundry IQ grounded citations.',
+    proof: '100% microVM isolation · ≥95% citation precision',
     href: '/playbooks/agentic-rag-evals/02-sandboxed-agent-harness',
-    cta: 'Explore 3-Tier Harness',
+    cta: 'Read Sandbox Blueprint',
   },
   {
-    num: 'TREND 03',
-    title: 'Multi-Agent Critic Loops & MCP Interoperability',
-    shift: 'Monolithic mega-prompts → Specialist MAF graphs (Analyzer → Deep-Dive → Executor → Independent Critic) over MCP.',
-    proof: 'Audited digests · Deterministic + MAF A/B parity',
-    href: '/showcase/#multi-agent-critic-pipeline',
-    cta: 'Inspect MAF Suite',
-  },
-  {
-    num: 'TREND 04',
-    title: 'Deterministic CI Eval Contracts + Adversarial Safety',
-    shift: 'Flaky LLM-only vibes → CI acceptance contracts (ARG001–007) + multi-turn role-play & obfuscation red-teaming.',
-    proof: 'Unsafe-allow vs. over-refusal frontier tracked in CI',
-    href: '/studio/#agent-eval',
-    cta: 'Build Eval Contracts',
-  },
-  {
-    num: 'TREND 05',
-    title: 'Unified AI Data Plane (Fabric IQ · Purview · Cosmos)',
-    shift: 'Flat vector dumps → Tri-store routing across Fabric IQ, Foundry IQ & Cosmos DiskANN+RRF under Purview DSPM.',
-    proof: '≤5m regulated ACL tombstoning · 100% label inheritance',
+    num: 'ADOPT NOW · 04',
+    ring: 'adopt',
+    title: 'Tri-Store AI Data Plane (Fabric IQ · Purview · Cosmos)',
+    shift: 'Retire flat vector BI dumps & 24h ACL crawls → Adopt Fabric IQ F-SKU isolation, Purview labels & ≤5m ACL tombstoning.',
+    proof: '≤5m ACL revocation · 0 poisoned chunks',
     href: '/studio/#data-strategy',
     cta: 'Launch Data Advisor',
   },
   {
-    num: 'TREND 06',
-    title: 'Sovereign AI Gateways & Cold-Cache-Proof BCP',
-    shift: 'Direct SDK keys & paper DR → APIM Retry-After spillover, Data Zone residency & <15s Game-Day failover drills.',
-    proof: '<15s gateway RTO · Cold-cache surge absorbed cleanly',
-    href: '/studio/#bcp',
-    cta: 'Model BCP & Gateway',
+    num: 'ADOPT NOW · 05',
+    ring: 'adopt',
+    title: 'Deterministic CI Eval Contracts + Multi-Turn Safety',
+    shift: 'Retire flaky LLM-only CI vibes → Adopt ARG001–007 trace contracts paired with multi-turn adversarial red-teaming.',
+    proof: '0 critical regressions · Unsafe-allow tracked',
+    href: '/studio/#agent-eval',
+    cta: 'Build Eval Contract',
+  },
+  {
+    num: 'ARCHITECT CAREFULLY · 06',
+    ring: 'architect',
+    title: 'Privilege-Separated Multi-Agent Critic & Governance Loops',
+    shift: 'Retire unrestricted write-access swarms → Isolate write agents in sandboxes gated by independent Read-Only Critic verdicts.',
+    proof: 'Zero self-approval · Machine-verifiable gates',
+    href: '/architectures/#autonomous-governance-engine',
+    cta: 'Inspect Critic Topology',
   },
 ]
 
@@ -431,7 +403,7 @@ const filteredCatalog = computed(() => {
         <div class="hh-hero-copy">
           <div class="ms-eyebrow">
             <span class="ms-eyebrow-dot"></span>
-            <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; 2026 FRONTIER AI SHOWCASE</span>
+            <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; FLAGSHIP ENTERPRISE PLATFORM</span>
           </div>
 
           <h1 class="hh-title">
@@ -440,16 +412,16 @@ const filteredCatalog = computed(() => {
           </h1>
 
           <p class="hh-lead">
-            Enterprise AI initiatives rarely stall in a demo—they stall at production scale when
-            <strong>reasoning-model capacity spikes, gateway throttling, regional sovereignty, and agent safety collide</strong>.
-            Explore <strong>6 live frontier AI projects</strong>, a <strong>2026 Enterprise AI Trends Radar</strong>,
-            <strong>5 full-stack Microsoft Foundry blueprints</strong>, <strong>6 interactive browser simulators</strong>,
-            and <strong>7 executable MIT release gates</strong>.
+            Enterprise AI programs rarely stall in a prototype—they stall at production scale when
+            <strong>reasoning-model capacity spikes, gateway 429 throttling, regional sovereignty, and agent safety collide</strong>.
+            An authoritative engineering platform uniting <strong>5 full-stack Microsoft Foundry blueprints (39 chapters)</strong>,
+            <strong>6 interactive browser simulators</strong>, <strong>4 flagship industry reference architectures</strong>,
+            a <strong>2026 Architecture Radar</strong>, and <strong>7 executable MIT release gates</strong>.
           </p>
 
           <div class="hh-actions no-print">
-            <a class="ms-btn ms-btn-primary" :href="withBase('/showcase/')">
-              <span>Explore 6 Frontier Projects</span>
+            <a class="ms-btn ms-btn-primary" :href="withBase('/studio/')">
+              <span>Launch 6-Tool Decision Studio</span>
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
                 <path
                   fill="currentColor"
@@ -457,8 +429,11 @@ const filteredCatalog = computed(() => {
                 />
               </svg>
             </a>
-            <a class="ms-btn ms-btn-secondary" :href="withBase('/studio/')">
-              Launch 6-Tool Decision Studio
+            <a class="ms-btn ms-btn-secondary" :href="withBase('/architectures/')">
+              Reference Architectures
+            </a>
+            <a class="ms-btn ms-btn-secondary" :href="withBase('/radar/')">
+              2026 Architecture Radar
             </a>
             <button type="button" class="ms-btn ms-btn-secondary" @click="watchIntroVideo">
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -466,9 +441,6 @@ const filteredCatalog = computed(() => {
               </svg>
               <span>Watch 5:45 Film</span>
             </button>
-            <a class="ms-btn ms-btn-secondary" :href="withBase('/trends/')">
-              2026 AI Trends Radar
-            </a>
             <button type="button" class="ms-btn ms-btn-ghost" @click="copyCustomerPitch">
               {{ copiedPitch ? '✓ Copied Executive Brief' : 'Copy Executive Brief' }}
             </button>
@@ -491,7 +463,7 @@ const filteredCatalog = computed(() => {
             <span class="ev-badge ev-agree">[Agree] 64 CI Gates</span>
             <span class="pb-chip pb-chip-verified">
               <span class="ms-live-dot" aria-hidden="true"></span>
-              <span>Flagship Showcase &middot; Verified {{ verifiedStamp }}</span>
+              <span>v2.1 Full-Stack &middot; Verified {{ verifiedStamp }}</span>
             </span>
           </div>
         </div>
@@ -560,78 +532,73 @@ const filteredCatalog = computed(() => {
       </div>
     </section>
 
-    <!-- Section 01: Flagship Frontier Project Showcase -->
-    <section id="frontier-showcase" class="hh-section">
+    <!-- Section 01: Flagship Enterprise Reference Architectures -->
+    <section id="architectures" class="hh-section">
       <div class="ms-container">
         <div class="hh-sec-head-row">
           <div>
-            <span class="hh-step-kicker">01 &middot; FLAGSHIP FRONTIER PROJECT SHOWCASE</span>
-            <h2 class="hh-h2">Six Live Systems Built for 2026 Enterprise AI Scale</h2>
+            <span class="hh-step-kicker">01 &middot; FLAGSHIP ENTERPRISE REFERENCE ARCHITECTURES</span>
+            <h2 class="hh-h2">Four Production Topologies Engineered for Regulated Scale</h2>
             <p class="hh-sub">
-              Real, inspectable engineering artifacts spanning Microsoft Foundry, Microsoft Agent Framework, AG-UI + ACA microVM
-              sandboxes, multi-turn adversarial safety red-teaming, .NET 10 agentic RAG, and guardrailed dual-agent loops.
+              Sanitized Fortune-500 reference architectures uniting Microsoft Foundry capacity math, APIM spillover gateways,
+              ACA microVM sandboxes, sovereign multi-region DR stamps, and Fabric–Purview–Cosmos AI data planes.
             </p>
           </div>
 
           <div class="hh-filter-controls no-print">
-            <div class="hh-filter-pills" role="group" aria-label="Filter frontier showcase projects">
+            <div class="hh-filter-pills" role="group" aria-label="Filter reference architectures by domain">
               <button
                 type="button"
-                :class="['hh-pill', { active: activeShowcaseFilter === 'all' }]"
-                @click="activeShowcaseFilter = 'all'"
+                :class="['hh-pill', { active: activeArchFilter === 'all' }]"
+                @click="activeArchFilter = 'all'"
               >
-                All 6 Projects
+                All 4 Topologies
               </button>
               <button
                 type="button"
-                :class="['hh-pill', { active: activeShowcaseFilter === 'agents' }]"
-                @click="activeShowcaseFilter = 'agents'"
+                :class="['hh-pill', { active: activeArchFilter === 'regulated' }]"
+                @click="activeArchFilter = 'regulated'"
               >
-                Agentic Systems
+                Regulated &amp; Financial
               </button>
               <button
                 type="button"
-                :class="['hh-pill', { active: activeShowcaseFilter === 'safety' }]"
-                @click="activeShowcaseFilter = 'safety'"
+                :class="['hh-pill', { active: activeArchFilter === 'agentic' }]"
+                @click="activeArchFilter = 'agentic'"
               >
-                Safety &amp; Autonomous Loops
+                Agentic Platforms
               </button>
               <button
                 type="button"
-                :class="['hh-pill', { active: activeShowcaseFilter === 'platform' }]"
-                @click="activeShowcaseFilter = 'platform'"
+                :class="['hh-pill', { active: activeArchFilter === 'sovereign' }]"
+                @click="activeArchFilter = 'sovereign'"
               >
-                Foundry Platform &amp; RAG
+                Sovereign BCP &amp; Data
               </button>
             </div>
-            <a class="hh-all-link" :href="withBase('/showcase/')">
-              Open Full Architectural Showcase &rarr;
+            <a class="hh-all-link" :href="withBase('/architectures/')">
+              Inspect All Reference Architectures &rarr;
             </a>
           </div>
         </div>
 
-        <div class="hh-catalog-grid">
-          <article v-for="proj in filteredShowcase" :key="proj.id" class="hh-cat-card hh-proj-card">
+        <div class="hh-arch-grid">
+          <article v-for="arch in filteredArchitectures" :key="arch.id" class="hh-cat-card hh-proj-card">
             <div class="hh-proj-top">
-              <span :class="['hh-cat-badge', `tone-${proj.tone}`]">{{ proj.code }}</span>
-              <span class="hh-proj-metric">{{ proj.metric }}</span>
+              <span :class="['hh-cat-badge', `tone-${arch.tone}`]">{{ arch.code }}</span>
+              <span class="hh-proj-metric">{{ arch.metric }}</span>
             </div>
-            <h3 class="hh-cat-title">{{ proj.title }}</h3>
-            <p class="hh-cat-summary">{{ proj.summary }}</p>
+            <h3 class="hh-cat-title">{{ arch.title }}</h3>
+            <p class="hh-cat-summary">{{ arch.summary }}</p>
             <div class="hh-cat-tags">
-              <span v-for="tech in proj.stack" :key="tech" class="hh-tag">{{ tech }}</span>
+              <span v-for="tech in arch.stack" :key="tech" class="hh-tag">{{ tech }}</span>
             </div>
             <div class="hh-proj-footer">
-              <a
-                class="hh-drawer-link-primary"
-                :href="proj.primaryExternal ? proj.primaryHref : withBase(proj.primaryHref)"
-                :target="proj.primaryExternal ? '_blank' : undefined"
-                :rel="proj.primaryExternal ? 'noopener' : undefined"
-              >
-                {{ proj.primaryLabel }} {{ proj.primaryExternal ? '↗' : '→' }}
+              <a class="hh-drawer-link-primary" :href="withBase(arch.primaryHref)">
+                {{ arch.primaryLabel }} &rarr;
               </a>
-              <a class="hh-drawer-link-sec" :href="withBase(proj.secondaryHref)">
-                {{ proj.secondaryLabel }} &rarr;
+              <a class="hh-drawer-link-sec" :href="withBase(arch.secondaryHref)">
+                {{ arch.secondaryLabel }} &rarr;
               </a>
             </div>
           </article>
@@ -639,25 +606,26 @@ const filteredCatalog = computed(() => {
       </div>
     </section>
 
-    <!-- Section 02: 2026 Enterprise Frontier AI Trends Radar -->
-    <section id="frontier-trends" class="hh-section hh-section-alt">
+    <!-- Section 02: 2026 Microsoft Foundry Architecture Radar -->
+    <section id="radar" class="hh-section hh-section-alt">
       <div class="ms-container">
         <div class="hh-sec-head-row">
           <div>
-            <span class="hh-step-kicker">02 &middot; 2026 ENTERPRISE FRONTIER AI TRENDS RADAR</span>
-            <h2 class="hh-h2">Six Shifts Separating Production Leaders from Stalled Pilots</h2>
+            <span class="hh-step-kicker">02 &middot; 2026 MICROSOFT FOUNDRY ARCHITECTURE RADAR</span>
+            <h2 class="hh-h2">Adopt Now, Architect Carefully &amp; Retire Legacy Pilot Patterns</h2>
             <p class="hh-sub">
-              Every trend is backed by concrete failure math, a browser-native simulator, and a live reference codebase—not slideware hype.
+              Every recommendation separates proven 2026 production standards from 2024–25 anti-patterns—backed by
+              <code>[M]</code> Learn citations, interactive calculators, and automated CI rules.
             </p>
           </div>
-          <a class="ms-btn ms-btn-secondary no-print" :href="withBase('/trends/')">
-            Explore Full 2026 Trends Deep-Dive &rarr;
+          <a class="ms-btn ms-btn-secondary no-print" :href="withBase('/radar/')">
+            Open Full Architecture Radar &rarr;
           </a>
         </div>
 
         <div class="hh-trends-grid">
-          <a v-for="tr in frontierTrends" :key="tr.num" :href="withBase(tr.href)" class="hh-trend-card">
-            <span class="hh-week-phase">{{ tr.num }}</span>
+          <a v-for="tr in radarHighlights" :key="tr.num" :href="withBase(tr.href)" class="hh-trend-card">
+            <span :class="['hh-week-phase', tr.ring === 'architect' ? 'is-amber' : '']">{{ tr.num }}</span>
             <h3 class="hh-week-title">{{ tr.title }}</h3>
             <p class="hh-week-body">{{ tr.shift }}</p>
             <span class="hh-trend-proof">{{ tr.proof }}</span>
@@ -846,29 +814,29 @@ const filteredCatalog = computed(() => {
           </a>
         </div>
 
-        <!-- Executive Showcase CTA Footer Band -->
+        <!-- Platform Action Footer Band -->
         <div class="hh-coauthor-banner hh-exec-cta no-print">
           <div>
-            <strong>Built for Enterprise AI Leaders, Principal Architects &amp; Platform Engineers</strong>
+            <strong>Built for Mission-Critical Microsoft Foundry Production Engineering</strong>
             <p>
-              Test the 6 zero-backend engineering simulators, inspect all 6 open-source frontier projects, drop the MIT
-              release gates into GitHub Actions, or connect on LinkedIn to discuss production Microsoft Foundry architecture.
+              Model PTU reservations and spillover TCO in the 6-tool Decision Studio, inspect all 39 deep-dive blueprint
+              chapters, or wire the zero-dependency MIT release gates directly into GitHub Actions.
             </p>
           </div>
           <div class="hh-banner-btns">
             <a class="ms-btn ms-btn-primary" :href="withBase('/studio/')">
               Launch 6-Tool Decision Studio
             </a>
-            <a class="ms-btn ms-btn-secondary" :href="withBase('/showcase/')">
-              Explore 6 Frontier Projects
+            <a class="ms-btn ms-btn-secondary" :href="withBase('/papers/engineering-kits')">
+              Download 7 MIT Release Kits
             </a>
             <a
               class="ms-btn ms-btn-secondary"
-              href="https://www.linkedin.com/in/jluous/"
+              href="https://github.com/jluocsa/enterprise-ai-frontier-studio"
               target="_blank"
               rel="noopener"
             >
-              Connect on LinkedIn &nearr;
+              Inspect on GitHub &nearr;
             </a>
           </div>
         </div>
@@ -1614,6 +1582,22 @@ const filteredCatalog = computed(() => {
 
 .hh-proj-card {
   cursor: default;
+}
+
+.hh-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 780px) {
+  .hh-arch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hh-week-phase.is-amber {
+  color: var(--ms-accent-amber);
 }
 
 .hh-proj-top {

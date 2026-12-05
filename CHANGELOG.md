@@ -1,6 +1,14 @@
 # Changelog
 
-All notable showcase launches, interactive studio simulators, blueprint verifications, and MIT release-gate enhancements are documented in this file.
+All notable platform releases, interactive studio simulators, architecture blueprints, and MIT release-gate enhancements are documented in this file.
+
+## [2.1.0] - 2026-12-04
+
+### Changed — Flagship Enterprise Platform Identity (Phase A)
+
+- **Flagship Enterprise Reference Architectures (`/architectures/`):** Replaced personal portfolio showcase framing with 4 industry-grade Microsoft Foundry production topologies (Regulated Financial & Assurance Ethical Walls, 3-Tier ACA MicroVM Agentic RAG & Evals, Sovereign Multi-Region BCP Failover, and Unified Fabric IQ / Purview DSPM / Cosmos DiskANN+RRF Data Plane) plus the privilege-separated Dual-Agent Governance Loop.
+- **2026 Microsoft Foundry Architecture Radar (`/radar/`):** Upgraded trend guidance into an authoritative **Adopt Now / Architect Carefully / Retire Legacy Pattern** engineering radar backed by `[M]` Microsoft Learn specs, live simulators, and a 6-row legacy deprecation register.
+- **Executable Proof & Authoritative Visuals:** Added verified `pcr_lint.py` CLI output directly in `README.md`, regenerated `og-card.png` (1200×630) and 1080p video studio cards without portfolio/showcase boilerplate, and streamlined navigation to `Overview`, `Architectures`, `2026 Radar`, `Blueprints`, `Decision Studio`, and `Kits & Papers`.
 
 ## [2.0.0] - 2026-12-04
 

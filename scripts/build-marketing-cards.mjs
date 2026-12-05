@@ -182,9 +182,9 @@ function buildOgCardHtml() {
     <div class="top-row">
       <div class="eyebrow">
         <span class="dot"></span>
-        <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; 2026 FRONTIER AI SHOWCASE</span>
+        <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; FLAGSHIP ENTERPRISE PLATFORM</span>
       </div>
-      <div class="edition-pill">FLAGSHIP PORTFOLIO &middot; JLUOCSA.GITHUB.IO</div>
+      <div class="edition-pill">PRODUCTION ARCHITECTURE &middot; V2.1</div>
     </div>
 
     <div class="hero">
@@ -193,8 +193,8 @@ function buildOgCardHtml() {
         <span class="accent">Flagship Foundry Hub</span>
       </h1>
       <p class="lead">
-        <strong>6 Live Frontier AI Projects</strong>, a <strong>2026 AI Trends Radar</strong>, 5 full-stack Microsoft Foundry
-        blueprints (39 chapters), <strong>6 interactive browser simulators</strong> &amp; 7 MIT release gates.
+        <strong>5 Full-Stack Production Blueprints (39 Chapters)</strong>, <strong>6 Browser-Native Engineering Simulators</strong>,
+        4 Flagship Reference Architectures, 2026 Architecture Radar &amp; <strong>7 Executable MIT Release Gates</strong>.
       </p>
       <div class="kpi-strip">
         <div class="kpi-chip"><strong>2.56×</strong> PTU Spike Eliminated</div>
@@ -207,43 +207,43 @@ function buildOgCardHtml() {
     <div class="cards">
       <div class="card c1">
         <div>
-          <div class="ck">TREND 01 · ECONOMICS</div>
+          <div class="ck">LAYER 01 · ECONOMICS</div>
           <div class="ct">GPT-5.6 / 6 / 6.1 Caching &amp; PTU</div>
-          <div class="cd">Pos 1–6 KV prefixes, &gt;15 RPM sharding &amp; APIM 429 spillover</div>
+          <div class="cd">Pos 1–6 KV prefixes, &gt;15 RPM sharding &amp; two-regime PTU math</div>
         </div>
-        <div class="cf">LIVE SIMULATOR · PB01–02</div>
+        <div class="cf">15 CHAPTERS · SIMULATOR</div>
       </div>
       <div class="card c2">
         <div>
-          <div class="ck">TREND 02 · AGENTS</div>
-          <div class="ct">AG-UI &amp; ACA MicroVM Harness</div>
-          <div class="cd">App-operating agents mutating live state in isolated sessions</div>
+          <div class="ck">LAYER 02 · GATEWAY</div>
+          <div class="ct">Multi-Backend APIM AI Gateway</div>
+          <div class="cd">Managed Identity, Retry-After 429 spillover, SSE &amp; FinOps OTel</div>
         </div>
-        <div class="cf">LIVE OSS REPO · PB04</div>
+        <div class="cf">6 CHAPTERS · XML BUILDER</div>
       </div>
       <div class="card c3">
         <div>
-          <div class="ck">TREND 03 · MAF + MCP</div>
-          <div class="ct">Multi-Agent Critic Pipelines</div>
-          <div class="cd">Analyzer, CI Deep-Dive, Drafter &amp; Self-Review Critic on MAF</div>
+          <div class="ck">LAYER 03 · SOVEREIGN BCP</div>
+          <div class="ct">Multi-Region Failover &amp; DR</div>
+          <div class="cd">Data Zone residency, cold-cache surge math &amp; &lt;15s Game-Days</div>
         </div>
-        <div class="cf">LIVE OSS SUITE · ★5</div>
+        <div class="cf">6 CHAPTERS · SURGE ADVISOR</div>
       </div>
       <div class="card c4">
         <div>
-          <div class="ck">TREND 04 · SAFETY</div>
-          <div class="ct">Adversarial Evals &amp; CI Contracts</div>
-          <div class="cd">Multi-turn red-teaming + deterministic ARG001–007 gates</div>
+          <div class="ck">LAYER 04 · AGENTS &amp; EVALS</div>
+          <div class="ct">ACA MicroVMs, RAG &amp; CI Contracts</div>
+          <div class="cd">3-tier AG-UI sandboxes, Foundry IQ citations &amp; ARG001–007</div>
         </div>
-        <div class="cf">SENTINEL-EVALS · MIT KIT</div>
+        <div class="cf">6 CHAPTERS · EVAL BUILDER</div>
       </div>
       <div class="card c5">
         <div>
-          <div class="ck">TREND 05 · DATA PLANE</div>
+          <div class="ck">LAYER 05 · AI DATA PLANE</div>
           <div class="ct">Fabric IQ · Purview · Cosmos</div>
           <div class="cd">Tri-store grounding, &le;5m ACL revocation &amp; DiskANN + RRF</div>
         </div>
-        <div class="cf">DATA ADVISOR · PB05</div>
+        <div class="cf">6 CHAPTERS · DATA ADVISOR</div>
       </div>
     </div>
   </div>
@@ -260,7 +260,7 @@ function buildPosterHtml(withPlayButton) {
           <svg viewBox="0 0 24 24" width="34" height="34"><path fill="#ffffff" d="M8 5.14v14l11-7-11-7Z"/></svg>
         </div>
         <div class="play-text">
-          <div class="play-main">Watch Flagship Studio Film (5:45)</div>
+          <div class="play-main">Watch Full-Stack Architecture Film (5:45)</div>
           <div class="play-sub">1080p HD &middot; Studio Voiceover + Score &middot; 11 Chapters &amp; Captions</div>
         </div>
       </div>
@@ -457,11 +457,11 @@ function buildPosterHtml(withPlayButton) {
         <div class="mark">
           <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#ffffff" d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.7 8 12 11.7 5.3 8 12 4.3ZM5 9.8l6 3.3v6.6l-6-3.3V9.8Zm14 6.6-6 3.3v-6.6l6-3.3v6.6Z"/></svg>
         </div>
-        MICROSOFT FOUNDRY &amp; AZURE AI &middot; <span>FLAGSHIP FRONTIER SHOWCASE</span>
+        MICROSOFT FOUNDRY &amp; AZURE AI &middot; <span>FLAGSHIP ENTERPRISE PLATFORM</span>
       </div>
       <div class="top-badges">
-        <div class="tbadge">2026 FRONTIER EDITION &middot; V2.0</div>
-        <div class="tbadge teal">&bull; FULL-STACK STUDIO BRIEFING</div>
+        <div class="tbadge">PRODUCTION EDITION &middot; V2.1</div>
+        <div class="tbadge teal">&bull; FULL-STACK ARCHITECTURE BRIEFING</div>
       </div>
     </div>
 
@@ -470,21 +470,21 @@ function buildPosterHtml(withPlayButton) {
         <div class="win-chrome">
           <div class="dots"><i></i><i></i><i></i></div>
           <div class="url-bar">https://jluocsa.github.io/enterprise-ai-frontier-studio/</div>
-          <div class="win-meta">LIVE SHOWCASE &middot; MIT &amp; CC BY 4.0</div>
+          <div class="win-meta">LIVE PLATFORM &middot; MIT &amp; CC BY 4.0</div>
         </div>
         <div class="win-body">
-          <div class="win-kicker">FLAGSHIP ENTERPRISE AI PORTFOLIO &amp; ARCHITECTURE STUDIO</div>
+          <div class="win-kicker">PRODUCTION ARCHITECTURE, SIMULATORS &amp; RELEASE GATES FOR MICROSOFT FOUNDRY</div>
           <div class="win-title">Enterprise AI Frontier Studio &mdash; <span>Flagship Foundry Hub</span></div>
           <div class="win-lead">
-            Uniting <strong>6 live frontier AI projects</strong>, a <strong>2026 Enterprise AI Trends Radar</strong>,
-            <strong>5 full-stack Microsoft Foundry blueprints (39 chapters)</strong>, a <strong>6-tool interactive Decision Studio</strong>,
-            and <strong>7 executable MIT release gates</strong>.
+            End-to-end engineering platform uniting <strong>5 full-stack Microsoft Foundry blueprints (39 chapters)</strong>,
+            <strong>4 flagship enterprise reference architectures</strong>, a <strong>2026 Architecture Radar</strong>,
+            <strong>6 interactive engineering simulators</strong>, and <strong>7 executable MIT CI/CD release gates</strong>.
           </div>
           <div class="pills">
             <span class="pill">GPT-5.6 / 6 / 6.1 Caching &amp; PTU</span>
-            <span class="pill p2">AG-UI + ACA MicroVM Agents</span>
-            <span class="pill p3">MAF + MCP Multi-Agent Critics</span>
-            <span class="pill p4">Multi-Turn Adversarial Evals</span>
+            <span class="pill p2">APIM Retry-After AI Gateway</span>
+            <span class="pill p3">Multi-Region BCP (&lt;15s RTO)</span>
+            <span class="pill p4">ACA MicroVMs &amp; Deterministic Evals</span>
             <span class="pill p5">Fabric IQ &middot; Purview &middot; Cosmos Hybrid</span>
           </div>
         </div>
@@ -492,19 +492,19 @@ function buildPosterHtml(withPlayButton) {
 
       <div class="kpi-grid">
         <div class="kpi k1">
-          <div class="kval">6 Projects</div>
-          <div class="klbl">Live Frontier Showcase</div>
-          <div class="ktxt">AG-UI microVM harness, MAF critic suite, adversarial safety evals, .NET 10 RAG &amp; dual-agent loop.</div>
+          <div class="kval">5 Blueprints</div>
+          <div class="klbl">39 Deep-Dive Chapters</div>
+          <div class="ktxt">Caching &amp; PTU, APIM AI Gateway, Multi-Region BCP, Sandboxed Agentic RAG &amp; AI Data Plane.</div>
         </div>
         <div class="kpi k2">
-          <div class="kval">6 Tools</div>
+          <div class="kval">6 Simulators</div>
           <div class="klbl">Live Decision Studio</div>
           <div class="ktxt">Zero-backend PTU/TCO, APIM XML, BCP cold-cache surge, microVM/eval, Data Strategy &amp; triage.</div>
         </div>
         <div class="kpi k3">
-          <div class="kval">5 Blueprints</div>
-          <div class="klbl">39 Deep-Dive Chapters</div>
-          <div class="ktxt">Prompt Caching &amp; PTU, APIM Gateway, Multi-Region BCP, Sandboxed Agentic RAG &amp; AI Data Plane.</div>
+          <div class="kval">4 Topologies</div>
+          <div class="klbl">Flagship Industry Stacks</div>
+          <div class="ktxt">Regulated Ethical Walls, 3-Tier MicroVM Agents, Sovereign Multi-Region DR &amp; Fabric–Foundry Data.</div>
         </div>
         <div class="kpi k4">
           <div class="kval">64 Gates</div>
@@ -517,7 +517,7 @@ function buildPosterHtml(withPlayButton) {
     </div>
 
     <div class="bottombar">
-      <div><strong>Enterprise AI Frontier Studio &mdash; Flagship Foundry Hub</strong> &middot; Curated by John Luo (@jluocsa)</div>
+      <div><strong>Enterprise AI Frontier Studio &mdash; Flagship Foundry Hub</strong> &middot; 5 Blueprints &middot; 6 Simulators &middot; 7 MIT Kits &middot; 64 Gates</div>
       <code>https://jluocsa.github.io/enterprise-ai-frontier-studio/</code>
     </div>
   </div>
