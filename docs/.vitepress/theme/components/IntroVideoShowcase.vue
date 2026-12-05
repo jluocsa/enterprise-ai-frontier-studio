@@ -81,7 +81,10 @@ function playFromStart() {
 }
 
 onMounted(() => {
-  if (typeof window !== 'undefined' && window.location.hash === '#csa-forum-video') {
+  if (
+    typeof window !== 'undefined' &&
+    (window.location.hash === '#studio-film' || window.location.hash === '#csa-forum-video')
+  ) {
     setTimeout(() => {
       sectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }, 120)
@@ -92,22 +95,21 @@ defineExpose({ playFromStart })
 </script>
 
 <template>
-  <section id="csa-forum-video" ref="sectionRef" class="ivs-section no-print">
+  <section id="studio-film" ref="sectionRef" class="ivs-section no-print">
     <div class="ms-container">
       <div class="ivs-card">
         <div class="ivs-header">
           <div>
             <span class="ivs-kicker">
               <span class="ivs-rec-dot" aria-hidden="true"></span>
-              <span>STUDIO BRIEFING &middot; FULL-STACK EDITION (5:45 &middot; 1080p HD &middot; STUDIO VOICEOVER + SCORE)</span>
+              <span>FLAGSHIP STUDIO FILM &middot; FULL-STACK EDITION (5:45 &middot; 1080p HD &middot; STUDIO VOICEOVER + SCORE)</span>
             </span>
-            <h2 class="ivs-title">Executive &amp; CSA Forum Full-Stack Walkthrough Film</h2>
+            <h2 class="ivs-title">Executive Full-Stack Platform Walkthrough Film</h2>
             <p class="ivs-sub">
-              5:45, 11-chapter walkthrough of all 51 published hub pages&mdash;from GPT-5.6/6/6.1 cutover risks through all
-              5 Customer-Zero playbooks (39 chapters: Prompt Caching &amp; PTU, APIM AI Gateway, Multi-Region BCP, Sandboxed
-              Agentic RAG &amp; Evals, and AI Data Strategy with Fabric IQ, Purview DSPM &amp; Cosmos Hybrid), the Regulated
-              Ethical-Wall Profile, 6-tool Decision Studio, 2 printable white papers, 7 MIT kits, 64 cutover gates, 4 companion
-              OSS repos, and the 5-stage factory, 3-week sprint &amp; 24/7 dual-agent loop.
+              5:45, 11-chapter visual briefing across the entire Enterprise AI Frontier Studio&mdash;from GPT-5.6/6/6.1
+              KV prefix caching and two-regime PTU economics through Multi-Backend APIM AI Gateways, Multi-Region BCP,
+              ACA microVM Sandboxed Agentic RAG &amp; Deterministic Evals, AI Data Strategy (Fabric IQ, Purview DSPM &amp;
+              Cosmos DiskANN+RRF), the 6-tool live Decision Studio, 7 MIT release kits, and autonomous dual-agent workflows.
             </p>
           </div>
 
@@ -124,7 +126,7 @@ defineExpose({ playFromStart })
                   d="M8.75 1.75a.75.75 0 0 0-1.5 0v6.69L4.97 6.16a.75.75 0 0 0-1.06 1.06l3.56 3.56a.75.75 0 0 0 1.06 0l3.56-3.56a.75.75 0 1 0-1.06-1.06L8.75 8.44V1.75ZM2.5 11.75a.75.75 0 0 0-1.5 0v1.5A1.75 1.75 0 0 0 2.75 15h10.5A1.75 1.75 0 0 0 15 13.25v-1.5a.75.75 0 0 0-1.5 0v1.5a.25.25 0 0 1-.25.25H2.75a.25.25 0 0 1-.25-.25v-1.5Z"
                 />
               </svg>
-              <span>Download 1080p MP4 (PowerPoint / Teams)</span>
+              <span>Download 1080p MP4 (Keynote / Briefing)</span>
             </a>
           </div>
         </div>

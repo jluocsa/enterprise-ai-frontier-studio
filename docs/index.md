@@ -1,7 +1,7 @@
 ---
 title: Enterprise AI Frontier Studio
 titleTemplate: Flagship Foundry Hub
-description: Governed five-stage factory converting Customer-Zero Microsoft Foundry and Azure AI engagements into 5 full-stack architecture playbooks, an interactive sizing, BCP & AI Data Strategy decision studio, and executable MIT release gates.
+description: Flagship Enterprise AI & Microsoft Foundry showcase featuring 6 live frontier projects, a 2026 Enterprise AI Trends Radar, 5 full-stack production blueprints (39 chapters), 6 interactive browser simulators, and 7 executable MIT release gates.
 layout: page
 sidebar: false
 ---

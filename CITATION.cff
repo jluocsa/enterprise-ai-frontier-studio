@@ -3,22 +3,26 @@ title: "Enterprise AI Frontier Studio — Flagship Foundry Hub"
 message: "If you use these playbooks, Decision Studio calculators, or MIT release gates (pcr_lint.py, agent_release_gate.py, bcp_snapshot_gate.py, data_readiness_gate.py, APIM XML, or KQL workbooks) in your architecture reviews, papers, or engineering standards, please cite this repository."
 type: software
 authors:
-  - name: "Enterprise AI Frontier Studio — Flagship Foundry Hub Contributors"
-    website: "https://github.com/jluocsa/enterprise-ai-frontier-studio"
+  - name: "John Luo (@jluocsa)"
+    website: "https://www.linkedin.com/in/jluous/"
 repository-code: "https://github.com/jluocsa/enterprise-ai-frontier-studio"
 url: "https://jluocsa.github.io/enterprise-ai-frontier-studio/"
-abstract: "Governed Customer-Zero architecture hub packaging 5 full-stack Microsoft Foundry & Azure AI playbooks (Prompt Caching & PTU, APIM AI Gateway, Multi-Region BCP, Sandboxed Agentic RAG & Evals, and Fabric/Purview/Cosmos AI Data Strategy), a 6-tool client-side Decision Studio, 64 cutover checklists, and executable MIT CI/gateway/KQL release gates."
+abstract: "Flagship Enterprise AI & Microsoft Foundry showcase uniting 6 live frontier AI projects (AG-UI + ACA microVM harness, Microsoft Agent Framework + MCP multi-agent critics, multi-turn adversarial safety evals, .NET 10 agentic RAG, and autonomous dual-agent loops), a 2026 Enterprise AI Trends Radar, 5 full-stack blueprints (39 chapters), 6 interactive browser simulators, and 7 executable MIT release gates."
 keywords:
-  - azure-openai
   - microsoft-foundry
   - azure-ai-foundry
+  - azure-openai
+  - microsoft-agent-framework
+  - agentic-rag
+  - ag-ui
+  - model-context-protocol
+  - ai-evaluation
   - prompt-caching
   - api-management
-  - agentic-rag
   - microsoft-fabric
   - microsoft-purview
   - cosmos-db
   - finops
 license: MIT
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-04"

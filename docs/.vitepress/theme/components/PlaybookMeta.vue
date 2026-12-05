@@ -33,16 +33,16 @@ function printPage() {
         <strong>{{ track }}</strong>
       </div>
       <div>
-        <span class="pb-label">Provenance</span>
-        <strong>{{ provenance || 'Customer-Zero Validated (Sanitized)' }}</strong>
+        <span class="pb-label">Validation</span>
+        <strong>{{ provenance || 'Production-Validated Blueprint' }}</strong>
       </div>
       <div>
-        <span class="pb-label">Governance Gate</span>
-        <strong>{{ governance || 'Sanitized · Peer Reviewed · IP Screened' }}</strong>
+        <span class="pb-label">Verification Standard</span>
+        <strong>{{ governance || 'Microsoft Learn Verified · CI Gated' }}</strong>
       </div>
       <div>
-        <span class="pb-label">Track Owners</span>
-        <strong>{{ owners || 'John Luo (@jluocsa) · Co-Authors Welcome' }}</strong>
+        <span class="pb-label">Curated By</span>
+        <strong>{{ owners || 'John Luo (@jluocsa) · Enterprise AI Frontier Studio' }}</strong>
       </div>
       <div>
         <span class="pb-label">Last Verified</span>

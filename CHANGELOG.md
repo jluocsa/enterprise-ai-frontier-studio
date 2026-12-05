@@ -1,8 +1,15 @@
 # Changelog
 
-All notable playbook releases, model-wave verifications, Decision Studio tools, and MIT engineering-kit enhancements are documented in this file.
+All notable showcase launches, interactive studio simulators, blueprint verifications, and MIT release-gate enhancements are documented in this file.
 
-> **Follow updates without commit noise:** Click **Watch → Custom → Releases** at the top of this repository to be notified only when a new version ships.
+## [2.0.0] - 2026-12-04
+
+### Changed — Flagship LinkedIn & Frontier Showcase Redesign
+
+- **New Interactive Frontier Project Showcase (`/showcase/` & Homepage):** Added a curated, filterable portfolio highlighting 6 live, inspectable frontier AI systems (`Enterprise AI Frontier Studio & 6-Tool Workbench`, `personal-assistant-agent-harness` AG-UI + ACA microVMs, `oss-tracker-agent` & `oss-status-tracker` Microsoft Agent Framework + MCP multi-agent critic suite, `sentinel-evals` multi-turn adversarial safety benchmark, `agentic-rag-scanner` .NET 10 regulatory RAG, and the built-in `24/7 Autonomous Dual-Agent Self-Evolving Architecture Engine`).
+- **New 2026 Enterprise Frontier AI Trends Radar (`/trends/` & Homepage):** Added an interactive 6-trend radar contrasting legacy 2024–25 pilot traps against 2026 production standards across GPT-5.6/6/6.1 KV caching economics, AG-UI microVM agents, multi-agent MAF+MCP critic loops, deterministic CI eval contracts + adversarial safety, unified Fabric IQ / Purview DSPM / Cosmos DiskANN+RRF data planes, and sovereign multi-region BCP.
+- **Executive Landing Experience, Navigation & Social Graphics:** Redesigned `HubHome.vue`, `README.md`, VitePress navigation (`Overview`, `Frontier Showcase`, `2026 AI Trends`, `Blueprints`, `Decision Studio`, `Kits & Papers`), LinkedIn + GitHub social links, and deterministic Chromium-rendered `og-card.png` (1200×630) and 1080p video studio cards (`scripts/build-marketing-cards.mjs`).
+- **Removed Internal Multi-Author & CSA Workbench Boilerplate:** Streamlined the repository exclusively as a flagship LinkedIn and executive engineering showcase (removed contributor templates, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CODEOWNERS`, and "Suggest an edit" wiki links).
 
 ## [1.0.0] - 2026-12-04
 

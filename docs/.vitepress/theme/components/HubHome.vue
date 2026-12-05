@@ -7,6 +7,7 @@ import { useVerifiedStamp } from '../useVerifiedStamp'
 const copiedPitch = ref(false)
 const introVideoRef = ref<InstanceType<typeof IntroVideoShowcase> | null>(null)
 const selectedLayerIdx = ref(0)
+const activeShowcaseFilter = ref<'all' | 'agents' | 'safety' | 'platform'>('all')
 const activeFilter = ref<'all' | 'playbooks' | 'studio' | 'kits'>('all')
 const searchQuery = ref('')
 const verifiedStamp = useVerifiedStamp()
@@ -15,17 +16,13 @@ function watchIntroVideo() {
   introVideoRef.value?.playFromStart()
 }
 
-function printOverview() {
-  if (typeof window !== 'undefined') window.print()
-}
-
 async function copyCustomerPitch() {
   const pitch = [
     `Enterprise AI Frontier Studio — Flagship Foundry Hub (v2.0 · Verified ${verifiedStamp.value})`,
-    `• Full-Stack Scope: 5 Customer-Zero validated playbooks covering Prompt Caching & PTU Economics (GPT-5.6/6/6.1), Multi-Backend APIM AI Gateway, Multi-Region Foundry BCP & Residency, Sandboxed Agentic RAG + 7-Layer Evals, and AI Data Strategy (Microsoft Fabric / OneLake & Fabric IQ, Purview DSPM for AI, Cosmos DB DiskANN/RRF Hybrid).`,
-    `• Proven Outcomes: 2.56× PTU capacity spike prevented · 71% seasonal filing-cliff TCO saved · <15s gateway failover RTO · 64 release readiness gates.`,
-    `• Interactive Workbench & MIT Kits: Live PTU/TCO simulator, APIM XML policy generator, BCP cold-cache surge advisor, ACA Sandbox & Eval builder, AI Data Strategy Advisor, 30-min multi-track intake triage, Python CLIs, and App Insights KQL gates.`,
-    `• Live Hub: https://jluocsa.github.io/enterprise-ai-frontier-studio/`,
+    `• 6 Live Frontier AI Projects: 6-tool Microsoft Foundry Decision Studio, AG-UI + ACA microVM App-Operating Agent Harness, Multi-Agent MAF + MCP PR Triage & Self-Review Critic, Multi-Turn Adversarial Safety Benchmark (sentinel-evals), .NET 10 Regulatory Agentic RAG Scanner, and a 24/7 Autonomous Dual-Agent Self-Evolving Loop.`,
+    `• 2026 Frontier AI Trends & 5 Full-Stack Blueprints (39 Chapters): GPT-5.6/6/6.1 KV Prefix Caching & PTU Economics, Multi-Backend APIM AI Gateway, Multi-Region BCP & Residency, Sandboxed Agentic RAG + Deterministic Evals, and Unified AI Data Plane (Fabric IQ, Purview DSPM & Cosmos DiskANN+RRF).`,
+    `• Verified Engineering Outcomes: 2.56× PTU capacity spike eliminated · 71% peak-season TCO saved · <15s gateway failover RTO · 64 automated release gates & 7 MIT kits.`,
+    `• Explore Live Showcase: https://jluocsa.github.io/enterprise-ai-frontier-studio/`,
   ].join('\n')
   try {
     await navigator.clipboard.writeText(pitch)
@@ -39,7 +36,7 @@ async function copyCustomerPitch() {
 const stackLayers = [
   {
     id: 'pb01',
-    code: 'LAYER 01 · PLAYBOOK 01',
+    code: 'LAYER 01 · BLUEPRINT 01',
     pill: '15 Chapters · Live',
     title: 'Prompt Caching, Prefix Taxonomy & Two-Regime PTU Sizing',
     shortMeta: 'Pos 1–6 static-first order · >15 RPM key sharding · GPT-5.6 vs. GPT-6/6.1 PTU weights',
@@ -52,7 +49,7 @@ const stackLayers = [
   },
   {
     id: 'pb02',
-    code: 'LAYER 02 · PLAYBOOK 02',
+    code: 'LAYER 02 · BLUEPRINT 02',
     pill: '6 Chapters · Live',
     title: 'Multi-Backend Microsoft Foundry APIM AI Gateway & FinOps',
     shortMeta: 'Managed Identity · Retry-After circuit breakers · SKU parameter rewrites · SSE streaming',
@@ -65,7 +62,7 @@ const stackLayers = [
   },
   {
     id: 'pb03',
-    code: 'LAYER 03 · PLAYBOOK 03',
+    code: 'LAYER 03 · BLUEPRINT 03',
     pill: '6 Chapters · Live',
     title: 'Multi-Region Foundry BCP, Data Residency & Failover Drills',
     shortMeta: 'Global vs. Data Zone vs. Regional PTU-M · Cold-cache failover surge · Cosmos & AI Search sync',
@@ -78,7 +75,7 @@ const stackLayers = [
   },
   {
     id: 'pb04',
-    code: 'LAYER 04 · PLAYBOOK 04',
+    code: 'LAYER 04 · BLUEPRINT 04',
     pill: '6 Chapters · Live',
     title: 'Sandboxed Agentic Harness, Foundry IQ RAG & 7-Layer Evals',
     shortMeta: 'ACA Dynamic Sessions · AG-UI SSE proxy · Content Understanding · Deterministic CI contracts',
@@ -91,7 +88,7 @@ const stackLayers = [
   },
   {
     id: 'pb05',
-    code: 'LAYER 05 · PLAYBOOK 05',
+    code: 'LAYER 05 · BLUEPRINT 05',
     pill: '6 Chapters · Live',
     title: 'AI Data Strategy, Fabric–Foundry & Purview DSPM Governance',
     shortMeta: 'Fabric / OneLake & Fabric IQ · Purview DSPM for AI · Cosmos DiskANN + RRF · ACL Tombstoning',
@@ -109,23 +106,192 @@ const activeLayer = computed(() => stackLayers[selectedLayerIdx.value] || stackL
 const headlineStats = [
   {
     value: '2.56×',
-    label: 'PTU Capacity Spike Prevented',
-    detail: '170 PTUs at 80% prefix cache reuse vs. 435 PTUs on an un-tuned 0%-hit migration (gpt-5.6-terra, 5-PTU increment).',
+    label: 'PTU Capacity Spike Eliminated',
+    detail: '170 PTUs at 80% prefix cache reuse vs. 435 PTUs on an un-tuned 0%-hit migration across GPT-5.6 / 6 / 6.1.',
   },
   {
     value: '71%',
-    label: 'Peak-Season TCO Saved',
-    detail: 'Right-sized steady PTU-M baseline paired with APIM 429 Retry-After spillover to Standard PAYG during 4× filing cliffs.',
+    label: 'Peak-Season AI TCO Saved',
+    detail: 'Right-sized steady PTU-M baseline paired with APIM 429 Retry-After spillover to Standard PAYG during 4× bursts.',
   },
   {
-    value: '5 Tracks',
-    label: 'Full-Stack Live Playbooks',
-    detail: '39 deep-dive chapters spanning Caching/PTU, APIM Gateway, Multi-Region BCP, Agentic RAG + Evals, and AI Data Strategy (Fabric IQ, Purview & Cosmos).',
+    value: '6 Projects',
+    label: 'Live Frontier AI Showcase',
+    detail: 'App-operating AG-UI microVM agents, multi-agent MAF+MCP critics, adversarial safety evals, .NET 10 RAG & dual-agent loops.',
   },
   {
-    value: '64 Gates',
-    label: 'Executable Release Controls',
-    detail: 'C1–C15, G1–G12, B1–B12, A1–A12, and D1–D12 checklists backed by 7 MIT Python, APIM XML, and App Insights KQL kits.',
+    value: '64 Gates · 6 Tools',
+    label: 'Interactive Studio & MIT Kits',
+    detail: 'Browser-native PTU/APIM/BCP/Sandbox/Data simulators backed by 7 zero-dependency Python, XML & KQL CI gates.',
+  },
+]
+
+interface ShowcaseCard {
+  id: string
+  category: 'agents' | 'safety' | 'platform'
+  code: string
+  metric: string
+  tone: 'live' | 'gateway' | 'bcp' | 'agent' | 'profile' | 'studio'
+  title: string
+  summary: string
+  stack: string[]
+  primaryHref: string
+  primaryLabel: string
+  primaryExternal?: boolean
+  secondaryHref: string
+  secondaryLabel: string
+}
+
+const showcaseProjects: ShowcaseCard[] = [
+  {
+    id: 'frontier-decision-studio',
+    category: 'platform',
+    code: 'FLAGSHIP 01 · INTERACTIVE STUDIO',
+    metric: '6 Live Calculators · Action @v1',
+    tone: 'live',
+    title: 'Enterprise AI Frontier Studio & 6-Tool Workbench',
+    summary:
+      'Browser-native Microsoft Foundry architecture studio combining two-regime GPT-5.6/6/6.1 PTU sizing, APIM spillover XML builder, BCP cold-cache surge modeling, ACA sandbox/eval builder, AI Data Strategy advisor & 7 MIT gates.',
+    stack: ['Microsoft Foundry', 'GPT-5.6 / 6 / 6.1', 'Azure APIM', 'Fabric IQ', 'Cosmos DiskANN'],
+    primaryHref: '/studio/',
+    primaryLabel: 'Launch Decision Studio',
+    secondaryHref: '/showcase/#frontier-decision-studio',
+    secondaryLabel: 'Case Study',
+  },
+  {
+    id: 'sandboxed-agent-harness',
+    category: 'agents',
+    code: 'FLAGSHIP 02 · AG-UI + MICROVMS',
+    metric: '3-Tier MicroVM Isolation',
+    tone: 'agent',
+    title: 'Sandboxed App-Operating Agent Harness',
+    summary:
+      'Embedded AI copilot that actively operates a live web app—navigating views, mutating real CRUD records, retrieving grounded citations via Foundry IQ, and executing tools inside isolated ACA Dynamic Sessions over AG-UI SSE.',
+    stack: ['AG-UI SSE', 'ACA Dynamic Sessions', 'Foundry IQ', 'FastAPI', 'Python'],
+    primaryHref: 'https://github.com/jluocsa/personal-assistant-agent-harness',
+    primaryLabel: 'View GitHub Repo',
+    primaryExternal: true,
+    secondaryHref: '/playbooks/agentic-rag-evals/02-sandboxed-agent-harness',
+    secondaryLabel: 'Sandbox Blueprint',
+  },
+  {
+    id: 'multi-agent-critic-pipeline',
+    category: 'agents',
+    code: 'FLAGSHIP 03 · MAF + MCP CRITIC',
+    metric: '5-Stage Multi-Agent · ★5 OSS',
+    tone: 'profile',
+    title: 'Multi-Agent PR Triage & Self-Review Critic Suite',
+    summary:
+      'Production Microsoft Agent Framework (MAF) pipelines (oss-tracker-agent & oss-status-tracker): Analyzer + gated CI log Deep-Dive + deterministic Executor + Drafter + independent Self-Review Critic, plus declarative MCP workflows.',
+    stack: ['Microsoft Agent Framework', 'MCP', 'Azure OpenAI', 'GitHub Actions', 'Python'],
+    primaryHref: 'https://github.com/jluocsa/oss-tracker-agent',
+    primaryLabel: 'View GitHub Repo',
+    primaryExternal: true,
+    secondaryHref: '/showcase/#multi-agent-critic-pipeline',
+    secondaryLabel: 'Architecture',
+  },
+  {
+    id: 'adversarial-safety-evals',
+    category: 'safety',
+    code: 'FLAGSHIP 04 · SAFETY & EVALS',
+    metric: '4 Multi-Turn Attack Vectors',
+    tone: 'bcp',
+    title: 'Sentinel Evals & Deterministic CI Contracts',
+    summary:
+      'Clean-room multi-turn adversarial LLM safety benchmark (role-play, stateful confirmation, language mixing, obfuscation) tracking unsafe-allow vs. over-refusal with PyTorch baselines—paired with ARG001–ARG007 CI gates.',
+    stack: ['PyTorch', 'Multi-Turn Red-Team', 'ARG001–007', 'Waza Evals', 'Python'],
+    primaryHref: 'https://github.com/jluocsa/sentinel-evals',
+    primaryLabel: 'View GitHub Repo',
+    primaryExternal: true,
+    secondaryHref: '/studio/#agent-eval',
+    secondaryLabel: 'Eval Builder',
+  },
+  {
+    id: 'regulatory-agentic-rag',
+    category: 'platform',
+    code: 'FLAGSHIP 05 · .NET 10 AGENTIC RAG',
+    metric: 'Effective-Date Audit Lineage',
+    tone: 'studio',
+    title: 'Regulatory Horizon-Scanning Agentic RAG (.NET 10)',
+    summary:
+      'Enterprise .NET 10 + Microsoft Agent Framework agentic RAG scanner for regulated auditors—distinguishing publication date vs. in-force date vs. tax-year scope across authoritative primary sources with versioned audit exports.',
+    stack: ['.NET 10', 'C#', 'Microsoft Agent Framework', 'Agentic RAG', 'Regulated AI'],
+    primaryHref: 'https://github.com/jluocsa/agentic-rag-scanner',
+    primaryLabel: 'View GitHub Repo',
+    primaryExternal: true,
+    secondaryHref: '/playbooks/prompt-caching/profiles/regulated-multi-engagement',
+    secondaryLabel: 'Ethical-Wall Profile',
+  },
+  {
+    id: 'autonomous-dual-agent',
+    category: 'safety',
+    code: 'FLAGSHIP 06 · AUTONOMOUS DUAL-AGENT',
+    metric: 'Zero Self-Approval Loop',
+    tone: 'gateway',
+    title: '24/7 Dual-Agent Self-Evolving Architecture Engine',
+    summary:
+      'Guardrailed autonomous engineering loop separating an isolated Git-worktree Author Agent from an independent Read-Only ARB Critic emitting deterministic JSON verdicts before merge and deployment.',
+    stack: ['Copilot SDK Agents', 'Git Worktrees', 'JSON Verdicts', '6-Gate CI', 'Node.js'],
+    primaryHref: '/showcase/#autonomous-dual-agent-blueprint',
+    primaryLabel: 'Inspect Architecture',
+    secondaryHref: '/playbooks/agentic-rag-evals/05-otel-tracing-release-gates',
+    secondaryLabel: 'Release Gates',
+  },
+]
+
+const filteredShowcase = computed(() => {
+  if (activeShowcaseFilter.value === 'all') return showcaseProjects
+  return showcaseProjects.filter(p => p.category === activeShowcaseFilter.value)
+})
+
+const frontierTrends = [
+  {
+    num: 'TREND 01',
+    title: 'Reasoning-Era Inference Economics (GPT-5.6 → 6.1)',
+    shift: 'Un-tuned PAYG prompts → Pos 1–6 KV prefix caching, >15 RPM key sharding & PTU-M + PAYG spillover.',
+    proof: '2.56× PTU spike eliminated · 71% TCO saved',
+    href: '/studio/#ptu',
+    cta: 'Open PTU Simulator',
+  },
+  {
+    num: 'TREND 02',
+    title: 'App-Operating Agents in MicroVM Sandboxes & AG-UI',
+    shift: 'Passive chat sidebars → Embedded agents mutating real app state inside ACA Dynamic Sessions over AG-UI SSE.',
+    proof: '100% microVM session isolation · Zero SSE stalls',
+    href: '/playbooks/agentic-rag-evals/02-sandboxed-agent-harness',
+    cta: 'Explore 3-Tier Harness',
+  },
+  {
+    num: 'TREND 03',
+    title: 'Multi-Agent Critic Loops & MCP Interoperability',
+    shift: 'Monolithic mega-prompts → Specialist MAF graphs (Analyzer → Deep-Dive → Executor → Independent Critic) over MCP.',
+    proof: 'Audited digests · Deterministic + MAF A/B parity',
+    href: '/showcase/#multi-agent-critic-pipeline',
+    cta: 'Inspect MAF Suite',
+  },
+  {
+    num: 'TREND 04',
+    title: 'Deterministic CI Eval Contracts + Adversarial Safety',
+    shift: 'Flaky LLM-only vibes → CI acceptance contracts (ARG001–007) + multi-turn role-play & obfuscation red-teaming.',
+    proof: 'Unsafe-allow vs. over-refusal frontier tracked in CI',
+    href: '/studio/#agent-eval',
+    cta: 'Build Eval Contracts',
+  },
+  {
+    num: 'TREND 05',
+    title: 'Unified AI Data Plane (Fabric IQ · Purview · Cosmos)',
+    shift: 'Flat vector dumps → Tri-store routing across Fabric IQ, Foundry IQ & Cosmos DiskANN+RRF under Purview DSPM.',
+    proof: '≤5m regulated ACL tombstoning · 100% label inheritance',
+    href: '/studio/#data-strategy',
+    cta: 'Launch Data Advisor',
+  },
+  {
+    num: 'TREND 06',
+    title: 'Sovereign AI Gateways & Cold-Cache-Proof BCP',
+    shift: 'Direct SDK keys & paper DR → APIM Retry-After spillover, Data Zone residency & <15s Game-Day failover drills.',
+    proof: '<15s gateway RTO · Cold-cache surge absorbed cleanly',
+    href: '/studio/#bcp',
+    cta: 'Model BCP & Gateway',
   },
 ]
 
@@ -143,58 +309,58 @@ interface CatalogCard {
 const catalogItems: CatalogCard[] = [
   {
     category: 'playbooks',
-    badge: 'PLAYBOOK 01 · 15 CHAPTERS',
+    badge: 'BLUEPRINT 01 · 15 CHAPTERS',
     tone: 'live',
     title: '01 · Prompt Caching, Prefix Taxonomy & Two-Regime PTU Sizing',
     summary:
-      'Complete engineering standard for GPT-5.6, GPT-6, and GPT-6.1 migrations: Model 2 stateless hydration, SKU breakpoint boundaries, Pos 1–6 ordering, >15 RPM key sharding, and break-even math.',
+      'Complete engineering standard for GPT-5.6, GPT-6, and GPT-6.1 migrations: stateless hydration, SKU breakpoint boundaries, Pos 1–6 ordering, >15 RPM key sharding, and break-even math.',
     tags: ['GPT-5.6 / 6 / 6.1', 'PTU-M Math', 'Responses API', 'C1–C15'],
     href: '/playbooks/prompt-caching/start/01-executive-thesis',
-    cta: 'Open Playbook 01',
+    cta: 'Open Blueprint 01',
   },
   {
     category: 'playbooks',
-    badge: 'PLAYBOOK 02 · 6 CHAPTERS',
+    badge: 'BLUEPRINT 02 · 6 CHAPTERS',
     tone: 'gateway',
     title: '02 · Multi-Backend Foundry APIM AI Gateway & Token Governance',
     summary:
       'Production GenAI gateway reference covering Managed Identity RBAC, Retry-After backend-pool circuit breakers, GPT-5.6 PTU-M breakpoint stripping, unbuffered SSE streaming, and FinOps token quotas.',
     tags: ['Azure APIM', '429 Spillover', 'SSE Streaming', 'G1–G12'],
     href: '/playbooks/apim-gateway/01-executive-thesis',
-    cta: 'Open Playbook 02',
+    cta: 'Open Blueprint 02',
   },
   {
     category: 'playbooks',
-    badge: 'PLAYBOOK 03 · 6 CHAPTERS',
+    badge: 'BLUEPRINT 03 · 6 CHAPTERS',
     tone: 'bcp',
     title: '03 · Multi-Region Foundry BCP, Data Residency & Game-Day Drills',
     summary:
       'Resiliency and sovereignty architecture across Global, Data Zone, and Regional PTU-M: active-passive TCO modeling, cold-cache cutover surge math, Cosmos/AI Search sync, and game-day runbooks.',
     tags: ['Data Zone / Regional', 'Cold-Cache Surge', 'DR Stamps', 'B1–B12'],
     href: '/playbooks/multi-region-bcp/01-executive-thesis',
-    cta: 'Open Playbook 03',
+    cta: 'Open Blueprint 03',
   },
   {
     category: 'playbooks',
-    badge: 'PLAYBOOK 04 · 6 CHAPTERS',
+    badge: 'BLUEPRINT 04 · 6 CHAPTERS',
     tone: 'agent',
     title: '04 · Sandboxed Agentic Harness, Foundry IQ RAG & 7-Layer Evals',
     summary:
       'Three-tier isolated agent runtime (Orchestrator + ACA Dynamic Sessions + AG-UI SSE), Content Understanding ingestion, Foundry IQ grounded citations, deterministic CI contracts, and gen_ai.* OTel tracing.',
     tags: ['ACA Sandboxes', 'Foundry IQ MCP', 'Eval Contracts', 'A1–A12'],
     href: '/playbooks/agentic-rag-evals/01-executive-thesis',
-    cta: 'Open Playbook 04',
+    cta: 'Open Blueprint 04',
   },
   {
     category: 'playbooks',
-    badge: 'PLAYBOOK 05 · 6 CHAPTERS',
+    badge: 'BLUEPRINT 05 · 6 CHAPTERS',
     tone: 'live',
     title: '05 · AI Data Strategy, Fabric–Foundry & Purview DSPM Governance',
     summary:
       'Three-store enterprise AI data plane uniting Microsoft Fabric / OneLake & Fabric IQ, Purview DSPM for AI sensitivity labels & ACL tombstoning, and Azure Cosmos DB DiskANN + RRF hybrid search.',
     tags: ['Fabric IQ / OneLake', 'Purview DSPM', 'Cosmos DiskANN+RRF', 'D1–D12'],
     href: '/playbooks/ai-data-strategy/01-executive-thesis',
-    cta: 'Open Playbook 05',
+    cta: 'Open Blueprint 05',
   },
   {
     category: 'studio',
@@ -213,21 +379,10 @@ const catalogItems: CatalogCard[] = [
     tone: 'studio',
     title: 'Interactive Architecture Decision Studio (PTU, APIM, BCP, Sandbox, Data & Triage)',
     summary:
-      'Browser-native engineering workbench combining the Two-Regime PTU/TCO Simulator, APIM XML Policy Builder, Multi-Region Cold-Cache Surge Advisor, ACA Sandbox & Eval Builder, AI Data Strategy Advisor, and 30-Min Intake Triage.',
+      'Browser-native engineering workbench combining the Two-Regime PTU/TCO Simulator, APIM XML Policy Builder, Multi-Region Cold-Cache Surge Advisor, ACA Sandbox & Eval Builder, AI Data Strategy Advisor, and 30-Min Triage.',
     tags: ['6 Live Calculators', 'Zero Telemetry', '1-Click JSON/XML/MD'],
     href: '/studio/',
     cta: 'Launch Decision Studio',
-  },
-  {
-    category: 'studio',
-    badge: 'OPERATING MODEL · 3 WEEKS',
-    tone: 'live',
-    title: '5-Stage Solution Industrialization Factory & 3-Week Delivery Scope',
-    summary:
-      'How Customer-Zero wins clear automated confidentiality sanitization, peer ARB review, and tri-path IP disposition to become turnkey 3-week proactive customer engagements.',
-    tags: ['Customer-Zero', '3-Gate Governance', '3-Week Scope', '[M]/[Arch]'],
-    href: '/operating-model/industrialization-pipeline',
-    cta: 'Inspect Operating Model',
   },
   {
     category: 'kits',
@@ -235,7 +390,7 @@ const catalogItems: CatalogCard[] = [
     tone: 'paper',
     title: 'Executive Full-Stack Blueprint & Prompt-Caching White Papers',
     summary:
-      'Single-page consolidated architecture white papers formatted with @media print for 1-click Save-as-PDF distribution to Architecture Review Boards, CISOs, and FinOps leads.',
+      'Single-page consolidated architecture white papers formatted with @media print for 1-click Save-as-PDF distribution to executive leadership, Architecture Review Boards, CISOs, and FinOps teams.',
     tags: ['Print / PDF Ready', 'Executive Briefs', 'CC BY 4.0'],
     href: '/papers/enterprise-foundry-platform-blueprint',
     cta: 'Read Executive Papers',
@@ -265,77 +420,18 @@ const filteredCatalog = computed(() => {
     )
   })
 })
-
-const factoryStages = [
-  {
-    num: '01',
-    title: 'Customer-Zero Proof',
-    desc: 'Every playbook starts in a real production workload with measured latency, throughput, failover, and TCO—never theoretical doc summaries.',
-  },
-  {
-    num: '02',
-    title: 'Automated Sanitization',
-    desc: 'check-sanitized.mjs scans prose, Vue components, XML, KQL, and PDFs to strip customer names, aliases, emails, and tenant GUIDs.',
-  },
-  {
-    num: '03',
-    title: 'Four-Tier ARB Review',
-    desc: 'Peer reviewers verify [M] Microsoft Learn specs and explicitly separate them from [Arch] patterns, [Agree] SLOs, and [Validate] probes.',
-  },
-  {
-    num: '04',
-    title: 'Tri-Path Disposition',
-    desc: 'Routes novel mechanisms to confidential IP hold (4A), service gaps to Product/Learn PRs (4B), and reusable standards to this hub (4C).',
-  },
-  {
-    num: '05',
-    title: '1:N Scopable Delivery',
-    desc: 'Ships every track with a 30-minute triage scorecard, 3-week engagement plan, interactive calculator, and MIT automation gates.',
-  },
-]
-
-const deliveryWeeks = [
-  {
-    phase: 'PHASE 0 · 30 MIN',
-    title: 'Discovery & Boundary Triage',
-    body: 'Score model cutover timelines, stateless hydration, PTU/PAYG topology, residency tiers, and ethical-wall constraints in the Decision Studio.',
-    exit: 'Exit: Tailored Track & Scope Brief',
-    href: '/studio/#triage',
-  },
-  {
-    phase: 'WEEK 1 · AUDIT',
-    title: 'Baseline Telemetry & Static Lint',
-    body: 'Rank agent nodes by RPM × Tokens, run pcr_lint.py across repos, audit APIM/BCP gaps, and capture un-tuned cache miss & TTFT baselines.',
-    exit: 'Exit: Baseline Exposure Report',
-    href: '/papers/engineering-kits#pcr-linter',
-  },
-  {
-    phase: 'WEEK 2 · REFACTOR',
-    title: 'Prefix, Gateway & Sandbox Wiring',
-    body: 'Enforce Pos 1–6 ordering + key sharding, deploy APIM Retry-After spillover + FinOps headers, and isolate tool execution in ACA Sandboxes.',
-    exit: 'Exit: Staging-Verified Stack',
-    href: '/playbooks/apim-gateway/03-circuit-breakers-sku-rewrites',
-  },
-  {
-    phase: 'WEEK 3 · SIGN-OFF',
-    title: '2-Pass Evals, Game-Day & KQL Gates',
-    body: 'Execute peak load tests, inject synthetic 429 regional failover drills, verify agent & data gates, and sign C/G/B/A/D readiness checklists.',
-    exit: 'Exit: Signed Production Cutover Record',
-    href: '/papers/migration-readiness-checklist',
-  },
-]
 </script>
 
 <template>
   <div class="hh-page">
-    <!-- Split Executive Blueprint Hero -->
+    <!-- Executive Flagship Hero -->
     <section class="hh-hero">
       <div class="hh-hero-bg" aria-hidden="true"></div>
       <div class="ms-container hh-hero-grid">
         <div class="hh-hero-copy">
           <div class="ms-eyebrow">
             <span class="ms-eyebrow-dot"></span>
-            <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; CUSTOMER-ZERO WORKBENCH</span>
+            <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; 2026 FRONTIER AI SHOWCASE</span>
           </div>
 
           <h1 class="hh-title">
@@ -344,21 +440,16 @@ const deliveryWeeks = [
           </h1>
 
           <p class="hh-lead">
-            Enterprise AI initiatives rarely stall on a prototype—they stall at production scale when
-            <strong>capacity spikes, gateway throttling, regional sovereignty, and agent safety collide</strong>.
-            This governed factory converts proven <strong>Customer-Zero</strong> breakthroughs into
-            <strong>5 full-stack playbooks, interactive sizing studios, and executable MIT release gates</strong>.
+            Enterprise AI initiatives rarely stall in a demo—they stall at production scale when
+            <strong>reasoning-model capacity spikes, gateway throttling, regional sovereignty, and agent safety collide</strong>.
+            Explore <strong>6 live frontier AI projects</strong>, a <strong>2026 Enterprise AI Trends Radar</strong>,
+            <strong>5 full-stack Microsoft Foundry blueprints</strong>, <strong>6 interactive browser simulators</strong>,
+            and <strong>7 executable MIT release gates</strong>.
           </p>
 
           <div class="hh-actions no-print">
-            <button type="button" class="ms-btn ms-btn-primary" @click="watchIntroVideo">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-                <path fill="currentColor" d="M4.5 2.75a.75.75 0 0 1 1.14-.64l8 5a.75.75 0 0 1 0 1.28l-8 5A.75.75 0 0 1 4.5 12.75v-10Z" />
-              </svg>
-              <span>Watch 5:45 Full-Stack Film</span>
-            </button>
-            <a class="ms-btn ms-btn-secondary" :href="withBase('/playbooks/')">
-              <span>Explore 5 Live Playbooks</span>
+            <a class="ms-btn ms-btn-primary" :href="withBase('/showcase/')">
+              <span>Explore 6 Frontier Projects</span>
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
                 <path
                   fill="currentColor"
@@ -367,13 +458,19 @@ const deliveryWeeks = [
               </svg>
             </a>
             <a class="ms-btn ms-btn-secondary" :href="withBase('/studio/')">
-              Interactive Decision Studio
+              Launch 6-Tool Decision Studio
             </a>
-            <button type="button" class="ms-btn ms-btn-secondary" @click="copyCustomerPitch">
-              {{ copiedPitch ? '✓ Copied 60-Sec Executive Brief' : 'Copy 60-Sec Brief' }}
+            <button type="button" class="ms-btn ms-btn-secondary" @click="watchIntroVideo">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path fill="currentColor" d="M4.5 2.75a.75.75 0 0 1 1.14-.64l8 5a.75.75 0 0 1 0 1.28l-8 5A.75.75 0 0 1 4.5 12.75v-10Z" />
+              </svg>
+              <span>Watch 5:45 Film</span>
             </button>
-            <button type="button" class="ms-btn ms-btn-ghost" @click="printOverview">
-              Print / Save PDF
+            <a class="ms-btn ms-btn-secondary" :href="withBase('/trends/')">
+              2026 AI Trends Radar
+            </a>
+            <button type="button" class="ms-btn ms-btn-ghost" @click="copyCustomerPitch">
+              {{ copiedPitch ? '✓ Copied Executive Brief' : 'Copy Executive Brief' }}
             </button>
             <a
               class="ms-btn ms-btn-star"
@@ -389,28 +486,28 @@ const deliveryWeeks = [
           </div>
 
           <div class="ms-companion-bar no-print">
-            <span class="ms-companion-badge">FLAGSHIP FOUNDRY HUB (v2.0)</span>
+            <span class="ms-companion-badge">FLAGSHIP FRONTIER EDITION (v2.0)</span>
             <span>
-              All <strong>5 live playbooks</strong>, <strong>6-tool Decision Studio</strong> &amp; <strong>64 gates</strong>.
-              Want only the lightweight <strong>Prompt Caching &amp; PTU Cutover Guide + ADR Pilot</strong>?
+              Curated by <strong>John Luo (@jluocsa)</strong> &middot; <strong>6 live frontier projects</strong>,
+              <strong>2026 AI Trends</strong>, <strong>5 Foundry blueprints (39 ch)</strong> &amp; <strong>6 live simulators</strong>.
             </span>
             <a
               class="ms-companion-link"
-              href="https://jluocsa.github.io/azure-ai-playbooks/"
+              href="https://www.linkedin.com/in/jluous/"
               target="_blank"
               rel="noopener"
             >
-              Open Focused Track (v1.0) &nearr;
+              Connect on LinkedIn &nearr;
             </a>
           </div>
 
           <div class="hh-trust-strip">
             <span class="ev-badge ev-m">[M] Learn Verified</span>
-            <span class="ev-badge ev-arch">[Arch] Patterns</span>
-            <span class="ev-badge ev-agree">[Agree] Gate SLOs</span>
+            <span class="ev-badge ev-arch">[Arch] Production Blueprints</span>
+            <span class="ev-badge ev-agree">[Agree] 64 CI Gates</span>
             <span class="pb-chip pb-chip-verified">
               <span class="ms-live-dot" aria-hidden="true"></span>
-              <span>v2.0 Full-Stack &middot; Verified {{ verifiedStamp }}</span>
+              <span>Flagship Showcase &middot; Verified {{ verifiedStamp }}</span>
             </span>
           </div>
         </div>
@@ -419,10 +516,10 @@ const deliveryWeeks = [
         <aside class="hh-stack-panel no-print" aria-label="Interactive Reference Architecture Stack">
           <div class="hh-stack-header">
             <div>
-              <span class="hh-stack-kicker">INTERACTIVE REFERENCE STACK &middot; CLICK ANY LAYER</span>
+              <span class="hh-stack-kicker">INTERACTIVE ARCHITECTURE STACK &middot; CLICK ANY LAYER</span>
               <strong class="hh-stack-heading">Five Production Layers of Enterprise Azure AI</strong>
             </div>
-            <span class="hh-sanitized-pill">100% Sanitized</span>
+            <span class="hh-sanitized-pill">Live v2.0</span>
           </div>
 
           <div class="hh-stack-list" role="tablist" aria-label="Production architecture layers">
@@ -447,7 +544,7 @@ const deliveryWeeks = [
           <div class="hh-stack-drawer">
             <div class="hh-drawer-grid">
               <div>
-                <span class="hh-drawer-lbl">Failure Prevented</span>
+                <span class="hh-drawer-lbl">Production Bottleneck Solved</span>
                 <p>{{ activeLayer.failureMode }}</p>
               </div>
               <div>
@@ -457,7 +554,7 @@ const deliveryWeeks = [
             </div>
             <div class="hh-drawer-cta">
               <a :href="withBase(activeLayer.playbookHref)" class="hh-drawer-link-primary">
-                Open Playbook {{ String(selectedLayerIdx + 1).padStart(2, '0') }} &rarr;
+                Open Blueprint {{ String(selectedLayerIdx + 1).padStart(2, '0') }} &rarr;
               </a>
               <a :href="withBase(activeLayer.toolHref)" class="hh-drawer-link-sec">
                 {{ activeLayer.toolLabel }} &rarr;
@@ -479,18 +576,225 @@ const deliveryWeeks = [
       </div>
     </section>
 
-    <!-- CSA Forum Studio Introduction Film -->
+    <!-- Section 01: Flagship Frontier Project Showcase -->
+    <section id="frontier-showcase" class="hh-section">
+      <div class="ms-container">
+        <div class="hh-sec-head-row">
+          <div>
+            <span class="hh-step-kicker">01 &middot; FLAGSHIP FRONTIER PROJECT SHOWCASE</span>
+            <h2 class="hh-h2">Six Live Systems Built for 2026 Enterprise AI Scale</h2>
+            <p class="hh-sub">
+              Real, inspectable engineering artifacts spanning Microsoft Foundry, Microsoft Agent Framework, AG-UI + ACA microVM
+              sandboxes, multi-turn adversarial safety red-teaming, .NET 10 agentic RAG, and guardrailed dual-agent loops.
+            </p>
+          </div>
+
+          <div class="hh-filter-controls no-print">
+            <div class="hh-filter-pills" role="group" aria-label="Filter frontier showcase projects">
+              <button
+                type="button"
+                :class="['hh-pill', { active: activeShowcaseFilter === 'all' }]"
+                @click="activeShowcaseFilter = 'all'"
+              >
+                All 6 Projects
+              </button>
+              <button
+                type="button"
+                :class="['hh-pill', { active: activeShowcaseFilter === 'agents' }]"
+                @click="activeShowcaseFilter = 'agents'"
+              >
+                Agentic Systems
+              </button>
+              <button
+                type="button"
+                :class="['hh-pill', { active: activeShowcaseFilter === 'safety' }]"
+                @click="activeShowcaseFilter = 'safety'"
+              >
+                Safety &amp; Autonomous Loops
+              </button>
+              <button
+                type="button"
+                :class="['hh-pill', { active: activeShowcaseFilter === 'platform' }]"
+                @click="activeShowcaseFilter = 'platform'"
+              >
+                Foundry Platform &amp; RAG
+              </button>
+            </div>
+            <a class="hh-all-link" :href="withBase('/showcase/')">
+              Open Full Architectural Showcase &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="hh-catalog-grid">
+          <article v-for="proj in filteredShowcase" :key="proj.id" class="hh-cat-card hh-proj-card">
+            <div class="hh-proj-top">
+              <span :class="['hh-cat-badge', `tone-${proj.tone}`]">{{ proj.code }}</span>
+              <span class="hh-proj-metric">{{ proj.metric }}</span>
+            </div>
+            <h3 class="hh-cat-title">{{ proj.title }}</h3>
+            <p class="hh-cat-summary">{{ proj.summary }}</p>
+            <div class="hh-cat-tags">
+              <span v-for="tech in proj.stack" :key="tech" class="hh-tag">{{ tech }}</span>
+            </div>
+            <div class="hh-proj-footer">
+              <a
+                class="hh-drawer-link-primary"
+                :href="proj.primaryExternal ? proj.primaryHref : withBase(proj.primaryHref)"
+                :target="proj.primaryExternal ? '_blank' : undefined"
+                :rel="proj.primaryExternal ? 'noopener' : undefined"
+              >
+                {{ proj.primaryLabel }} {{ proj.primaryExternal ? '↗' : '→' }}
+              </a>
+              <a class="hh-drawer-link-sec" :href="withBase(proj.secondaryHref)">
+                {{ proj.secondaryLabel }} &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: 2026 Enterprise Frontier AI Trends Radar -->
+    <section id="frontier-trends" class="hh-section hh-section-alt">
+      <div class="ms-container">
+        <div class="hh-sec-head-row">
+          <div>
+            <span class="hh-step-kicker">02 &middot; 2026 ENTERPRISE FRONTIER AI TRENDS RADAR</span>
+            <h2 class="hh-h2">Six Shifts Separating Production Leaders from Stalled Pilots</h2>
+            <p class="hh-sub">
+              Every trend is backed by concrete failure math, a browser-native simulator, and a live reference codebase—not slideware hype.
+            </p>
+          </div>
+          <a class="ms-btn ms-btn-secondary no-print" :href="withBase('/trends/')">
+            Explore Full 2026 Trends Deep-Dive &rarr;
+          </a>
+        </div>
+
+        <div class="hh-trends-grid">
+          <a v-for="tr in frontierTrends" :key="tr.num" :href="withBase(tr.href)" class="hh-trend-card">
+            <span class="hh-week-phase">{{ tr.num }}</span>
+            <h3 class="hh-week-title">{{ tr.title }}</h3>
+            <p class="hh-week-body">{{ tr.shift }}</p>
+            <span class="hh-trend-proof">{{ tr.proof }}</span>
+            <span class="hh-week-exit">{{ tr.cta }} &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Flagship Platform Walkthrough Film -->
     <IntroVideoShowcase ref="introVideoRef" />
 
-    <!-- Section 01: Interactive Full-Stack Catalog -->
+    <!-- Section 04: End-to-End Connected Reference Architecture -->
+    <section id="reference-architecture" class="hh-section hh-section-alt">
+      <div class="ms-container">
+        <div class="hh-sec-head">
+          <span class="hh-step-kicker">03 &middot; UNIFIED PRODUCTION TOPOLOGY</span>
+          <h2 class="hh-h2">How All Five Foundry Layers Interlock on One Request Path</h2>
+          <p class="hh-sub">
+            Disjointed point guidance leaves fatal seams between data estates, runtimes, gateways, KV caches, and DR stamps.
+            This flagship studio aligns every layer into one cohesive Microsoft Foundry production blueprint.
+          </p>
+        </div>
+
+        <div class="arch-diagram">
+          <svg
+            viewBox="0 0 780 258"
+            role="img"
+            aria-labelledby="hh-topo-title hh-topo-desc"
+            font-family="Segoe UI, Inter, -apple-system, sans-serif"
+          >
+            <title id="hh-topo-title">Unified Five-Blueprint Enterprise Azure AI Production Topology</title>
+            <desc id="hh-topo-desc">Shows Blueprint 05 AI Data Plane (Fabric IQ, OneLake, Purview DSPM for AI, and Cosmos DB DiskANN/RRF) grounding Blueprint 04 3-Tier ACA Sandboxed Agent Runtime and Foundry IQ RAG calling Blueprint 02 Azure API Management AI Gateway with Managed Identity and FinOps headers, routing to Blueprint 01 Pos 1-6 Cached Primary PTU-M and Standard PAYG Spillover, backed by Blueprint 03 Paired Regional BCP Stamp and 64 Readiness Gates.</desc>
+            <defs>
+              <marker id="hh-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
+              </marker>
+            </defs>
+
+            <!-- Col 1: Blueprint 04 Agentic Runtime -->
+            <rect x="8" y="14" width="176" height="162" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="17" y="32" font-size="8.6" font-weight="700" fill="#5b21b6">LAYER 04 · AGENT RUNTIME</text>
+            <rect x="17" y="41" width="158" height="38" rx="5" fill="#ffffff" stroke="#a78bfa" />
+            <text x="24" y="56" font-size="8.6" font-weight="700" fill="#183e62">Stateless Orchestrator + AG-UI</text>
+            <text x="24" y="69" font-size="7.8" fill="#334e68">Line-by-line SSE proxy · Zero SDK</text>
+            <rect x="17" y="85" width="158" height="40" rx="5" fill="#eaf7f5" stroke="#0f766e" />
+            <text x="24" y="100" font-size="8.6" font-weight="700" fill="#115e59">ACA Dynamic Session MicroVM</text>
+            <text x="24" y="113" font-size="7.8" fill="#334e68">Isolated tools + Content Underst.</text>
+            <rect x="17" y="131" width="158" height="36" rx="5" fill="#edf3fb" stroke="#5b87b2" />
+            <text x="24" y="146" font-size="8.4" font-weight="700" fill="#183e62">Foundry IQ &amp; Fabric IQ Tools</text>
+            <text x="24" y="159" font-size="7.7" fill="#334e68">MCP retrieval + ACL trimming</text>
+
+            <path d="M184 95 H206" stroke="#0f766e" stroke-width="1.9" marker-end="url(#hh-arr)" />
+
+            <!-- Col 2: Blueprint 02 APIM AI Gateway -->
+            <rect x="210" y="14" width="176" height="162" rx="7" fill="#edf3fb" stroke="#0284c7" stroke-width="1.5" />
+            <text x="219" y="32" font-size="8.6" font-weight="700" fill="#183e62">LAYER 02 · APIM AI GATEWAY</text>
+            <text x="219" y="50" font-size="8.2" fill="#334e68">1. Managed Identity RBAC auth</text>
+            <text x="219" y="65" font-size="8.2" fill="#334e68">2. Strips x-cost-center → OTel</text>
+            <text x="219" y="80" font-size="8.2" fill="#334e68">3. Strips 5.6 PTU-M breakpoints</text>
+            <text x="219" y="95" font-size="8.2" font-weight="700" fill="#183e62">4. Retry-After 429/503 breaker</text>
+            <text x="219" y="110" font-size="8.2" fill="#334e68">5. buffer-response="false" SSE</text>
+            <rect x="219" y="122" width="158" height="44" rx="5" fill="#ffffff" stroke="#5b87b2" />
+            <text x="226" y="138" font-size="8.3" font-weight="700" fill="#183e62">Token Governance &amp; FinOps</text>
+            <text x="226" y="151" font-size="7.7" fill="#334e68">Per-practice TPM caps &amp; OTel</text>
+
+            <path d="M386 58 H412" stroke="#0f766e" stroke-width="1.9" marker-end="url(#hh-arr)" />
+            <path d="M386 132 H412" stroke="#b45309" stroke-width="1.7" stroke-dasharray="4 2" marker-end="url(#hh-arr)" />
+
+            <!-- Col 3: Blueprint 01 Primary PTU + Spillover -->
+            <rect x="416" y="14" width="176" height="86" rx="7" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.5" />
+            <text x="425" y="31" font-size="8.5" font-weight="700" fill="#115e59">LAYER 01 · PRIMARY PTU-M</text>
+            <text x="425" y="46" font-size="8.0" fill="#334e68">&bull; Pos 1–6 deterministic prefix</text>
+            <text x="425" y="59" font-size="8.0" fill="#334e68">&bull; Sharded key (N = &lceil;RPM/12&rceil;)</text>
+            <text x="425" y="72" font-size="8.0" fill="#334e68">&bull; Posture A/B ethical walls</text>
+            <text x="425" y="86" font-size="7.9" font-weight="700" fill="#0f766e">[80%+ Hit · 2.56× Spike Saved]</text>
+
+            <rect x="416" y="108" width="176" height="68" rx="7" fill="#fff7eb" stroke="#d97706" stroke-width="1.4" />
+            <text x="425" y="125" font-size="8.5" font-weight="700" fill="#92400e">STANDARD PAYG SPILLOVER</text>
+            <text x="425" y="140" font-size="8.0" fill="#92400e">&bull; Absorbs 4× filing-cliff bursts</text>
+            <text x="425" y="153" font-size="8.0" fill="#92400e">&bull; Pinned snapshot parity</text>
+            <text x="425" y="166" font-size="7.9" font-weight="700" fill="#b45309">[71% Annual TCO Saved]</text>
+
+            <path d="M592 95 H614" stroke="#0f766e" stroke-width="1.9" marker-end="url(#hh-arr)" />
+
+            <!-- Col 4: Blueprint 03 BCP + MIT CI Gates -->
+            <rect x="618" y="14" width="154" height="86" rx="7" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
+            <text x="626" y="31" font-size="8.4" font-weight="700" fill="#183e62">LAYER 03 · DR STAMP</text>
+            <text x="626" y="46" font-size="7.9" fill="#334e68">&bull; Data Zone / Regional SLA</text>
+            <text x="626" y="59" font-size="7.9" fill="#334e68">&bull; Cold-cache surge buffer</text>
+            <text x="626" y="72" font-size="7.9" fill="#334e68">&bull; Cosmos + Search replica</text>
+            <text x="626" y="86" font-size="7.8" font-weight="700" fill="#1d4ed8">[&lt;15s Game-Day RTO]</text>
+
+            <rect x="618" y="108" width="154" height="68" rx="7" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5" />
+            <text x="626" y="125" font-size="8.4" font-weight="700" fill="#115e59">7 MIT CI &amp; OTel GATES</text>
+            <text x="626" y="140" font-size="7.9" fill="#334e68">&bull; pcr + agent + data CLIs</text>
+            <text x="626" y="153" font-size="7.9" fill="#334e68">&bull; 3 App Insights KQL gates</text>
+            <text x="626" y="166" font-size="7.8" font-weight="700" fill="#0f766e">[64 Readiness Checks]</text>
+
+            <!-- Foundation Layer: Blueprint 05 AI Data Plane -->
+            <rect x="8" y="188" width="764" height="44" rx="7" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.5" />
+            <text x="18" y="206" font-size="8.5" font-weight="700" fill="#115e59">LAYER 05 · AI DATA PLANE &amp; GOVERNANCE (D1–D12)</text>
+            <text x="18" y="222" font-size="8.0" fill="#334e68">Microsoft Fabric / OneLake &amp; Fabric IQ (Dedicated F-SKU) &middot; Purview DSPM for AI (Labels + &le;5m ACL Tombstoning) &middot; Cosmos DB DiskANN + RRF &middot; OTel Eval Flywheel</text>
+
+            <text x="10" y="248" font-size="8.3" fill="#526c80">
+              End-to-end enterprise lifecycle governed across Data Plane (L05), Agent Harness (L04), AI Gateway (L02), Prefix/PTU Economics (L01), and Multi-Region BCP (L03).
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Interactive Full-Stack Catalog -->
     <section id="catalog" class="hh-section">
       <div class="ms-container">
         <div class="hh-sec-head-row">
           <div>
-            <span class="hh-step-kicker">01 &middot; COMPREHENSIVE ARCHITECTURE COVERAGE</span>
-            <h2 class="hh-h2">Full-Stack Playbooks, Decision Studio &amp; Executable Kits</h2>
+            <span class="hh-step-kicker">04 &middot; DEEP-DIVE BLUEPRINTS, STUDIO &amp; MIT KITS</span>
+            <h2 class="hh-h2">Explore All 5 Blueprints, 6 Simulators &amp; 7 Executable Kits</h2>
             <p class="hh-sub">
-              Every asset below is live, Customer-Zero grounded, and cross-linked across capacity sizing, gateway traffic control,
+              Every chapter, white paper, and MIT CLI kit is cross-linked across capacity sizing, gateway traffic control,
               regional business continuity, sandboxed agent evaluation, and AI data governance.
             </p>
           </div>
@@ -509,7 +813,7 @@ const deliveryWeeks = [
                 :class="['hh-pill', { active: activeFilter === 'playbooks' }]"
                 @click="activeFilter = 'playbooks'"
               >
-                5 Playbooks
+                5 Blueprints
               </button>
               <button
                 type="button"
@@ -557,244 +861,30 @@ const deliveryWeeks = [
             </div>
           </a>
         </div>
-      </div>
-    </section>
 
-    <!-- Section 02: End-to-End Connected Reference Architecture -->
-    <section id="reference-architecture" class="hh-section hh-section-alt">
-      <div class="ms-container">
-        <div class="hh-sec-head">
-          <span class="hh-step-kicker">02 &middot; UNIFIED PRODUCTION TOPOLOGY</span>
-          <h2 class="hh-h2">How All Five Playbooks Interlock on One Enterprise Request Path</h2>
-          <p class="hh-sub">
-            Disjointed point guidance leaves fatal seams between data estates, runtimes, gateways, caches, and DR stamps. The hub aligns
-            every layer into a single end-to-end Microsoft Foundry production blueprint.
-          </p>
-        </div>
-
-        <div class="arch-diagram">
-          <svg
-            viewBox="0 0 780 258"
-            role="img"
-            aria-labelledby="hh-topo-title hh-topo-desc"
-            font-family="Segoe UI, Inter, -apple-system, sans-serif"
-          >
-            <title id="hh-topo-title">Unified Five-Playbook Enterprise Azure AI Production Topology</title>
-            <desc id="hh-topo-desc">Shows Playbook 05 AI Data Plane (Fabric IQ, OneLake, Purview DSPM for AI, and Cosmos DB DiskANN/RRF) grounding Playbook 04 3-Tier ACA Sandboxed Agent Runtime and Foundry IQ RAG calling Playbook 02 Azure API Management AI Gateway with Managed Identity and FinOps headers, routing to Playbook 01 Pos 1-6 Cached Primary PTU-M and Standard PAYG Spillover, backed by Playbook 03 Paired Regional BCP Stamp and 64 Readiness Gates.</desc>
-            <defs>
-              <marker id="hh-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
-              </marker>
-            </defs>
-
-            <!-- Col 1: Playbook 04 Agentic Runtime -->
-            <rect x="8" y="14" width="176" height="162" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
-            <text x="17" y="32" font-size="8.6" font-weight="700" fill="#5b21b6">PLAYBOOK 04 · AGENT RUNTIME</text>
-            <rect x="17" y="41" width="158" height="38" rx="5" fill="#ffffff" stroke="#a78bfa" />
-            <text x="24" y="56" font-size="8.6" font-weight="700" fill="#183e62">Stateless Orchestrator + AG-UI</text>
-            <text x="24" y="69" font-size="7.8" fill="#334e68">Line-by-line SSE proxy · Zero SDK</text>
-            <rect x="17" y="85" width="158" height="40" rx="5" fill="#eaf7f5" stroke="#0f766e" />
-            <text x="24" y="100" font-size="8.6" font-weight="700" fill="#115e59">ACA Dynamic Session MicroVM</text>
-            <text x="24" y="113" font-size="7.8" fill="#334e68">Isolated tools + Content Underst.</text>
-            <rect x="17" y="131" width="158" height="36" rx="5" fill="#edf3fb" stroke="#5b87b2" />
-            <text x="24" y="146" font-size="8.4" font-weight="700" fill="#183e62">Foundry IQ &amp; Fabric IQ Tools</text>
-            <text x="24" y="159" font-size="7.7" fill="#334e68">MCP retrieval + ACL trimming</text>
-
-            <path d="M184 95 H206" stroke="#0f766e" stroke-width="1.9" marker-end="url(#hh-arr)" />
-
-            <!-- Col 2: Playbook 02 APIM AI Gateway -->
-            <rect x="210" y="14" width="176" height="162" rx="7" fill="#edf3fb" stroke="#0284c7" stroke-width="1.5" />
-            <text x="219" y="32" font-size="8.6" font-weight="700" fill="#183e62">PLAYBOOK 02 · APIM AI GATEWAY</text>
-            <text x="219" y="50" font-size="8.2" fill="#334e68">1. Managed Identity RBAC auth</text>
-            <text x="219" y="65" font-size="8.2" fill="#334e68">2. Strips x-cost-center → OTel</text>
-            <text x="219" y="80" font-size="8.2" fill="#334e68">3. Strips 5.6 PTU-M breakpoints</text>
-            <text x="219" y="95" font-size="8.2" font-weight="700" fill="#183e62">4. Retry-After 429/503 breaker</text>
-            <text x="219" y="110" font-size="8.2" fill="#334e68">5. buffer-response="false" SSE</text>
-            <rect x="219" y="122" width="158" height="44" rx="5" fill="#ffffff" stroke="#5b87b2" />
-            <text x="226" y="138" font-size="8.3" font-weight="700" fill="#183e62">Token Governance &amp; FinOps</text>
-            <text x="226" y="151" font-size="7.7" fill="#334e68">Per-practice TPM caps &amp; OTel</text>
-
-            <path d="M386 58 H412" stroke="#0f766e" stroke-width="1.9" marker-end="url(#hh-arr)" />
-            <path d="M386 132 H412" stroke="#b45309" stroke-width="1.7" stroke-dasharray="4 2" marker-end="url(#hh-arr)" />
-
-            <!-- Col 3: Playbook 01 Primary PTU + Spillover -->
-            <rect x="416" y="14" width="176" height="86" rx="7" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="425" y="31" font-size="8.5" font-weight="700" fill="#115e59">PLAYBOOK 01 · PRIMARY PTU-M</text>
-            <text x="425" y="46" font-size="8.0" fill="#334e68">&bull; Pos 1–6 deterministic prefix</text>
-            <text x="425" y="59" font-size="8.0" fill="#334e68">&bull; Sharded key (N = &lceil;RPM/12&rceil;)</text>
-            <text x="425" y="72" font-size="8.0" fill="#334e68">&bull; Posture A/B ethical walls</text>
-            <text x="425" y="86" font-size="7.9" font-weight="700" fill="#0f766e">[80%+ Hit · 2.56× Spike Saved]</text>
-
-            <rect x="416" y="108" width="176" height="68" rx="7" fill="#fff7eb" stroke="#d97706" stroke-width="1.4" />
-            <text x="425" y="125" font-size="8.5" font-weight="700" fill="#92400e">STANDARD PAYG SPILLOVER</text>
-            <text x="425" y="140" font-size="8.0" fill="#92400e">&bull; Absorbs 4× filing-cliff bursts</text>
-            <text x="425" y="153" font-size="8.0" fill="#92400e">&bull; Pinned snapshot parity</text>
-            <text x="425" y="166" font-size="7.9" font-weight="700" fill="#b45309">[71% Annual TCO Saved]</text>
-
-            <path d="M592 95 H614" stroke="#0f766e" stroke-width="1.9" marker-end="url(#hh-arr)" />
-
-            <!-- Col 4: Playbook 03 BCP + MIT CI Gates -->
-            <rect x="618" y="14" width="154" height="86" rx="7" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="626" y="31" font-size="8.4" font-weight="700" fill="#183e62">PLAYBOOK 03 · DR STAMP</text>
-            <text x="626" y="46" font-size="7.9" fill="#334e68">&bull; Data Zone / Regional SLA</text>
-            <text x="626" y="59" font-size="7.9" fill="#334e68">&bull; Cold-cache surge buffer</text>
-            <text x="626" y="72" font-size="7.9" fill="#334e68">&bull; Cosmos + Search replica</text>
-            <text x="626" y="86" font-size="7.8" font-weight="700" fill="#1d4ed8">[&lt;15s Game-Day RTO]</text>
-
-            <rect x="618" y="108" width="154" height="68" rx="7" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="626" y="125" font-size="8.4" font-weight="700" fill="#115e59">7 MIT CI &amp; OTel GATES</text>
-            <text x="626" y="140" font-size="7.9" fill="#334e68">&bull; pcr + agent + data CLIs</text>
-            <text x="626" y="153" font-size="7.9" fill="#334e68">&bull; 3 App Insights KQL gates</text>
-            <text x="626" y="166" font-size="7.8" font-weight="700" fill="#0f766e">[64 Readiness Checks]</text>
-
-            <!-- Foundation Layer: Playbook 05 AI Data Plane -->
-            <rect x="8" y="188" width="764" height="44" rx="7" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="18" y="206" font-size="8.5" font-weight="700" fill="#115e59">PLAYBOOK 05 · AI DATA PLANE &amp; GOVERNANCE (D1–D12)</text>
-            <text x="18" y="222" font-size="8.0" fill="#334e68">Microsoft Fabric / OneLake &amp; Fabric IQ (Dedicated F-SKU) &middot; Purview DSPM for AI (Labels + &le;5m ACL Tombstoning) &middot; Cosmos DB DiskANN + RRF &middot; OTel Eval Flywheel</text>
-
-            <text x="10" y="248" font-size="8.3" fill="#526c80">
-              End-to-end enterprise lifecycle governed across Data Plane (PB05), Agent Harness (PB04), AI Gateway (PB02), Prefix/PTU Economics (PB01), and Multi-Region BCP (PB03).
-            </text>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 03: The Five-Stage Industrialization Factory -->
-    <section id="factory" class="hh-section">
-      <div class="ms-container">
-        <div class="hh-sec-head">
-          <span class="hh-step-kicker">03 &middot; HOW THE HUB OPERATES</span>
-          <h2 class="hh-h2">The Five-Stage Solution Industrialization Factory</h2>
-          <p class="hh-sub">
-            Every engagement pattern clears five governed stages so specialist teams turn bespoke 1:1 customer breakthroughs into
-            high-trust 1:N engineering standards—without risking customer confidentiality or premature patent disclosure.
-          </p>
-        </div>
-
-        <div class="arch-diagram">
-          <svg
-            viewBox="0 0 760 184"
-            role="img"
-            aria-labelledby="hh-fac-title hh-fac-desc"
-            font-family="Segoe UI, Inter, -apple-system, sans-serif"
-          >
-            <title id="hh-fac-title">Five-Stage Solution Industrialization Factory</title>
-            <desc id="hh-fac-desc">Stage 1 Customer-Zero Proof flows to Stage 2 Automated Sanitization, Stage 3 Peer Architecture Review, branches to 4A Patent Hold, 4B Product and Learn PR, and 4C Field Playbook, and converges on Stage 5 1:N Delivery Reuse.</desc>
-            <defs>
-              <marker id="hh-arr-ind" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
-              </marker>
-            </defs>
-
-            <rect x="8" y="42" width="126" height="80" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.4" />
-            <text x="16" y="60" font-size="9.5" font-weight="700" fill="#115e59">1. Customer-Zero</text>
-            <text x="16" y="75" font-size="8.4" fill="#334e68">Measured production</text>
-            <text x="16" y="88" font-size="8.4" fill="#334e68">workload &amp; telemetry</text>
-            <text x="16" y="108" font-size="7.9" font-weight="700" fill="#0f766e">[Proven Baseline]</text>
-
-            <path d="M134 82 H152" stroke="#0f766e" stroke-width="1.8" marker-end="url(#hh-arr-ind)" />
-
-            <rect x="156" y="42" width="126" height="80" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="164" y="60" font-size="9.5" font-weight="700" fill="#183e62">2. Sanitization</text>
-            <text x="164" y="75" font-size="8.4" fill="#334e68">Strip customer IDs,</text>
-            <text x="164" y="88" font-size="8.4" fill="#334e68">emails &amp; GUIDs</text>
-            <text x="164" y="108" font-size="7.9" font-weight="700" fill="#1d4ed8">[Automated CI Gate]</text>
-
-            <path d="M282 82 H300" stroke="#0f766e" stroke-width="1.8" marker-end="url(#hh-arr-ind)" />
-
-            <rect x="304" y="42" width="128" height="80" rx="6" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.4" />
-            <text x="312" y="60" font-size="9.5" font-weight="700" fill="#183e62">3. Arch Review</text>
-            <text x="312" y="75" font-size="8.4" fill="#334e68">Verify [M] Learn facts</text>
-            <text x="312" y="88" font-size="8.4" fill="#334e68">&amp; [Arch] boundaries</text>
-            <text x="312" y="108" font-size="7.9" font-weight="700" fill="#1d4ed8">[Peer ARB Gate]</text>
-
-            <path d="M432 61 H458 V28 H470" stroke="#0f766e" stroke-width="1.6" fill="none" marker-end="url(#hh-arr-ind)" />
-            <path d="M432 82 H470" stroke="#0f766e" stroke-width="1.6" fill="none" marker-end="url(#hh-arr-ind)" />
-            <path d="M432 103 H458 V136 H470" stroke="#0f766e" stroke-width="1.6" fill="none" marker-end="url(#hh-arr-ind)" />
-
-            <rect x="474" y="6" width="142" height="44" rx="5" fill="#fff7eb" stroke="#d97706" stroke-width="1.3" />
-            <text x="482" y="23" font-size="8.9" font-weight="700" fill="#92400e">4A. Patent / IP Hold</text>
-            <text x="482" y="37" font-size="8.0" fill="#92400e">Confidential IP evaluation</text>
-
-            <rect x="474" y="60" width="142" height="44" rx="5" fill="#edf3fb" stroke="#5b87b2" stroke-width="1.3" />
-            <text x="482" y="77" font-size="8.9" font-weight="700" fill="#183e62">4B. Product &amp; Learn PR</text>
-            <text x="482" y="91" font-size="8.0" fill="#334e68">Upstream doc &amp; PG brief</text>
-
-            <rect x="474" y="114" width="142" height="46" rx="5" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="482" y="131" font-size="8.9" font-weight="700" fill="#115e59">4C. Field Playbook</text>
-            <text x="482" y="145" font-size="8.0" fill="#334e68">Playbook + Studio + Kits</text>
-
-            <path d="M616 82 H634" stroke="#0f766e" stroke-width="1.8" marker-end="url(#hh-arr-ind)" />
-            <path d="M616 137 H625 V97 H634" stroke="#0f766e" stroke-width="1.6" fill="none" marker-end="url(#hh-arr-ind)" />
-
-            <rect x="638" y="45" width="114" height="76" rx="6" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.4" />
-            <text x="646" y="63" font-size="9.4" font-weight="700" fill="#115e59">5. 1:N Reuse</text>
-            <text x="646" y="78" font-size="8.2" fill="#334e68">ADS sessions, 3-wk</text>
-            <text x="646" y="91" font-size="8.2" fill="#334e68">scopes &amp; CI gates</text>
-            <text x="646" y="109" font-size="7.9" font-weight="700" fill="#0f766e">[Portfolio Scale]</text>
-
-            <text x="10" y="175" font-size="8.4" fill="#526c80">
-              Governed five-stage factory converting single-account breakthroughs into sanitized, peer-reviewed 1:N engineering assets.
-            </text>
-          </svg>
-        </div>
-
-        <div class="hh-stage-grid">
-          <div v-for="s in factoryStages" :key="s.num" class="hh-stage-card">
-            <span class="hh-stage-num">STAGE {{ s.num }}</span>
-            <h3 class="hh-stage-title">{{ s.title }}</h3>
-            <p class="hh-stage-desc">{{ s.desc }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 04: Repeatable 3-Week Delivery Blueprint -->
-    <section id="delivery" class="hh-section hh-section-alt">
-      <div class="ms-container">
-        <div class="hh-sec-head">
-          <span class="hh-step-kicker">04 &middot; REPEATABLE PROACTIVE DELIVERY</span>
-          <h2 class="hh-h2">From 30-Minute Discovery to Signed Cutover in 3 Weeks</h2>
-          <p class="hh-sub">
-            Every playbook pairs with the same bounded delivery cadence—giving architecture and platform teams predictable
-            weekly exit artifacts and standing CI/OTel protection.
-          </p>
-        </div>
-
-        <div class="hh-week-grid">
-          <a
-            v-for="w in deliveryWeeks"
-            :key="w.phase"
-            :href="withBase(w.href)"
-            class="hh-week-card"
-          >
-            <span class="hh-week-phase">{{ w.phase }}</span>
-            <h3 class="hh-week-title">{{ w.title }}</h3>
-            <p class="hh-week-body">{{ w.body }}</p>
-            <span class="hh-week-exit">{{ w.exit }} &rarr;</span>
-          </a>
-        </div>
-
-        <div class="hh-coauthor-banner no-print">
+        <!-- Executive Showcase CTA Footer Band -->
+        <div class="hh-coauthor-banner hh-exec-cta no-print">
           <div>
-            <strong>Built for Multi-Author Field Contribution &amp; Architecture Review Reuse</strong>
+            <strong>Built for Enterprise AI Leaders, Principal Architects &amp; Platform Engineers</strong>
             <p>
-              Own a workload profile, contribute a new KQL or lint check, or adapt the MIT engineering kits directly into
-              enterprise delivery repositories—backed by automated sanitization and CODEOWNERS attribution.
+              Test the 6 zero-backend engineering simulators, inspect all 6 open-source frontier projects, drop the MIT
+              release gates into GitHub Actions, or connect on LinkedIn to discuss production Microsoft Foundry architecture.
             </p>
           </div>
           <div class="hh-banner-btns">
-            <a class="ms-btn ms-btn-primary" :href="withBase('/operating-model/governance-and-quality')">
-              Governance &amp; Evidence Rules
+            <a class="ms-btn ms-btn-primary" :href="withBase('/studio/')">
+              Launch 6-Tool Decision Studio
+            </a>
+            <a class="ms-btn ms-btn-secondary" :href="withBase('/showcase/')">
+              Explore 6 Frontier Projects
             </a>
             <a
               class="ms-btn ms-btn-secondary"
-              href="https://github.com/jluocsa/enterprise-ai-frontier-studio/blob/main/CONTRIBUTING.md"
+              href="https://www.linkedin.com/in/jluous/"
               target="_blank"
               rel="noopener"
             >
-              Co-Authoring Guide
+              Connect on LinkedIn &nearr;
             </a>
           </div>
         </div>
@@ -1524,6 +1614,100 @@ const deliveryWeeks = [
   font-size: 0.84rem;
   line-height: 1.52;
   color: var(--vp-c-text-2);
+}
+
+/* Showcase Project & 2026 Trends Additions */
+.hh-all-link {
+  font-size: 0.83rem;
+  font-weight: 650;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.hh-all-link:hover {
+  text-decoration: underline;
+}
+
+.hh-proj-card {
+  cursor: default;
+}
+
+.hh-proj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+
+.hh-proj-metric {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ms-accent-teal);
+}
+
+.hh-proj-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 11px;
+  border-top: 1px solid var(--ms-border-subtle);
+  font-size: 0.81rem;
+}
+
+.hh-trends-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1020px) {
+  .hh-trends-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .hh-trends-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hh-trend-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--ms-border-subtle);
+  border-top: 3px solid #0078d4;
+  background: var(--ms-surface-card);
+  box-shadow: var(--ms-shadow-sm);
+  text-decoration: none !important;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.15s ease;
+}
+
+.hh-trend-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: var(--ms-shadow-md);
+}
+
+.hh-trend-proof {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: rgba(15, 118, 110, 0.08);
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: var(--ms-accent-teal);
+}
+
+.hh-exec-cta {
+  margin-top: 34px;
 }
 
 .hh-banner-btns {
