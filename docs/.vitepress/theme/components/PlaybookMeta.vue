@@ -41,8 +41,8 @@ function printPage() {
         <strong>{{ governance || 'Microsoft Learn Verified · CI Gated' }}</strong>
       </div>
       <div>
-        <span class="pb-label">Curated By</span>
-        <strong>{{ owners || 'John Luo (@jluocsa) · Enterprise AI Frontier Studio' }}</strong>
+        <span class="pb-label">Maintained By</span>
+        <strong>{{ owners || 'Enterprise AI Frontier Studio Contributors' }}</strong>
       </div>
       <div>
         <span class="pb-label">Last Verified</span>

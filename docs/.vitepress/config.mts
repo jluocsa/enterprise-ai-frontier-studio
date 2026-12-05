@@ -548,14 +548,13 @@ export default defineConfig({
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/jluocsa/enterprise-ai-frontier-studio' },
-      { icon: 'linkedin', link: 'https://www.linkedin.com/in/jluous/' },
     ],
 
     footer: {
       message:
         'Enterprise AI Frontier Studio &middot; Open-source Microsoft Foundry reference grounded in public <a href="https://learn.microsoft.com/en-us/azure/foundry/" target="_blank" rel="noopener">Microsoft Learn</a> documentation.',
       copyright:
-        '&copy; 2026 John Luo (@jluocsa) &middot; Documentation under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> &middot; Code, Policies &amp; Engineering Kits under <a href="https://github.com/jluocsa/enterprise-ai-frontier-studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>',
+        '&copy; 2026 Enterprise AI Frontier Studio Contributors &middot; Documentation under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> &middot; Code, Policies &amp; Engineering Kits under <a href="https://github.com/jluocsa/enterprise-ai-frontier-studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>',
     },
   },
 })

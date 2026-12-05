@@ -9,7 +9,7 @@ description: Architectural thesis for taking multi-step tool-using and RAG-groun
   track="04 · Sandboxed Agentic Harness, Foundry IQ RAG & 7-Layer Evals"
   provenance="Customer-Zero Validated (Enterprise Proposal, Research & Compliance Agent Platform)"
   governance="Sanitized · Peer Reviewed · IP Screened"
-  owners="John Luo (@jluocsa) · Co-Authors Welcome"
+  owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-19 22:12 PST"
   status="Live v2.0"
   paperHref="/papers/enterprise-foundry-platform-blueprint"

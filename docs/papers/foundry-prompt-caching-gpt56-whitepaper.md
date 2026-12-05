@@ -11,7 +11,7 @@ description: Consolidated single-page architecture white paper covering stateles
   track="White Paper v1.0 · Single-Page Reader & Print Edition"
   provenance="Customer-Zero Validated (Sanitized Reference Edition)"
   governance="Sanitized · Peer Reviewed · IP Screened"
-  owners="John Luo (@jluocsa) · Co-Authors Welcome"
+  owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-18 21:21 PST"
   status="Active v1.0"
   printable

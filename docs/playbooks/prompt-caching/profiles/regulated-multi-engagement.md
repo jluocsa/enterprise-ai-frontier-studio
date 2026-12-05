@@ -9,7 +9,7 @@ description: Reference architecture for multi-engagement advisory, assurance, ta
   track="Workload Profile · Regulated Multi-Engagement & Compliance"
   provenance="Cross-Industry Pattern (Assurance, Tax, Legal, Advisory & Risk Compliance)"
   governance="Sanitized · Peer Reviewed · IP Screened"
-  owners="John Luo (@jluocsa) · Co-Authors Welcome"
+  owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-18 21:21 PST"
   status="Live v1.0"
   paperHref="/papers/foundry-prompt-caching-gpt56-whitepaper"

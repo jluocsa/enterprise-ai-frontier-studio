@@ -9,7 +9,7 @@ description: Architectural thesis and verified engineering answers for migrating
   track="01 · Prompt Caching & PTU Readiness (GPT-5.6+)"
   provenance="Customer-Zero Validated (Regulated Multi-Node Agent Platform)"
   governance="Sanitized · Peer Reviewed · IP Screened"
-  owners="John Luo (@jluocsa) · Co-Authors Welcome"
+  owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-18 21:21 PST"
   status="Live v1.0"
   paperHref="/papers/foundry-prompt-caching-gpt56-whitepaper"
