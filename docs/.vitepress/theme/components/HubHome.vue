@@ -128,11 +128,11 @@ const enterpriseArchitectures: EnterpriseArchCard[] = [
     id: 'regulated-financial-assurance',
     domain: 'regulated',
     code: 'ARCH 01 · REGULATED FINANCIAL & ASSURANCE',
-    metric: '2.56× PTU Saved · 71% TCO Cut',
+    metric: '2.56× PTU Modeled · 71% Cliff TCO',
     tone: 'live',
     title: 'Multi-Engagement Ethical-Wall & Filing-Cliff Capacity Platform',
     summary:
-      'Posture A zero-client-cache isolation, Pos 1–6 deterministic prefix ordering, >15 RPM prompt_cache_key sharding, out-of-band x-cost-center FinOps OTel, and steady PTU-M + APIM PAYG spillover across 4× seasonal bursts.',
+      'Keeps client engagements strictly isolated while preserving deterministic prefix cache hits, sharded routing above 15 RPM, out-of-band chargeback telemetry, and APIM spillover during 4× seasonal filing peaks.',
     stack: ['GPT-5.6 / 6 / 6.1', 'PTU-M + APIM Spillover', 'Ethical Walls', 'Purview DSPM', 'pcr_lint.py'],
     primaryHref: '/studio/#ptu',
     primaryLabel: 'Model PTU & TCO',
@@ -143,11 +143,11 @@ const enterpriseArchitectures: EnterpriseArchCard[] = [
     id: 'sandboxed-agentic-platform',
     domain: 'agentic',
     code: 'ARCH 02 · ENTERPRISE AGENTIC PLATFORM',
-    metric: '100% MicroVM · ≥95% Citations',
+    metric: 'Per-Session MicroVM · ≥95% Gate',
     tone: 'agent',
     title: '3-Tier ACA MicroVM Agentic RAG & Deterministic CI Eval Stack',
     summary:
-      'Stateless web orchestrator isolated from ephemeral ACA Dynamic Sessions microVMs, unbuffered AG-UI SSE streaming, Foundry IQ grounded retrieval, and deterministic ARG001–ARG007 CI acceptance contracts.',
+      'Isolates tool execution inside per-session ACA Dynamic Sessions microVMs, streams AG-UI responses without SSE buffering, grounds citations via Foundry IQ, and gates PRs on deterministic trace contracts.',
     stack: ['ACA Dynamic Sessions', 'AG-UI SSE', 'Foundry IQ MCP', 'ARG001–007', 'gen_ai.* OTel'],
     primaryHref: '/studio/#agent-eval',
     primaryLabel: 'Size Pool & Evals',
@@ -158,11 +158,11 @@ const enterpriseArchitectures: EnterpriseArchCard[] = [
     id: 'sovereign-multi-region-bcp',
     domain: 'sovereign',
     code: 'ARCH 03 · SOVEREIGN MULTI-REGION BCP',
-    metric: '<15s Gateway RTO · 0 Drift',
+    metric: '<15s Target RTO · 0 Drift Gate',
     tone: 'bcp',
     title: 'Data Zone & Regional Stamp Failover with Cold-Cache Surge Buffering',
     summary:
-      'Matches Global, Data Zone, and Regional PTU-M boundaries to regulatory sovereignty tiers, absorbs 2×+ cold-cache failover surges via Standard PAYG overflow, and syncs Cosmos DB + AI Search stamps.',
+      'Aligns Global, Data Zone, and Regional SKUs to data-residency boundaries, buffers 15-minute cold-cache failover surges on Standard PAYG, and checks model snapshot parity across Cosmos DB and AI Search stamps.',
     stack: ['Data Zone / Regional', 'Retry-After Breakers', 'Cold-Cache Surge', 'bcp_snapshot_gate.py', 'Game-Day Drills'],
     primaryHref: '/studio/#bcp',
     primaryLabel: 'Model Surge & DR',
@@ -173,11 +173,11 @@ const enterpriseArchitectures: EnterpriseArchCard[] = [
     id: 'unified-fabric-foundry-data-plane',
     domain: 'sovereign',
     code: 'ARCH 04 · UNIFIED AI DATA PLANE',
-    metric: '≤5m ACL SLA · 100% Labels',
+    metric: '≤5m ACL Target · Label Guard',
     tone: 'profile',
     title: 'Tri-Store Grounding: Fabric IQ, Foundry IQ & Cosmos DiskANN + RRF',
     summary:
-      'Eliminates flat vector-dump KPI hallucinations by routing structured BI to Fabric IQ (dedicated F-SKU), corpora to AI Search aliases, and operational memory to tenant-partitioned Cosmos DiskANN + RRF under Purview DSPM.',
+      'Separates structured KPIs (Fabric IQ on dedicated F-SKUs), unstructured document search (AI Search aliases), and tenant-scoped agent memory (Cosmos DiskANN + RRF) under Purview sensitivity labels and fast ACL revocation.',
     stack: ['Fabric IQ / OneLake', 'Purview DSPM', 'Cosmos DiskANN + RRF', 'DRG001–007', 'ACL Tombstoning'],
     primaryHref: '/studio/#data-strategy',
     primaryLabel: 'Launch Data Advisor',
@@ -336,11 +336,9 @@ const filteredCatalog = computed(() => {
           </h1>
 
           <p class="hh-lead">
-            Enterprise AI programs rarely stall in a prototype—they stall at production cutover when
-            <strong>reasoning-model capacity spikes, gateway 429 throttling, regional sovereignty, and agent safety collide</strong>.
-            Distilled from large regulated Microsoft Foundry deployments into <strong>5 full-stack blueprints (39 chapters)</strong>,
-            <strong>6 zero-backend browser calculators</strong>, <strong>4 enterprise reference topologies</strong>,
-            and <strong>7 executable MIT CI gates</strong>.
+            Enterprise AI prototypes rarely fail on model quality—they stall at cutover on
+            <strong>capacity spikes, gateway 429s, regional failover surges, and unguarded agent tools</strong>.
+            Use these sanitized Microsoft Foundry blueprints, zero-backend calculators, and MIT CI gates to test your architecture before shipping.
           </p>
 
           <div class="hh-actions no-print">
@@ -441,7 +439,7 @@ const filteredCatalog = computed(() => {
         </aside>
       </div>
 
-      <!-- Measured Impact KPI Strip -->
+      <!-- Modeled & Target Impact KPI Strip -->
       <div class="ms-container hh-kpi-wrap">
         <div class="hh-kpi-grid">
           <div v-for="stat in headlineStats" :key="stat.label" class="hh-kpi-card">
@@ -453,6 +451,9 @@ const filteredCatalog = computed(() => {
       </div>
     </section>
 
+    <!-- Media Showcase: 1:18 Quick Overview Trailer & 5:47 Full Walkthrough -->
+    <IntroVideoShowcase ref="introVideoRef" />
+
     <!-- Section 01: Enterprise Reference Architectures -->
     <section id="architectures" class="hh-section">
       <div class="ms-container">
@@ -461,8 +462,8 @@ const filteredCatalog = computed(() => {
             <span class="hh-step-kicker">01 &middot; ENTERPRISE REFERENCE ARCHITECTURES</span>
             <h2 class="hh-h2">Four Production Topologies for Regulated Enterprise Scale</h2>
             <p class="hh-sub">
-              Sanitized reference patterns distilled from large-scale enterprise deployments—uniting Microsoft Foundry capacity math, APIM spillover gateways,
-              ACA microVM sandboxes, sovereign multi-region DR stamps, and Fabric–Purview–Cosmos AI data planes.
+              Sanitized patterns distilled from large-scale Microsoft Foundry workloads—connecting capacity math, APIM spillover gateways,
+              ACA microVM sandboxes, regional failover stamps, and governed AI data planes.
             </p>
           </div>
 
@@ -527,10 +528,7 @@ const filteredCatalog = computed(() => {
       </div>
     </section>
 
-    <!-- Section 02: Full-Stack Walkthrough Film -->
-    <IntroVideoShowcase ref="introVideoRef" />
-
-    <!-- Section 03: End-to-End Connected Reference Architecture -->
+    <!-- Section 02: End-to-End Connected Reference Architecture -->
     <section id="reference-architecture" class="hh-section hh-section-alt">
       <div class="ms-container">
         <div class="hh-sec-head">
@@ -706,13 +704,24 @@ const filteredCatalog = computed(() => {
           </a>
         </div>
 
-        <!-- Platform Action Footer Band -->
+        <!-- Evidence Discipline & Independent Scope Note -->
+        <div class="hh-scope-note">
+          <div class="hh-scope-badges">
+            <span class="ev-badge ev-m">[M] Published Microsoft Learn Spec</span>
+            <span class="ev-badge ev-arch">[Arch] Field Reference Pattern</span>
+            <span class="ev-badge ev-val">[Validate] Verify in Target Subscription</span>
+          </div>
+          <p>
+            <strong>Open-source &amp; independent engineering reference:</strong> All browser calculators run 100% locally with zero customer data sent externally. Code and CI gates are licensed under MIT; blueprints under CC BY 4.0. Independent architectural guidance grounded in public Microsoft Learn docs&mdash;not official Microsoft product documentation or contractual SLA advice.
+          </p>
+        </div>
+
+        <!-- Open-Source Action Footer Band -->
         <div class="hh-coauthor-banner hh-exec-cta no-print">
           <div>
-            <strong>Built for Mission-Critical Microsoft Foundry Production Engineering</strong>
+            <strong>Test It on Your Own Workload &mdash; Feedback &amp; Edge Cases Welcome</strong>
             <p>
-              Model PTU reservations and spillover TCO in the 6-tool Decision Studio, inspect all 39 deep-dive blueprint
-              chapters, or wire the zero-dependency MIT release gates directly into GitHub Actions.
+              Plug your own traffic profile into the 6 browser calculators, drop the zero-dependency MIT release gates into GitHub Actions, or open an issue to share production edge cases you&apos;ve encountered on Microsoft Foundry.
             </p>
           </div>
           <div class="hh-banner-btns">
@@ -1429,6 +1438,33 @@ const filteredCatalog = computed(() => {
   font-size: 0.78rem;
   font-weight: 650;
   color: var(--vp-c-brand-1);
+}
+
+.hh-scope-note {
+  margin-top: 26px;
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--ms-border-subtle);
+  background: var(--vp-c-bg-soft);
+}
+
+.hh-scope-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hh-scope-note p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.56;
+  color: var(--vp-c-text-2);
+}
+
+.hh-scope-note strong {
+  color: var(--vp-c-text-1);
 }
 
 .hh-coauthor-banner {
