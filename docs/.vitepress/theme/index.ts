@@ -2,7 +2,6 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import AgentEvalBuilder from './components/AgentEvalBuilder.vue'
 import ApimPolicyBuilder from './components/ApimPolicyBuilder.vue'
-import ArchitectureRadar from './components/ArchitectureRadar.vue'
 import BcpResidencyAdvisor from './components/BcpResidencyAdvisor.vue'
 import CatalogExplorer from './components/CatalogExplorer.vue'
 import DataStrategyAdvisor from './components/DataStrategyAdvisor.vue'
@@ -21,7 +20,6 @@ export default {
   enhanceApp({ app, router }) {
     app.component('AgentEvalBuilder', AgentEvalBuilder)
     app.component('ApimPolicyBuilder', ApimPolicyBuilder)
-    app.component('ArchitectureRadar', ArchitectureRadar)
     app.component('BcpResidencyAdvisor', BcpResidencyAdvisor)
     app.component('CatalogExplorer', CatalogExplorer)
     app.component('DataStrategyAdvisor', DataStrategyAdvisor)

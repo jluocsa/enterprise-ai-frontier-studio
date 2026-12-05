@@ -9,7 +9,7 @@
 [![Live Platform](https://img.shields.io/badge/Live_Platform-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/enterprise-ai-frontier-studio/)
 [![Decision Studio](https://img.shields.io/badge/Decision_Studio-6_Live_Simulators-0284C7?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/)
 [![Blueprints](https://img.shields.io/badge/Blueprints-5_Tracks_%C2%B7_39_Chapters-0F766E?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/)
-[![Architecture Radar](https://img.shields.io/badge/Architecture_Radar-2026_Edition-7C3AED?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/radar/)
+[![Reference Architectures](https://img.shields.io/badge/Architectures-4_Flagship_Topologies-7C3AED?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/)
 [![MIT Kits & Gates](https://img.shields.io/badge/MIT_Kits-7_Kits_%C2%B7_64_Gates-D97706?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
 
 [![GitHub Release](https://img.shields.io/github/v/release/jluocsa/enterprise-ai-frontier-studio?style=flat-square&color=0078D4)](https://github.com/jluocsa/enterprise-ai-frontier-studio/releases)
@@ -18,7 +18,7 @@
 
 </div>
 
-> **Direct Entry:** [**6-Tool Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**Flagship Reference Architectures**](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/) &middot; [**2026 Architecture Radar**](https://jluocsa.github.io/enterprise-ai-frontier-studio/radar/) &middot; [**5 Production Blueprints (39 Ch)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) &middot; [**7 MIT Release Kits &amp; 64 Gates**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
+> **Direct Entry:** [**6-Tool Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**Flagship Reference Architectures**](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/) &middot; [**5 Production Blueprints (39 Ch)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) &middot; [**7 MIT Release Kits &amp; 64 Gates**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
 
 **Enterprise AI Frontier Studio — Flagship Foundry Hub** is a full-stack production architecture platform, interactive engineering decision studio, and automated CI/CD release-gate suite built for **mission-critical Microsoft Foundry &amp; Azure AI deployments** at flagship enterprise scale.
 
@@ -78,21 +78,6 @@ Run `pcr-lint` (`PCR000–PCR006`), `agent-release` (`ARG001–ARG007`), `bcp-sn
 
 ---
 
-## 2026 Microsoft Foundry Architecture Radar
-
-Clear **Adopt / Architect Carefully / Retire** decisions grounded in `[M]` Microsoft Learn specs and production telemetry ([**Open Interactive Radar →**](https://jluocsa.github.io/enterprise-ai-frontier-studio/radar/)):
-
-| Ring | 2026 Production Standard | Legacy 2024–25 Pattern to Retire | Live Simulator &amp; Blueprint |
-| :--- | :--- | :--- | :--- |
-| **ADOPT NOW** | Pos 1–6 KV Prefix Engineering &amp; Two-Regime PTU Sizing (`GPT-5.6 / 6 / 6.1`) | Pos-1 timestamps, unsorted `tools[]` &amp; unsharded `>15 RPM` keys | [PTU Simulator](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu) &middot; [Blueprint 01](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis) |
-| **ADOPT NOW** | Managed-Identity APIM `Retry-After` Spillover &amp; Cold-Cache BCP (`<15s` RTO) | Direct SDK API keys, buffered SSE &amp; untested paper DR runbooks | [APIM &amp; BCP Builders](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#apim) &middot; [Blueprints 02–03](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/apim-gateway/01-executive-thesis) |
-| **ADOPT NOW** | 3-Tier ACA Dynamic Sessions MicroVMs + AG-UI SSE + Foundry IQ Citations | In-process untrusted tool execution inside shared web tiers | [Sandbox Builder](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#agent-eval) &middot; [Blueprint 04](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/02-sandboxed-agent-harness) |
-| **ADOPT NOW** | Tri-Store Grounding (**Fabric IQ · AI Search · Cosmos DiskANN+RRF**) + Purview DSPM | Flat vector dumps of BI tables &amp; 24-hour ACL re-crawl lag | [Data Strategy Advisor](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#data-strategy) &middot; [Blueprint 05](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/ai-data-strategy/01-executive-thesis) |
-| **ADOPT NOW** | Deterministic CI Acceptance Contracts (`ARG001–007`) + Multi-Turn Safety Suites | Flaky LLM-only vibe checks passing clean single-turn prompts | [Eval Builder](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#agent-eval) &middot; [Eval Blueprint](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/04-deterministic-eval-contracts) |
-| **ARCHITECT CAREFULLY** | Privilege-Separated Multi-Agent Critic Loops &amp; Bounded Autonomy | Unrestricted write-access agent swarms without independent critics | [Dual-Agent Governance](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/#autonomous-governance-engine) &middot; [Triage](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#triage) |
-
----
-
 ## Full-Stack Architecture &amp; Decision Studio Walkthrough (5:45 · 1080p HD)
 
 <a href="https://jluocsa.github.io/enterprise-ai-frontier-studio/#studio-film" title="Watch the 5:45 Full-Stack Architecture Film with Studio Voiceover & Synchronized Captions">
@@ -123,11 +108,10 @@ Clear **Adopt / Architect Carefully / Retire** decisions grounded in `[M]` Micro
 enterprise-ai-frontier-studio/
 ├─ docs/
 │  ├─ architectures/                   # 4 Flagship Enterprise Reference Architectures & Dual-Agent Loop
-│  ├─ radar/                           # 2026 Microsoft Foundry Architecture Radar (Adopt / Architect / Retire)
 │  ├─ studio/                          # 6-Tool Interactive Browser Decision Studio (zero backend)
 │  ├─ playbooks/                       # 5 Full-Stack Microsoft Foundry Blueprints (39 chapters + Profile)
 │  ├─ papers/                          # Print-ready Executive White Papers, 7 MIT Kits & 64 Checklists
-│  ├─ .vitepress/theme/components/     # Vue 3 Simulators, Architectures, Radar & Design System
+│  ├─ .vitepress/theme/components/     # Vue 3 Simulators, Architectures & Design System
 │  └─ public/
 │     ├─ og-card.png                   # 1200x630 OpenGraph card
 │     ├─ kits/                         # 7 runnable MIT Python, APIM XML & KQL release-gate kits

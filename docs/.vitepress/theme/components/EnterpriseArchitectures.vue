@@ -329,15 +329,15 @@ const platformProof = [
 
         <div class="ea-cta-band">
           <div>
-            <strong>Compare Legacy 2024–25 Pilots Against 2026 Production Standards</strong>
+            <strong>Explore All 5 Full-Stack Blueprints &amp; Live Engineering Simulators</strong>
             <p>
-              Inspect the 2026 Microsoft Foundry Architecture Radar for explicit Adopt / Architect Carefully / Retire
-              recommendations—or launch the 6-tool Decision Studio to size your exact workload.
+              Dive into all 39 deep-dive chapters across Prompt Caching &amp; PTU, APIM AI Gateway, Multi-Region BCP,
+              Agentic RAG + Evals, and AI Data Strategy—or launch the 6-tool Decision Studio to size your exact workload.
             </p>
           </div>
           <div class="ea-cta-btns">
-            <a class="ms-btn ms-btn-primary" :href="withBase('/radar/')">
-              Open 2026 Architecture Radar &rarr;
+            <a class="ms-btn ms-btn-primary" :href="withBase('/playbooks/')">
+              Explore 5 Production Blueprints &rarr;
             </a>
             <a class="ms-btn ms-btn-secondary" :href="withBase('/studio/')">
               Launch 6-Tool Decision Studio

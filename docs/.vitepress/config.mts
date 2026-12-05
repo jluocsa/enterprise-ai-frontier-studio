@@ -10,7 +10,7 @@ const buildVerifiedStamp = formatPacificTimestamp(buildTimestamp)
 export default defineConfig({
   title: 'Enterprise AI Frontier Studio',
   description:
-    'Enterprise AI Frontier Studio — Flagship Foundry Hub: Production reference architectures, 2026 Microsoft Foundry Architecture Radar, 5 full-stack blueprints (39 chapters), 6 interactive engineering simulators, and 7 executable MIT release gates.',
+    'Enterprise AI Frontier Studio — Flagship Foundry Hub: Production reference architectures, 5 full-stack Microsoft Foundry blueprints (39 chapters), 6 interactive engineering simulators, and 7 executable MIT release gates.',
   lang: 'en-US',
   base,
   cleanUrls: true,
@@ -65,7 +65,7 @@ export default defineConfig({
     const pageDesc =
       pageData.description ||
       pageData.frontmatter.description ||
-      'Flagship enterprise Microsoft Foundry platform: production reference architectures, 2026 Architecture Radar, 5 full-stack blueprints, 6 interactive simulators, and 7 MIT CI/CD release gates.'
+      'Flagship enterprise Microsoft Foundry platform: production reference architectures, 5 full-stack blueprints, 6 interactive simulators, and 7 MIT CI/CD release gates.'
 
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],
@@ -85,7 +85,6 @@ export default defineConfig({
     nav: [
       { text: 'Overview', link: '/' },
       { text: 'Architectures', link: '/architectures/' },
-      { text: '2026 Radar', link: '/radar/' },
       {
         text: 'Blueprints',
         items: [
