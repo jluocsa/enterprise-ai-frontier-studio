@@ -132,7 +132,7 @@ const platformProof = [
   { label: 'Capacity Modeling', value: '2.56× Lower Peak PTUs', note: 'Modeled on 100 RPM · 10K in / 500 out (170 vs. 435 PTUs)' },
   { label: 'Seasonal Economics', value: '71% Cliff TCO Modeled', note: 'Steady PTU-M baseline + APIM Retry-After PAYG spillover' },
   { label: 'Resiliency Targets', value: '<15s RTO · ≤5m ACL', note: 'Cold-cache surge buffering + Purview DSPM revocation target' },
-  { label: 'Executable Gates', value: '64 Gates · 7 MIT Kits', note: 'Zero-dependency Python CLIs, APIM XML & KQL workbooks' },
+  { label: 'Executable Gates', value: '64 Gates · 8 MIT Kits', note: '4 Python CLIs, 1 APIM XML policy & 3 KQL workbooks' },
 ]
 </script>
 
@@ -343,7 +343,7 @@ const platformProof = [
               Launch 6-Tool Decision Studio
             </a>
             <a class="ms-btn ms-btn-secondary" :href="withBase('/papers/engineering-kits')">
-              Download 7 MIT Release Kits
+              Download 8 MIT Release Kits
             </a>
           </div>
         </div>

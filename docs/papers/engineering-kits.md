@@ -1,19 +1,19 @@
 ---
-title: "7 Executable MIT Engineering Kits · Linter, APIM XML, Eval, Data & KQL Gates"
-description: "Copy-ready and downloadable MIT-licensed automation kits across Playbooks 01–05: pcr_lint.py, ptu-cache-release-gate.kql, apim-foundry-spillover-policy.xml, bcp-failover-readiness-gate.kql, agent_release_gate.py, data_readiness_gate.py, and data-grounding-freshness-gate.kql."
+title: "8 Executable MIT Engineering Kits · 4 Python CLIs, APIM XML & 3 KQL Gates"
+description: "Copy-ready and downloadable MIT-licensed automation kits across Playbooks 01–05: pcr_lint.py, ptu-cache-release-gate.kql, apim-foundry-spillover-policy.xml, bcp-failover-readiness-gate.kql, bcp_snapshot_gate.py, agent_release_gate.py, data_readiness_gate.py, and data-grounding-freshness-gate.kql."
 ---
 
 <script setup>
 import { withBase } from 'vitepress'
 </script>
 
-# 7 Executable MIT Engineering Kits
+# 8 Executable MIT Engineering Kits
 
 <PageBrief
   stepLabel="EXECUTABLE MIT KITS · PLAYBOOKS 01–05"
   readTime="3 min setup"
-  problem="Translating architecture documents into working CI linters, APIM XML policies, data governance verifiers, and Log Analytics KQL queries manually delays every engagement."
-  takeaway="All seven kits below are rendered live from docs/public/kits/, zero-dependency, sanitized, and MIT-licensed for immediate repository drop-in."
+  problem="Translating architecture documents into working CI linters, APIM XML policies, snapshot parity gates, data governance verifiers, and Log Analytics KQL queries manually delays every engagement."
+  takeaway="All eight files below (4 Python CLIs, 1 APIM XML policy, 3 KQL workbooks) are rendered live from docs/public/kits/, zero-dependency, sanitized, and MIT-licensed for immediate repository drop-in."
   csaUse="Use 1-click copy on any code block or click the raw download link to commit directly into CI/CD, Bicep/APIM, and Azure Monitor."
 />
 
@@ -41,7 +41,7 @@ Raw download: <a :href="withBase('/kits/pcr_lint.py')" download target="_blank" 
 
 ## 2. Two-Regime PTU & Cache SLO Gate (`ptu-cache-release-gate.kql`) {#kql-release-gate}
 
-Computes deployment-wide coincident `DeployPeakNormTPM` alongside per-node, per-shard `HitRatePct`, `CachedSharePct`, `ReadWriteRatio`, and `GateStatus` across pre-GPT-6 (`5.6`) and `GPT-6 / 6.1` normalized token weights.
+Computes deployment-wide coincident `DeployPeakNormTPM` alongside per-node, per-shard `HitRatePct`, `CachedSharePct`, `ReadWriteRatio`, and `GateStatus` across pre-GPT-6 (`5.6`) and `GPT-6 / 6.1 / 6.2` normalized token weights (including `>272K` long-context branching).
 
 Raw download: <a :href="withBase('/kits/ptu-cache-release-gate.kql')" download target="_blank" rel="noopener"><strong><code>Download ptu-cache-release-gate.kql</code></strong></a>
 
@@ -71,7 +71,9 @@ Raw download: <a :href="withBase('/kits/bcp-failover-readiness-gate.kql')" downl
 
 <<< @/public/kits/bcp-failover-readiness-gate.kql{kusto}
 
-### Fail-Closed Cross-Region Snapshot Evidence
+---
+
+## 5. Cross-Region BCP Snapshot Parity Gate CLI (`bcp_snapshot_gate.py`) {#fail-closed-cross-region-snapshot-evidence}
 
 Create `expected-stamps.json` from the approved deployment inventory, **not** from observed traffic. Declare every expected model/region pair, with at least two distinct regions per model and one identical pinned snapshot across its regions. `reqModel` must match the request-model value emitted by your instrumentation; the sample names below are placeholders <span class="ev-badge ev-arch">[Arch]</span>.
 
@@ -124,7 +126,7 @@ Companion download: <a :href="withBase('/kits/bcp_snapshot_gate.py')" download t
 
 ---
 
-## 5. Deterministic Agent Release Contract CLI (`agent_release_gate.py`) {#agent-gate}
+## 6. Deterministic Agent Release Contract CLI (`agent_release_gate.py`) {#agent-gate}
 
 Zero-dependency Python 3 CLI (`ARG001–ARG007`) verifying offline `trace.jsonl` evaluation runs against CLI flags or a JSON acceptance contract exported from the [Interactive Sandbox & Eval Contract Builder](/studio/#agent-eval)—checking schema integrity (`ARG001`), required/forbidden tool governance (`ARG002`), `100%` resolved `[cite:ID]` grounding (`ARG003`), Pass-2 `cached_tokens >= 1,024` parity (`ARG004`), p95 latency budgets (`ARG005`), Foundry IQ ACL security trimming (`ARG006`), and metadata-only OTel privacy (`ARG007`).
 
@@ -163,7 +165,7 @@ Raw download: <a :href="withBase('/kits/agent_release_gate.py')" download target
 
 ---
 
-## 6. AI Data Strategy & Governance Release Gate CLI (`data_readiness_gate.py`) {#data-gate}
+## 7. AI Data Strategy & Governance Release Gate CLI (`data_readiness_gate.py`) {#data-gate}
 
 Zero-dependency Python 3 CLI (`DRG001–DRG007`) verifying offline AI data-plane readiness snapshots against CLI defaults or a `data-readiness-contract.json` exported from the [Interactive AI Data Strategy Advisor](/studio/#data-strategy). Enforces Fabric / OneLake AI-Ready Gold lineage & dedicated interactive F-SKU isolation (`DRG002`), Microsoft Purview DSPM for AI & sensitivity label inheritance (`DRG003`), Entra ACL & ethical-wall revocation/tombstoning SLAs (`DRG004`), Azure Cosmos DB `DiskANN`+`RRF` partition scoping & AI Search blue-green alias/regional lag parity (`DRG005`), corpus chunk hygiene & indirect prompt-injection anti-poisoning (`DRG006`), and Pos 6 cache-safe freshness + eval flywheel contracts (`DRG007`) <span class="ev-badge ev-arch">[Arch]</span>.
 
@@ -186,9 +188,9 @@ Raw download: <a :href="withBase('/kits/data_readiness_gate.py')" download targe
 
 ---
 
-## 7. AI Data Grounding, Purview Label & Freshness Gate (`data-grounding-freshness-gate.kql`) {#data-kql}
+## 8. AI Data Grounding, Purview Label & Freshness Gate (`data-grounding-freshness-gate.kql`) {#data-kql}
 
-Audits live Microsoft Fabric IQ, Azure AI Search, and Azure Cosmos DB hybrid retrieval telemetry for missing Purview sensitivity labels (`D5`), untrimmed ACL queries (`D5`), ACL revocation lag breaches (`D6`), Cosmos DB hybrid RU spikes / `429` throttling (`D7`), Fabric F-SKU throttling (`D3`), and zero-result grounding drift (`D12`).
+Audits live Microsoft Fabric IQ, Azure AI Search, and Azure Cosmos DB hybrid retrieval telemetry for missing Purview sensitivity labels (`D5`), untrimmed ACL queries (`D5`), fail-closed missing or breached ACL revocation and freshness lag telemetry (`D6`/`D11`), Cosmos DB hybrid RU spikes / `429` throttling (`D7`), Fabric F-SKU throttling (`D3`), and zero-result grounding drift (`D12`).
 
 Raw download: <a :href="withBase('/kits/data-grounding-freshness-gate.kql')" download target="_blank" rel="noopener"><strong><code>Download data-grounding-freshness-gate.kql</code></strong></a>
 

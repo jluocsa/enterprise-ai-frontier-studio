@@ -375,3 +375,22 @@ test('shareable URL query params hydrate calculator state and copy a deep-linked
     else delete globalThis.window
   }
 })
+
+test('gpt-6.2-sol and gpt-6.2-astra use published Learn Input TPM/PTU and 0.05x cached read weights', async () => {
+  const calculator = mountCalculator()
+  try {
+    await calculator.set('Target Foundry Model', 'gpt-6.2-sol')
+    await calculator.copyButton().props.onClick()
+    assert.match(calculator.copied.at(-1), /gpt-6\.2-sol \(2026-11-17\)/)
+    assert.match(calculator.copied.at(-1), /\*\*175 PTUs\*\* \(510,000 Norm TPM\)/)
+    assert.match(calculator.copied.at(-1), /425 PTUs/)
+
+    await calculator.set('Target Foundry Model', 'gpt-6.2-astra')
+    await calculator.copyButton().props.onClick()
+    assert.match(calculator.copied.at(-1), /gpt-6\.2-astra \(2026-11-17\)/)
+    assert.match(calculator.copied.at(-1), /\*\*680 PTUs\*\* \(510,000 Norm TPM\)/)
+    assert.match(calculator.copied.at(-1), /1670 PTUs/)
+  } finally {
+    calculator.close()
+  }
+})

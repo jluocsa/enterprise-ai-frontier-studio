@@ -7,11 +7,11 @@ description: Architectural thesis for unifying Microsoft Fabric / OneLake & Fabr
 
 <PlaybookMeta
   track="05 · AI Data Strategy, Fabric–Foundry & Governance"
-  provenance="Customer-Zero Validated (Enterprise Multi-Source Grounding, Analytics & Regulated Agent Data Plane)"
+  provenance="Production-Validated (Enterprise Multi-Source Grounding, Analytics & Regulated Agent Data Plane)"
   governance="Sanitized · Peer Reviewed · IP Screened"
   owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-23 19:30 PST"
-  status="Live v2.0"
+  status="Live v2.1"
   paperHref="/papers/enterprise-foundry-platform-blueprint"
   paperLabel="Full-Stack Blueprint →"
   studioHref="/studio/#data-strategy"

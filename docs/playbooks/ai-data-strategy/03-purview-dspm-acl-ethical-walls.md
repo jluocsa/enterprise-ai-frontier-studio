@@ -7,8 +7,8 @@ description: Enforcing Microsoft Purview DSPM for AI across Microsoft Foundry an
 
 <PlaybookMeta
   track="05 · AI Data Strategy, Fabric–Foundry & Governance"
-  verified="2026-11-23 19:30 PST"
-  status="Live v2.0"
+  verified="2026-12-05 12:00 PST"
+  status="Live v2.1"
   studioHref="/studio/#data-strategy"
   studioLabel="Data Strategy Advisor →"
 />
@@ -56,7 +56,7 @@ A critical vulnerability occurs when ingestion jobs extract text with Azure AI C
 
 | Store | Query-Time Security Filter Pattern | Fail-Closed Invariant |
 | :--- | :--- | :--- |
-| **Azure AI Search (`Foundry IQ`)** | `search.in(acl_group_ids, '<caller_groups>', ',') and not search.in(acl_deny_ids, '<caller_groups>', ',') and tombstoned eq false and sensitivity_rank le <caller_clearance>` | Missing caller Entra token or empty group claim **must return HTTP 403**, never fall back to an unfiltered query <span class="ev-badge ev-arch">[Arch]</span>. |
+| **Azure AI Search (`Foundry IQ`)** | `acl_group_ids/any(g: search.in(g, '<caller_groups>', ',')) and not acl_deny_ids/any(g: search.in(g, '<caller_groups>', ',')) and tombstoned eq false and sensitivity_rank le <caller_clearance>` | Because `acl_group_ids` and `acl_deny_ids` are `Collection(Edm.String)` fields, OData requires the `any` lambda operator with `search.in` <span class="ev-badge ev-m">[M]</span>; missing caller Entra token or empty group claim **must return HTTP 403**, never fall back to an unfiltered query <span class="ev-badge ev-arch">[Arch]</span>. |
 | **Azure Cosmos DB (`DiskANN` + `RRF`)** | Scope request with explicit `partitionKey = tenant_engagement_id` plus `WHERE c.tombstoned = false AND ARRAY_CONTAINS(c.acl_group_ids, @groupId)` before `ORDER BY RANK RRF(...)`. | Single-partition execution enforces physical/logical ethical-wall isolation and eliminates cross-tenant scatter-gather <span class="ev-badge ev-m">[M]</span> <span class="ev-badge ev-arch">[Arch]</span>. |
 | **Microsoft Fabric (`Fabric IQ`)** | Entra ID On-Behalf-Of (`OBO`) identity passthrough directly into OneLake Security, Warehouse RLS, and Semantic Model OLS/RLS <span class="ev-badge ev-m">[M]</span>. | Never substitute a shared workspace Admin Service Principal for interactive end-user Fabric IQ queries <span class="ev-badge ev-arch">[Arch]</span>. |
 

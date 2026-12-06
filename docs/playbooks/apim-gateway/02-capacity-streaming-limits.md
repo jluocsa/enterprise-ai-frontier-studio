@@ -8,7 +8,7 @@ description: Gateway SKU selection, large-context payload sizing, timeout budget
 <PlaybookMeta
   track="02 · Multi-Backend Foundry APIM AI Gateway & Governance"
   verified="2026-11-19 22:12 PST"
-  status="Live v2.0"
+  status="Live v2.1"
   studioHref="/studio/#apim"
   studioLabel="APIM XML Policy Builder →"
 />
@@ -63,7 +63,7 @@ Unlike sub-50ms REST microservices, Microsoft Foundry `/openai/v1/responses` and
 
 ---
 
-## 2. Three Streaming Pitfalls Observed in Customer-Zero Audits
+## 2. Three Streaming Pitfalls Observed in Production Audits
 
 1. **Outbound `<set-body>` Accidentally Buffers the Entire Stream:** Any policy in `<outbound>` that inspects `context.Response.Body` forces APIM to buffer every SSE `data:` frame until `[DONE]`, turning a `650ms` TTFT stream into a `28s` blocking wait <span class="ev-badge ev-m">[M]</span>. Keep `<outbound>` restricted to lightweight header operations (`<set-header>`) and built-in `azure-openai-emit-token-metric` <span class="ev-badge ev-m">[M]</span>.
 2. **Missing `stream_options.include_usage` on Chat Completions:** When callers use `/openai/v1/chat/completions` with `stream: true`, ensure `stream_options: {"include_usage": true}` is present (or use `/openai/v1/responses`, which emits `response.completed` usage natively) so token metrics and `cached_tokens` telemetry populate accurately <span class="ev-badge ev-m">[M]</span>.

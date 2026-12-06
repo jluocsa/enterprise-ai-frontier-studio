@@ -10,8 +10,8 @@ description: Reference architecture for multi-engagement advisory, assurance, ta
   provenance="Cross-Industry Pattern (Assurance, Tax, Legal, Advisory & Risk Compliance)"
   governance="Sanitized · Peer Reviewed · IP Screened"
   owners="Enterprise AI Frontier Studio Contributors"
-  verified="2026-11-18 21:21 PST"
-  status="Live v1.0"
+  verified="2026-12-05 12:00 PST"
+  status="Live v2.1"
   paperHref="/papers/foundry-prompt-caching-gpt56-whitepaper"
   paperLabel="Single-Page White Paper →"
 />
@@ -161,17 +161,22 @@ If middleware injects `engagement_code: "ENG-88412"` into `Pos 1` or sets `promp
 ```kusto
 // Allocates Two-Regime Normalized Tokens across practice cost centers & PTU-M vs. Standard spillover legs
 AppDependencies
-| where TimeGenerated > ago(30d) and Type == "AzureOpenAI"
+| where TimeGenerated > ago(30d) and Type in ("AzureOpenAI", "Azure.OpenAI", "GenAI")
 | extend cd = parse_json(Properties)
 | extend practice = tostring(cd["finops.practice"]), cost_center = tostring(cd["finops.cost_center"]),
          sku = tostring(cd["azure.deployment.sku"]), model_name = tostring(cd["gen_ai.request.model"]),
          input_tok = tolong(cd["gen_ai.usage.input_tokens"]), output_tok = tolong(cd["gen_ai.usage.output_tokens"]),
          cached_tok = tolong(coalesce(cd["gen_ai.usage.cached_tokens"], 0)),
          write_tok = tolong(coalesce(cd["gen_ai.usage.cache_write_tokens"], 0))
-| extend uncached_tok = max_of(input_tok - cached_tok - write_tok, 0)
+| where isnotempty(model_name)
+| extend uncached_tok = max_of(input_tok - cached_tok - write_tok, 0),
+         is_long_ctx = input_tok > 272000,
+         is_gpt61_or_62 = model_name has "6.1" or model_name has "6.2"
 | extend norm_tok = case(
-         model_name has "6.1", uncached_tok + 0.05 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
-         model_name has "gpt-6", uncached_tok + 0.10 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
+         is_gpt61_or_62 and is_long_ctx, 2.0 * uncached_tok + 0.10 * cached_tok + 2.50 * write_tok + 7.5 * output_tok,
+         is_gpt61_or_62,                 1.0 * uncached_tok + 0.05 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
+         model_name has "gpt-6" and is_long_ctx, 2.0 * uncached_tok + 0.20 * cached_tok + 2.50 * write_tok + 7.5 * output_tok,
+         model_name has "gpt-6",                 1.0 * uncached_tok + 0.10 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
          (input_tok - cached_tok) + 6.0 * output_tok)
 | summarize Calls = count(), TotalNormM = round(sum(norm_tok) / 1e6, 3),
             PtuNormM = round(sumif(norm_tok, sku == "PTU-M") / 1e6, 3),

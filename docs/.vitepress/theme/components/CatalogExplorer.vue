@@ -4,8 +4,8 @@ import { withBase } from 'vitepress'
 const tracks = [
   {
     num: 'PLAYBOOK 01 · 15 CHAPTERS + PROFILE',
-    status: 'LIVE v2.0',
-    title: 'Prompt Caching, Prefix Architecture & Two-Regime PTU Sizing (GPT-5.6 / 6 / 6.1)',
+    status: 'LIVE v2.1',
+    title: 'Prompt Caching, Prefix Architecture & Two-Regime PTU Sizing (GPT-5.6 / 6 / 6.1 / 6.2)',
     provenance: 'Enterprise stateless multi-node document review & compliance scoring platform',
     problem:
       'Early dynamic tokens (timestamps, user IDs, unsorted tool schemas) silently zero out Azure KV reuse across stateless turns, triggering a 2.56× jump in required PTU capacity and paid cache writes.',
@@ -25,7 +25,7 @@ const tracks = [
   },
   {
     num: 'PLAYBOOK 02 · 6 CHAPTERS',
-    status: 'LIVE v2.0',
+    status: 'LIVE v2.1',
     title: 'Multi-Backend Microsoft Foundry APIM AI Gateway, Spillover & Token Governance',
     provenance: 'Multi-region enterprise GenAI gateway fronting pooled Foundry PTU-M and Standard PAYG deployments',
     problem:
@@ -46,7 +46,7 @@ const tracks = [
   },
   {
     num: 'PLAYBOOK 03 · 6 CHAPTERS',
-    status: 'LIVE v2.0',
+    status: 'LIVE v2.1',
     title: 'Multi-Region Foundry Business Continuity (BCP), Residency & Game-Day Drills',
     provenance: 'Regulated multi-region enterprise AI stamp across paired and Data Zone boundaries',
     problem:
@@ -67,7 +67,7 @@ const tracks = [
   },
   {
     num: 'PLAYBOOK 04 · 6 CHAPTERS',
-    status: 'LIVE v2.0',
+    status: 'LIVE v2.1',
     title: 'Enterprise Agentic Harness, Foundry IQ Grounded RAG & 7-Layer Release Governance',
     provenance: 'Three-tier sandboxed enterprise proposal, research & compliance agent platform',
     problem:
@@ -88,7 +88,7 @@ const tracks = [
   },
   {
     num: 'PLAYBOOK 05 · 6 CHAPTERS',
-    status: 'LIVE v2.0',
+    status: 'LIVE v2.1',
     title: 'AI Data Strategy, Microsoft Fabric / OneLake & Fabric IQ, Purview DSPM & Cosmos Hybrid',
     provenance: 'Enterprise multi-source grounding, Fabric analytics & regulated ethical-wall AI data plane',
     problem:

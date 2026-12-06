@@ -447,14 +447,14 @@ function buildLinkedInPosterHtml(durationLabel) {
       </h1>
       <p class="sub">
         <strong>5 Blueprints (39 Chapters)</strong> &middot; <strong>6 Zero-Backend Calculators</strong> &middot;
-        <strong>7 MIT CI Gates + Action @v1</strong>
+        <strong>8 MIT CI Kits + Action @v1</strong>
       </p>
     </div>
     <div class="metrics">
       <div class="mcard"><div class="mval">2.56&times;</div><div class="mlbl">PTU Spike Avoided (100 RPM)</div></div>
       <div class="mcard c2"><div class="mval">71%</div><div class="mlbl">Seasonal TCO Modeled</div></div>
       <div class="mcard c3"><div class="mval">&lt;15s</div><div class="mlbl">Target Regional RTO</div></div>
-      <div class="mcard c4"><div class="mval">64 Gates</div><div class="mlbl">7 MIT Kits + Action</div></div>
+      <div class="mcard c4"><div class="mval">64 Gates</div><div class="mlbl">8 MIT Kits + Action</div></div>
     </div>
     <div class="foot">
       <div>MIT Code &amp; CC BY 4.0 Blueprints &middot; Zero Telemetry &middot; Live Browser Studio Demo</div>

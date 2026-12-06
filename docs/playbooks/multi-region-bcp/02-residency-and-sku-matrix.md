@@ -8,7 +8,7 @@ description: Mapping regulatory sovereignty contracts to Microsoft Foundry deplo
 <PlaybookMeta
   track="03 · Multi-Region Foundry BCP, Residency & Failover Drills"
   verified="2026-11-19 22:12 PST"
-  status="Live v2.0"
+  status="Live v2.1"
   studioHref="/studio/#bcp"
   studioLabel="BCP Residency Advisor →"
 />

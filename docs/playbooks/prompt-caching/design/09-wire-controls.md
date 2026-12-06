@@ -13,7 +13,11 @@ description: Wire-level configuration for Responses API and Chat Completions API
   csaUse="Apply the JSON payload templates and sharding formula below directly in Responses API and Chat Completions client wrappers."
 />
 
-Enterprise agent workloads on Azure OpenAI in Microsoft Foundry call both the **Responses API (`/openai/v1/responses`)** and the **Chat Completions API (`/openai/v1/chat/completions`)**. Both APIs support `prompt_cache_key`, `prompt_cache_options`, and `prompt_cache_breakpoint` on GPT-5.6+ <span class="ev-badge ev-m">[M]</span> (note: to combine function tools with active reasoning on `gpt-5.6`, use `/openai/v1/responses` <span class="ev-badge ev-m">[M]</span>).
+Enterprise agent workloads on Azure OpenAI in Microsoft Foundry call both the **Responses API (`/openai/v1/responses`)** and the **Chat Completions API (`/openai/v1/chat/completions`)**. Both APIs support `prompt_cache_key`, `prompt_cache_options`, and `prompt_cache_breakpoint` on GPT-5.6+ <span class="ev-badge ev-m">[M]</span>.
+
+::: warning Function Tools & Reasoning API Boundary `[M]`
+Per [Azure OpenAI Reasoning Models (R5)](/playbooks/prompt-caching/sources), **`gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.2-astra`, and `gpt-6.2-sol`** support function calling **only on the Responses API (`/openai/v1/responses`)** (Chat Completions rejects tool calls and `reasoning_effort="none"`). On **`gpt-5.6-*`, `gpt-6-sol`, `gpt-6-luna`, and `gpt-6.1-terra`**, Chat Completions supports function tools only when reasoning is disabled (`reasoning_effort="none"` or omitted on `gpt-5.6`)—use `/openai/v1/responses` whenever combining function tools with active reasoning <span class="ev-badge ev-m">[M]</span>.
+:::
 
 <div class="arch-diagram">
   <svg viewBox="0 0 760 144" role="img" aria-labelledby="shd-title shd-desc" font-family="Segoe UI, Inter, -apple-system, sans-serif">
@@ -44,9 +48,9 @@ Enterprise agent workloads on Azure OpenAI in Microsoft Foundry call both the **
   </svg>
 </div>
 
-## 1. `prompt_cache_key` Taxonomy & `>15 RPM` Sharding `[M]`
+## 1. `prompt_cache_key` Taxonomy & `>15 RPM` Sharding `[M]` + `[Arch]`
 
-Azure OpenAI routes requests sharing a `prompt_cache_key` to the same cache partition. Per Microsoft Learn, if traffic for one prefix + key combination exceeds **~15 requests per minute (RPM)**, overflow requests can miss the cache <span class="ev-badge ev-m">[M]</span>.
+Azure OpenAI uses `prompt_cache_key` as a cache-partition routing hint alongside prefix matching. On **models before GPT-5.6**, Microsoft Learn specifically documents that if traffic for one prefix + `prompt_cache_key` combination exceeds **~15 requests per minute (RPM)**, overflow requests route to additional replicas and miss the cache <span class="ev-badge ev-m">[M]</span>. On **GPT-5.6, GPT-6, GPT-6.1, and GPT-6.2**, Microsoft Learn's wire examples continue to pass `prompt_cache_key` <span class="ev-badge ev-m">[M]</span>; keeping deterministic sharding (`N = ceil(Peak_RPM / 12)`) across high-RPM nodes is recommended as a **defensive portability pattern** during mixed-generation migrations and high-fanout workloads <span class="ev-badge ev-arch">[Arch]</span>.
 
 Use a deterministic four-part key format <span class="ev-badge ev-arch">[Arch]</span>:
 
@@ -64,7 +68,7 @@ Use a deterministic four-part key format <span class="ev-badge ev-arch">[Arch]</
   - In `implicit` mode (default), the automatic breakpoint on the latest message consumes `1` write slot, leaving up to **3 explicit breakpoints**.
   - In `explicit` mode, up to **4 explicit breakpoints** can be written (and if zero breakpoints are present, caching and cache-write charges are completely disabled).
 - **Read budget:** Azure OpenAI evaluates up to the latest **50 breakpoints** in the conversation; breakpoints from earlier turns are read-only.
-- **Minimum TTL (`prompt_cache_options.ttl`):** `"30m"` (default on both APIs) or `"12h"` (supported on Responses API; `12h` cache-write billing applies from **November 1, 2026**). Legacy `prompt_cache_retention` is deprecated on GPT-5.6+.
+- **Minimum TTL (`prompt_cache_options.ttl`):** `"30m"` (default on all supported APIs) or `"12h"` (supported on **Responses API** and **Decisions API**; Chat Completions supports `"30m"`, and `12h` cache-write billing applies from **November 1, 2026**). Legacy `prompt_cache_retention` is deprecated on GPT-5.6+.
 
 ## 3. Production Wire Payloads `[M]`
 

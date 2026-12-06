@@ -46,7 +46,7 @@ function printPage() {
       </div>
       <div>
         <span class="pb-label">Last Verified</span>
-        <strong>{{ verifiedStamp }} ({{ status || 'Live v2.0' }})</strong>
+        <strong>{{ verifiedStamp }} ({{ status || 'Live v2.1' }})</strong>
       </div>
       <div v-if="paperHref" class="pb-pdf no-print">
         <span class="pb-label">Consolidated Reader</span>

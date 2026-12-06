@@ -41,19 +41,11 @@ export default defineConfig({
       {
         property: 'og:image:alt',
         content:
-          'Enterprise AI Frontier Studio — Production Reference & Decision Studio: 5 Microsoft Foundry Blueprints, 6 Zero-Backend Calculators, 4 Enterprise Topologies & 7 MIT CI Gates',
+          'Enterprise AI Frontier Studio — Production Reference & Decision Studio: 5 Microsoft Foundry Blueprints, 6 Zero-Backend Calculators, 4 Enterprise Topologies & 8 MIT CI Kits',
       },
     ],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: `${siteUrl}og-card.png?v=2` }],
-    [
-      'script',
-      {
-        'data-goatcounter': 'https://jluocsa-ai-playbooks.goatcounter.com/count',
-        async: '',
-        src: 'https://gc.zgo.at/count.js',
-      },
-    ],
   ],
 
   transformHead({ pageData }) {
@@ -66,7 +58,7 @@ export default defineConfig({
     const pageDesc =
       pageData.description ||
       pageData.frontmatter.description ||
-      'Open-source Microsoft Foundry production reference: 4 enterprise topologies, 5 full-stack blueprints, 6 browser-native calculators, and 7 MIT CI/CD release gates.'
+      'Open-source Microsoft Foundry production reference: 4 enterprise topologies, 5 full-stack blueprints, 6 browser-native calculators, and 8 MIT CI/CD release kits.'
 
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],
@@ -187,7 +179,7 @@ export default defineConfig({
               link: '/papers/foundry-prompt-caching-gpt56-whitepaper',
             },
             {
-              text: '7 Executable MIT Engineering Kits',
+              text: '8 Executable MIT Engineering Kits',
               link: '/papers/engineering-kits',
             },
             {

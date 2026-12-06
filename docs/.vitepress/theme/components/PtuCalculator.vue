@@ -107,6 +107,32 @@ const MODELS: ModelSpec[] = [
     writeWeight: 1.25,
     ptuBreakpoints: true,
   },
+  {
+    id: 'gpt-6.2-sol',
+    label: 'gpt-6.2-sol (2026-11-17)',
+    regime: 'gpt6',
+    inputTpmPerPtu: 2950,
+    minGlobalDz: 15,
+    minRegional: 25,
+    incGlobalDz: 5,
+    outputWeight: 5.0,
+    readWeight: 0.05,
+    writeWeight: 1.25,
+    ptuBreakpoints: true,
+  },
+  {
+    id: 'gpt-6.2-astra',
+    label: 'gpt-6.2-astra (2026-11-17)',
+    regime: 'gpt6',
+    inputTpmPerPtu: 750,
+    minGlobalDz: 15,
+    minRegional: 25,
+    incGlobalDz: 5,
+    outputWeight: 5.0,
+    readWeight: 0.05,
+    writeWeight: 1.25,
+    ptuBreakpoints: true,
+  },
 ]
 
 const selectedId = ref('gpt-5.6-terra')
@@ -294,7 +320,7 @@ const calc = computed(() => {
   const mo = values.months
   const peakAllYearPtu = roundToDeployable(rawCached * mult, m.minGlobalDz, m.incGlobalDz)
   const annualAllPeakPtuMonths = peakAllYearPtu * 12
-  // Hybrid: steady PTU all 12 months + burst PAYG equivalent (~0.35x annualized PTU-month equivalent during active burst windows)
+  // Hybrid: steady PTU all 12 months + burst PAYG equivalent (0.55x duty-cycle PTU-month equivalent during active burst months)
   const hybridEquivPtuMonths = Math.round(depCached * 12 + (peakAllYearPtu - depCached) * mo * 0.55)
   const seasonalSavingsPct =
     annualAllPeakPtuMonths > 0
