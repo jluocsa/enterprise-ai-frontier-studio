@@ -39,10 +39,10 @@ const FILMS: Record<FilmId, FilmSpec> = {
     title: 'From AI Prototype to Production Cutover — in 78 Seconds',
     description:
       'See the four production bottlenecks that quietly stall enterprise Microsoft Foundry rollouts—then watch live browser calculators and zero-dependency MIT CI gates catch them before cutover.',
-    poster: '/video/enterprise-ai-frontier-studio-linkedin-poster.png?v=2',
-    mp4: '/video/enterprise-ai-frontier-studio-linkedin.mp4?v=2',
+    poster: '/video/enterprise-ai-frontier-studio-linkedin-poster.png?v=3',
+    mp4: '/video/enterprise-ai-frontier-studio-linkedin.mp4?v=3',
     mp4Filename: 'enterprise-ai-frontier-studio-linkedin.mp4',
-    vtt: '/video/enterprise-ai-frontier-studio-linkedin.vtt?v=2',
+    vtt: '/video/enterprise-ai-frontier-studio-linkedin.vtt?v=3',
     vttDefault: false,
     playLabel: 'Play 1:18 Overview Trailer',
     playSub: '1080p HD · Live Studio Demo + Real CI Proof · Sound On',
@@ -63,11 +63,11 @@ const FILMS: Record<FilmId, FilmSpec> = {
     title: 'How Five Production Layers Fit Together End-to-End',
     description:
       'A chapter-by-chapter tour of how caching economics, APIM gateways, multi-region failover, sandboxed agents, and governed AI data work as one system—paired with live browser calculators and runnable MIT release gates you can reuse today.',
-    poster: '/video/enterprise-ai-frontier-studio-intro-poster.png?v=2',
-    mp4: '/video/enterprise-ai-frontier-studio-intro.mp4?v=2',
+    poster: '/video/enterprise-ai-frontier-studio-intro-poster.png?v=3',
+    mp4: '/video/enterprise-ai-frontier-studio-intro.mp4?v=3',
     mp4Filename: 'enterprise-ai-frontier-studio-intro.mp4',
-    webm: '/video/enterprise-ai-frontier-studio-intro.webm?v=2',
-    vtt: '/video/enterprise-ai-frontier-studio-intro.vtt?v=2',
+    webm: '/video/enterprise-ai-frontier-studio-intro.webm?v=3',
+    vtt: '/video/enterprise-ai-frontier-studio-intro.vtt?v=3',
     vttDefault: true,
     playLabel: 'Play Full-Stack Walkthrough (5:47)',
     playSub: '1080p HD · Voiceover + Score · Synchronized Captions',
@@ -131,12 +131,10 @@ function startPlayback(el: HTMLVideoElement) {
   const p = el.play()
   if (p && typeof p.catch === 'function') {
     p.catch(() => {
-      // Strict mobile WebViews may block unmuted play(); retry muted so playback still starts immediately.
+      // Never re-mount the overlay over native <video controls>; retry muted if WebView blocks unmuted start.
       el.muted = true
       mutedFallback.value = true
-      el.play().catch(() => {
-        hasStarted.value = false
-      })
+      el.play().catch(() => {})
     })
   }
 }
@@ -279,8 +277,6 @@ defineExpose({ playFromStart })
             class="ivs-video"
             controls
             playsinline
-            webkit-playsinline="true"
-            x5-playsinline="true"
             preload="metadata"
             :poster="withBase(activeFilm.poster)"
             @timeupdate="onTimeUpdate"
