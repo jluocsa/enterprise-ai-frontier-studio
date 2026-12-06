@@ -7,8 +7,8 @@ description: Architecting Azure Cosmos DB for NoSQL DiskANN vector and BM25 RRF 
 
 <PlaybookMeta
   track="05 · AI Data Strategy, Fabric–Foundry & Governance"
-  verified="2026-11-23 19:30 PST"
-  status="Live v2.0"
+  verified="2026-12-05 12:00 PST"
+  status="Live v2.1"
   studioHref="/studio/#data-strategy"
   studioLabel="Data Strategy Advisor →"
 />
@@ -37,7 +37,7 @@ description: Architecting Azure Cosmos DB for NoSQL DiskANN vector and BM25 RRF 
 In Azure Cosmos DB for NoSQL, **vector policies and vector indexes are immutable after container creation** <span class="ev-badge ev-m">[M]</span>. Changing `dimensions` (for example migrating `1536 → 3072`), `dataType`, or `distanceFunction` requires creating a **new container**, backfilling embeddings via Change Feed / batch pipeline, and executing a **blue-green config swap**—never an in-place schema migration <span class="ev-badge ev-arch">[Arch]</span>.
 :::
 
-The [published vector-index limits](https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#vector-indexing-policies) are **505 dimensions** for `flat` and **4,096 dimensions** for `quantizedFlat` / `diskANN` <span class="ev-badge ev-m">[M]</span>. The [offline `DRG005` dimension check](./05-data-governance-release-gates#cosmos-dimension-limits) blocks snapshots exceeding the selected index's limit; the Studio's `1536` / `3072` presets cannot be used with a `flat` index <span class="ev-badge ev-arch">[Arch]</span>.
+The [published vector-index limits](https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#vector-indexing-policies) are **505 dimensions** for `flat` and **4,096 dimensions** for `quantizedFlat` / `diskANN` <span class="ev-badge ev-m">[M]</span>. In addition, `quantizedFlat` and `diskANN` require **at least 1,000 vectors** to build their quantized/graph index (smaller containers fall back to a full scan), and Cosmos DB vector indexing/search is **not supported on accounts using Shared Throughput**—provision dedicated container throughput (manual or autoscale) <span class="ev-badge ev-m">[M]</span>. The [offline `DRG005` dimension check](./05-data-governance-release-gates#cosmos-dimension-limits) blocks snapshots exceeding the selected index's limit; the Studio's `1536` / `3072` presets cannot be used with a `flat` index <span class="ev-badge ev-arch">[Arch]</span>.
 
 ### Production Weighted Hybrid Query Pattern (`DiskANN` + `BM25` + `RRF`) `[M]`
 

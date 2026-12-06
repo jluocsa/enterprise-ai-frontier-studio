@@ -21,12 +21,6 @@ interface FilmSpec {
   playLabel: string
   playSub: string
   ariaLabel: string
-  playEvent: string
-  playEventTitle: string
-  completeEvent: string
-  completeEventTitle: string
-  downloadEvent: string
-  downloadEventTitle: string
 }
 
 const FILMS: Record<FilmId, FilmSpec> = {
@@ -47,12 +41,6 @@ const FILMS: Record<FilmId, FilmSpec> = {
     playLabel: 'Play 1:18 Overview Trailer',
     playSub: '1080p HD · Live Studio Demo + Real CI Proof · Sound On',
     ariaLabel: 'Play 1:18 Overview Trailer with sound',
-    playEvent: 'frontier-video-play-trailer',
-    playEventTitle: 'Frontier Studio 1:18 Trailer Played (>=3s)',
-    completeEvent: 'frontier-video-complete-trailer',
-    completeEventTitle: 'Frontier Studio 1:18 Trailer Completed (>=80%)',
-    downloadEvent: 'frontier-video-download-trailer-mp4',
-    downloadEventTitle: 'Frontier Studio 1:18 Trailer MP4 Downloaded',
   },
   full: {
     id: 'full',
@@ -72,12 +60,6 @@ const FILMS: Record<FilmId, FilmSpec> = {
     playLabel: 'Play Full-Stack Walkthrough (5:47)',
     playSub: '1080p HD · Voiceover + Score · Synchronized Captions',
     ariaLabel: 'Play 5:47 Full-Stack Architecture Walkthrough with sound',
-    playEvent: 'frontier-video-play-walkthrough',
-    playEventTitle: 'Frontier Studio 5:47 Walkthrough Played (>=3s)',
-    completeEvent: 'frontier-video-complete-walkthrough',
-    completeEventTitle: 'Frontier Studio 5:47 Walkthrough Completed (>=80%)',
-    downloadEvent: 'frontier-video-download-walkthrough-mp4',
-    downloadEventTitle: 'Frontier Studio 5:47 Walkthrough MP4 Downloaded',
   },
 }
 
@@ -89,34 +71,6 @@ const isPlaying = ref(false)
 const hasStarted = ref(false)
 const mutedFallback = ref(false)
 const loadError = ref(false)
-const trackedEvents = new Set<string>()
-
-type GoatCounterWindow = Window & {
-  goatcounter?: {
-    count?: (vars?: { path?: string; title?: string; event?: boolean }) => void
-  }
-}
-
-function trackVideoEvent(eventPath: string, title: string) {
-  if (typeof window === 'undefined') return
-  const storageKey = `efs_gc_${eventPath}`
-  if (trackedEvents.has(storageKey)) return
-  try {
-    if (window.sessionStorage.getItem(storageKey)) {
-      trackedEvents.add(storageKey)
-      return
-    }
-  } catch {}
-
-  const gc = (window as GoatCounterWindow).goatcounter
-  if (typeof gc?.count !== 'function') return
-
-  gc.count({ path: eventPath, title, event: true })
-  trackedEvents.add(storageKey)
-  try {
-    window.sessionStorage.setItem(storageKey, '1')
-  } catch {}
-}
 
 function ensureAudible(el: HTMLVideoElement) {
   el.muted = false
@@ -160,27 +114,13 @@ function onVolumeChange() {
 function onTimeUpdate() {
   const el = videoRef.value
   if (!el) return
-  const film = activeFilm.value
   if (el.currentTime > 0.05) {
     hasStarted.value = true
-  }
-  if (el.currentTime >= 3) {
-    trackVideoEvent(film.playEvent, film.playEventTitle)
-  }
-  if (el.duration > 0 && el.currentTime / el.duration >= 0.8) {
-    trackVideoEvent(film.completeEvent, film.completeEventTitle)
   }
 }
 
 function onVideoEnded() {
   isPlaying.value = false
-  const film = activeFilm.value
-  trackVideoEvent(film.completeEvent, film.completeEventTitle)
-}
-
-function onDownloadClick() {
-  const film = activeFilm.value
-  trackVideoEvent(film.downloadEvent, film.downloadEventTitle)
 }
 
 function playWithSound() {
@@ -257,7 +197,6 @@ defineExpose({ playFromStart })
               class="ms-btn ms-btn-primary ivs-dl-btn"
               :href="withBase(activeFilm.mp4)"
               :download="activeFilm.mp4Filename"
-              @click="onDownloadClick"
             >
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
                 <path

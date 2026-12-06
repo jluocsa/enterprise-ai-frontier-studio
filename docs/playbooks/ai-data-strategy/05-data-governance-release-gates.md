@@ -8,7 +8,7 @@ description: 12-point enterprise AI Data Strategy readiness standard (D1–D12) 
 <PlaybookMeta
   track="05 · AI Data Strategy, Fabric–Foundry & Governance"
   verified="2026-11-23 19:30 PST"
-  status="Live v2.0"
+  status="Live v2.1"
   studioHref="/studio/#data-strategy"
   studioLabel="Data Strategy Advisor →"
   kitHref="/papers/engineering-kits#data-gate"

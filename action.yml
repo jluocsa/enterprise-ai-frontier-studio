@@ -1,6 +1,6 @@
 name: 'Enterprise AI Frontier Studio Release Gates (PCR, Agent, BCP, Data)'
 description: 'Zero-dependency MIT CI gates for Microsoft Foundry & Azure AI: prompt caching, agent traces, BCP parity & data readiness.'
-author: 'Enterprise AI Frontier Studio — Flagship Foundry Hub Contributors'
+author: 'Enterprise AI Frontier Studio Contributors'
 branding:
   icon: 'shield'
   color: 'blue'
@@ -187,7 +187,7 @@ runs:
                     summary_lines.append(f"- {msg}")
 
         summary_lines.append("")
-        summary_lines.append("Hub reference: [Enterprise AI Frontier Studio — Flagship Foundry Hub Engineering Kits](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)")
+        summary_lines.append("Hub reference: [Enterprise AI Frontier Studio Engineering Kits](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)")
 
         github_output = os.environ.get("GITHUB_OUTPUT")
         if github_output:

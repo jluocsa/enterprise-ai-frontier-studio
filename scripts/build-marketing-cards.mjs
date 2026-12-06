@@ -194,7 +194,7 @@ function buildOgCardHtml() {
       </h1>
       <p class="lead">
         <strong>5 Full-Stack Blueprints (39 Chapters)</strong>, <strong>6 Browser-Native Engineering Calculators</strong>,
-        4 Enterprise Reference Topologies &amp; <strong>7 Executable MIT CI Gates</strong>.
+        4 Enterprise Reference Topologies &amp; <strong>8 Executable MIT CI Kits</strong>.
       </p>
       <div class="kpi-strip">
         <div class="kpi-chip"><strong>2.56×</strong> Modeled PTU Spike Avoided</div>
@@ -208,7 +208,7 @@ function buildOgCardHtml() {
       <div class="card c1">
         <div>
           <div class="ck">LAYER 01 · ECONOMICS</div>
-          <div class="ct">GPT-5.6 / 6 / 6.1 Caching &amp; PTU</div>
+          <div class="ct">GPT-5.6 / 6 / 6.1 / 6.2 PTU</div>
           <div class="cd">Pos 1–6 KV prefixes, &gt;15 RPM sharding &amp; two-regime PTU math</div>
         </div>
         <div class="cf">15 CHAPTERS · SIMULATOR</div>
@@ -478,10 +478,10 @@ function buildPosterHtml(withPlayButton) {
           <div class="win-lead">
             Open-source engineering workbench distilled from large regulated deployments: <strong>5 full-stack Microsoft Foundry blueprints (39 chapters)</strong>,
             <strong>4 enterprise reference architectures</strong>,
-            <strong>6 zero-backend calculators</strong>, and <strong>7 executable MIT CI/CD gates</strong>.
+            <strong>6 zero-backend calculators</strong>, and <strong>8 executable MIT CI/CD kits</strong>.
           </div>
           <div class="pills">
-            <span class="pill">GPT-5.6 / 6 / 6.1 Caching &amp; PTU</span>
+            <span class="pill">GPT-5.6 / 6 / 6.1 / 6.2 PTU</span>
             <span class="pill p2">APIM Retry-After AI Gateway</span>
             <span class="pill p3">Multi-Region BCP (&lt;15s RTO)</span>
             <span class="pill p4">ACA MicroVMs &amp; Deterministic Evals</span>
@@ -508,7 +508,7 @@ function buildPosterHtml(withPlayButton) {
         </div>
         <div class="kpi k4">
           <div class="kval">64 Gates</div>
-          <div class="klbl">7 MIT Kits + Action @v1</div>
+          <div class="klbl">8 MIT Kits + Action @v1</div>
           <div class="ktxt">Modeled 2.56&times; PTU spike avoided &middot; 71% seasonal TCO &middot; &lt;15s RTO target &middot; &le;5m ACL SLA.</div>
         </div>
       </div>
@@ -517,7 +517,7 @@ function buildPosterHtml(withPlayButton) {
     </div>
 
     <div class="bottombar">
-      <div><strong>Enterprise AI Frontier Studio</strong> &middot; 5 Blueprints &middot; 6 Simulators &middot; 7 MIT Kits &middot; 64 Gates</div>
+      <div><strong>Enterprise AI Frontier Studio</strong> &middot; 5 Blueprints &middot; 6 Simulators &middot; 8 MIT Kits &middot; 64 Gates</div>
       <code>https://jluocsa.github.io/enterprise-ai-frontier-studio/</code>
     </div>
   </div>

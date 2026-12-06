@@ -37,7 +37,7 @@ const stackLayers = [
     shortMeta: 'Managed Identity · Retry-After circuit breakers · SKU parameter rewrites · SSE streaming',
     failureMode: 'Direct SDK calls saturate PTU-M with HTTP 429s, break SSE streams via buffering, or leak unsupported 5.6 breakpoints.',
     rule: 'Front PTU-M + Standard PAYG pools with APIM Retry-After circuit breakers, buffer-response="false", and out-of-band x-cost-center OTel dimensions.',
-    gate: 'G1–G12 Standard: Zero 429s surfaced below spillover cap · 0 buffered SSE stalls · 100% RBAC auth',
+    gate: 'G1–G12 Standard: HTTP 429s absorbed via PAYG spillover up to cap · 0 buffered SSE stalls · 100% RBAC auth',
     playbookHref: '/playbooks/apim-gateway/01-executive-thesis',
     toolHref: '/studio/#apim',
     toolLabel: 'Open APIM Policy Builder',
@@ -89,7 +89,7 @@ const headlineStats = [
   {
     value: '2.56×',
     label: 'PTU Spike Avoided (Modeled)',
-    detail: '170 PTUs at 80% prefix cache reuse vs. 435 PTUs at 0% hit on a 100 RPM · 10K in / 500 out GPT-5.6 / 6 / 6.1 baseline.',
+    detail: '170 PTUs at 80% prefix cache reuse vs. 435 PTUs at 0% hit on a 100 RPM · 10K in / 500 out GPT-5.6 / 6 / 6.1 / 6.2 baseline.',
   },
   {
     value: '71%',
@@ -104,7 +104,7 @@ const headlineStats = [
   {
     value: '64 Gates · 6 Tools',
     label: 'Open-Source Studio & MIT CI Kits',
-    detail: 'Zero-backend PTU/APIM/BCP/Sandbox/Data calculators backed by 7 zero-dependency Python, XML & KQL CI gates.',
+    detail: 'Zero-backend PTU/APIM/BCP/Sandbox/Data calculators backed by 8 zero-dependency MIT files (4 Python CLIs, APIM XML & 3 KQL workbooks).',
   },
 ]
 
@@ -634,7 +634,7 @@ const filteredCatalog = computed(() => {
         <div class="hh-sec-head-row">
           <div>
             <span class="hh-step-kicker">03 &middot; DEEP-DIVE BLUEPRINTS, STUDIO &amp; MIT KITS</span>
-            <h2 class="hh-h2">Explore All 5 Blueprints, 6 Simulators &amp; 7 Executable Kits</h2>
+            <h2 class="hh-h2">Explore All 5 Blueprints, 6 Simulators &amp; 8 Executable Kits</h2>
             <p class="hh-sub">
               Every chapter, white paper, and MIT CLI kit is cross-linked across capacity sizing, gateway traffic control,
               regional business continuity, sandboxed agent evaluation, and AI data governance.
@@ -729,7 +729,7 @@ const filteredCatalog = computed(() => {
               Launch 6-Tool Decision Studio
             </a>
             <a class="ms-btn ms-btn-secondary" :href="withBase('/papers/engineering-kits')">
-              Download 7 MIT Release Kits
+              Download 8 MIT Release Kits
             </a>
             <a
               class="ms-btn ms-btn-secondary"

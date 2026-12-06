@@ -7,11 +7,11 @@ description: Architectural thesis, decision matrix, and multi-backend topology p
 
 <PlaybookMeta
   track="02 · Multi-Backend Foundry APIM AI Gateway & Governance"
-  provenance="Customer-Zero Validated (Multi-Practice Enterprise GenAI Gateway)"
+  provenance="Production-Validated (Multi-Practice Enterprise GenAI Gateway)"
   governance="Sanitized · Peer Reviewed · IP Screened"
   owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-19 22:12 PST"
-  status="Live v2.0"
+  status="Live v2.1"
   paperHref="/papers/enterprise-foundry-platform-blueprint"
   paperLabel="Full-Stack Blueprint →"
   studioHref="/studio/#apim"

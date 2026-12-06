@@ -12,7 +12,7 @@
 [![Decision Studio](https://img.shields.io/badge/Decision_Studio-6_Live_Simulators-0284C7?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/)
 [![Blueprints](https://img.shields.io/badge/Blueprints-5_Tracks_%C2%B7_39_Chapters-0F766E?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/)
 [![Reference Architectures](https://img.shields.io/badge/Architectures-4_Enterprise_Topologies-7C3AED?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/)
-[![MIT Kits & Gates](https://img.shields.io/badge/MIT_Kits-7_Kits_%C2%B7_64_Gates-D97706?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
+[![MIT Kits & Gates](https://img.shields.io/badge/MIT_Kits-8_Kits_%C2%B7_64_Gates-D97706?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
 
 [![GitHub Release](https://img.shields.io/github/v/release/jluocsa/enterprise-ai-frontier-studio?style=flat-square&color=0078D4)](https://github.com/jluocsa/enterprise-ai-frontier-studio/releases)
 [![Last Commit](https://img.shields.io/github/last-commit/jluocsa/enterprise-ai-frontier-studio?style=flat-square&color=7C3AED)](https://github.com/jluocsa/enterprise-ai-frontier-studio/commits/main)
@@ -20,13 +20,13 @@
 
 </div>
 
-> **Direct Entry:** [**6-Tool Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**Reference Architectures**](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/) &middot; [**5 Production Blueprints (39 Ch)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) &middot; [**7 MIT Release Kits &amp; 64 Gates**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
+> **Direct Entry:** [**6-Tool Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**Reference Architectures**](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/) &middot; [**5 Production Blueprints (39 Ch)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) &middot; [**8 MIT Release Kits &amp; 64 Gates**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
 
 **Enterprise AI Frontier Studio** is an open-source engineering reference, browser-only decision workbench, and CI/CD release-gate toolkit distilled from large-scale enterprise **Microsoft Foundry &amp; Azure AI** deployments. Every claim separates published `[M]` Microsoft Learn specifications from `[Arch]` reference patterns and `[Validate]` subscription checks.
 
 | **`2.56×` PTU Spike Avoided** | **`71%` Seasonal TCO Saved** | **`<15s` Multi-Region Failover RTO** | **`64` Automated CI &amp; OTel Gates** |
 | :--- | :--- | :--- | :--- |
-| Modeled on 100 RPM · 10K in / 500 out (`170` PTUs @ 80% hit vs. `435` PTUs @ 0% hit) on GPT-5.6 / 6 / 6.1 | Steady PTU-M baseline + APIM `Retry-After` spillover to Standard PAYG across `4×` 2-month filing cliffs | Cold-cache surge budgeting + paired Data Zone / Regional stamp Game-Day verification (target SLO) | 7 zero-dependency MIT Python CLIs, APIM XML policy, 3 KQL workbooks &amp; reusable Action `@v1` |
+| Modeled on 100 RPM · 10K in / 500 out (`170` PTUs @ 80% hit vs. `435` PTUs @ 0% hit) on GPT-5.6 / 6 / 6.1 / 6.2 | Steady PTU-M baseline + APIM `Retry-After` spillover to Standard PAYG across `4×` 2-month filing cliffs | Cold-cache surge budgeting + paired Data Zone / Regional stamp Game-Day verification (target SLO) | 8 zero-dependency MIT files (4 Python CLIs, 1 APIM XML policy, 3 KQL workbooks) &amp; reusable Action `@v1` |
 
 ---
 
@@ -45,7 +45,7 @@ Four sanitized Microsoft Foundry reference topologies distilled from large regul
 
 ## Executable Engineering Proof: Zero-Dependency MIT CI Gates
 
-Every architectural standard in this platform is enforced by runnable, zero-dependency Python CLIs, production APIM XML, and Log Analytics KQL workbooks ([**Preview &amp; Download All 7 Kits →**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)).
+Every architectural standard in this platform is enforced by 8 runnable, zero-dependency MIT files (4 Python CLIs, 1 APIM XML policy, and 3 Log Analytics KQL workbooks) ([**Preview &amp; Download All 8 Kits →**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)).
 
 Sample real output from `pcr_lint.py` catching four production KV-cache regressions before PR merge:
 
@@ -96,7 +96,7 @@ Run `pcr-lint` (`PCR000–PCR006`), `agent-release` (`ARG001–ARG007`), `bcp-sn
 
 | Module | Scope | Direct Link |
 | :--- | :--- | :--- |
-| **Blueprint 01 · Prompt Caching &amp; PTU Economics** | 15 chapters + Regulated Ethical-Wall Profile (`GPT-5.6 / 6 / 6.1`, `Pos 1–6`, `>15 RPM` sharding, `C1–C15`) | [Open Blueprint 01](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis) |
+| **Blueprint 01 · Prompt Caching &amp; PTU Economics** | 15 chapters + Regulated Ethical-Wall Profile (`GPT-5.6 / 6 / 6.1 / 6.2`, `Pos 1–6`, `>15 RPM` sharding, `C1–C15`) | [Open Blueprint 01](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis) |
 | **Blueprint 02 · Multi-Backend APIM AI Gateway** | 6 chapters (Managed Identity, `Retry-After` spillover, SKU rewrites, unbuffered SSE, FinOps OTel, `G1–G12`) | [Open Blueprint 02](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/apim-gateway/01-executive-thesis) |
 | **Blueprint 03 · Multi-Region Foundry BCP &amp; DR** | 6 chapters (Global/Data-Zone/Regional residency, cold-cache surge math, Cosmos/Search stamps, `B1–B12`) | [Open Blueprint 03](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/multi-region-bcp/01-executive-thesis) |
 | **Blueprint 04 · Sandboxed Agentic RAG &amp; Evals** | 6 chapters (ACA Dynamic Sessions, AG-UI SSE, Foundry IQ MCP, deterministic contracts, `gen_ai.*` OTel, `A1–A12`) | [Open Blueprint 04](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/agentic-rag-evals/01-executive-thesis) |
@@ -114,11 +114,11 @@ enterprise-ai-frontier-studio/
 │  ├─ architectures/                   # 4 Enterprise Reference Architectures & Dual-Agent Loop
 │  ├─ studio/                          # 6-Tool Interactive Browser Decision Studio (zero backend)
 │  ├─ playbooks/                       # 5 Full-Stack Microsoft Foundry Blueprints (39 chapters + Profile)
-│  ├─ papers/                          # Print-ready Executive White Papers, 7 MIT Kits & 64 Checklists
+│  ├─ papers/                          # Print-ready Executive White Papers, 8 MIT Kits & 64 Checklists
 │  ├─ .vitepress/theme/components/     # Vue 3 Simulators, Architectures & Design System
 │  └─ public/
 │     ├─ og-card.png                   # 1200x630 OpenGraph card
-│     ├─ kits/                         # 7 runnable MIT Python, APIM XML & KQL release-gate kits
+│     ├─ kits/                         # 8 runnable MIT files (4 Python CLIs, APIM XML & 3 KQL gates)
 │     └─ video/                        # 1080p studio film MP4, WebM, poster PNG & WebVTT captions
 ├─ scripts/
 │  ├─ build-marketing-cards.mjs        # Headless Chromium renderer for OG & video studio cards

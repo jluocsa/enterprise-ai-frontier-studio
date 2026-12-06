@@ -153,7 +153,7 @@ async function copyXml() {
         <span>Target Primary PTU-M Regime</span>
         <select v-model="modelGeneration" :aria-invalid="Boolean(modelError)" :aria-describedby="modelError ? 'apim-model-error' : undefined">
           <option value="gpt-5.6-ptu">GPT-5.6 PTU-M (Strip Unsupported Breakpoint Fields)</option>
-          <option value="gpt-6-ptu">GPT-6 / GPT-6.1 PTU-M (Pass Explicit Breakpoints Through)</option>
+          <option value="gpt-6-ptu">GPT-6 / 6.1 / 6.2 PTU-M (Pass Explicit Breakpoints Through)</option>
         </select>
       </label>
 

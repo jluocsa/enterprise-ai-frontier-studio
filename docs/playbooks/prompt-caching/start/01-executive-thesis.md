@@ -7,7 +7,7 @@ description: Architectural thesis and verified engineering answers for migrating
 
 <PlaybookMeta
   track="01 · Prompt Caching & PTU Readiness (GPT-5.6+)"
-  provenance="Customer-Zero Validated (Regulated Multi-Node Agent Platform)"
+  provenance="Production-Validated (Regulated Multi-Node Agent Platform)"
   governance="Sanitized · Peer Reviewed · IP Screened"
   owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-18 21:21 PST"
@@ -28,7 +28,7 @@ description: Architectural thesis and verified engineering answers for migrating
 
 When enterprise AI applications—such as **document-review, compliance, and multi-step agent platforms**—upgrade from `gpt-4.x` or `o3-mini` to **GPT-5.6, GPT-6, and GPT-6.1**, dynamic fields placed near the top of prompts (timestamps, user IDs, or unsorted tool lists) silently break Azure’s prompt cache. Without prefix discipline, workloads hit a **2.56× spike in required PTU capacity** (`2.60×` raw TPM), slower time-to-first-token (TTFT), and unamortized cache-write charges.
 
-This playbook was produced through the hub’s [Five-Stage Industrialization Factory](/operating-model/industrialization-pipeline)—taking a proven **Customer-Zero** fix, stripping all customer identifiers, verifying every product boundary against Microsoft Learn, and packaging a repeatable architecture and automation kit.
+This playbook was produced through the hub’s [Five-Stage Industrialization Factory](/operating-model/industrialization-pipeline)—taking a **production-validated** architecture fix, stripping all customer identifiers, verifying every product boundary against Microsoft Learn, and packaging a repeatable architecture and automation kit.
 
 <div class="arch-diagram">
   <svg viewBox="0 0 760 154" role="img" aria-labelledby="pb1-glance-title pb1-glance-desc" font-family="Segoe UI, Inter, -apple-system, sans-serif">
@@ -69,7 +69,7 @@ This playbook was produced through the hub’s [Five-Stage Industrialization Fac
     <text x="638" y="66" font-size="8.2" fill="#334e68">&amp; 71% seasonal</text>
     <text x="638" y="79" font-size="8.2" fill="#334e68">TCO saved</text>
     <text x="638" y="100" font-size="7.8" font-weight="700" fill="#0f766e">[Cutover Ready]</text>
-    <text x="10" y="140" font-size="8.4" fill="#526c80">Customer-Zero validated path from model-upgrade risk to governed production cutover.</text>
+    <text x="10" y="140" font-size="8.4" fill="#526c80">Production-validated path from model-upgrade risk to governed production cutover.</text>
   </svg>
 </div>
 

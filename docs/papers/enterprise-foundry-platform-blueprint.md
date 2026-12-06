@@ -1,17 +1,17 @@
 ---
-title: "Full-Stack Enterprise Microsoft Foundry Platform Blueprint (v2.0)"
-description: Consolidated executive white paper uniting Prompt Caching & PTU Economics, Multi-Backend APIM AI Gateway, Multi-Region BCP, 3-Tier ACA Sandboxed Agentic RAG, and AI Data Strategy (Fabric IQ, Purview DSPM & Cosmos Hybrid).
+title: "Full-Stack Enterprise Microsoft Foundry Platform Blueprint (v2.1)"
+description: Consolidated executive white paper uniting Prompt Caching & PTU Economics (GPT-5.6 / 6 / 6.1 / 6.2), Multi-Backend APIM AI Gateway, Multi-Region BCP, 3-Tier ACA Sandboxed Agentic RAG, and AI Data Strategy (Fabric IQ, Purview DSPM & Cosmos Hybrid).
 ---
 
-# Full-Stack Enterprise Microsoft Foundry Platform Blueprint (`v2.0`)
+# Full-Stack Enterprise Microsoft Foundry Platform Blueprint (`v2.1`)
 
 <PlaybookMeta
   track="Executive Blueprint · Playbooks 01–05 Synthesis"
-  provenance="Customer-Zero Validated Across Regulated Enterprise Platforms"
+  provenance="Production-Validated Across Regulated Enterprise Platforms"
   governance="Sanitized · Peer Reviewed · IP Screened"
   owners="Enterprise AI Frontier Studio Contributors"
-  verified="2026-11-23 19:30 PST"
-  status="Live v2.0"
+  verified="2026-12-05 12:00 PST"
+  status="Live v2.1"
   studioHref="/studio/"
   studioLabel="Open Decision Studio →"
   printable
@@ -49,16 +49,16 @@ Enterprise generative AI programs rarely fail during initial proof-of-concept de
 
 ---
 
-## 3. Two-Regime PTU Sizing Summary (`GPT-5.6` vs. `GPT-6 / 6.1`) `[M]`
+## 3. Two-Regime PTU Sizing Summary (`GPT-5.6` vs. `GPT-6 / 6.1 / 6.2`) `[M]`
 
 Always verify target model generation before reserving Provisioned Throughput (`PTU-M`):
 
 - **Regime 1 — Pre-GPT-6 (`gpt-5.6-terra`, `gpt-5.6-sol`, `gpt-5.6-luna`):**
   - Cached input tokens deduct **`100%` (`0.0x` weight)** from PTU utilization; uncached input = `1.0x`; output = `6.0x` <span class="ev-badge ev-m">[M]</span>.
   - Explicit `prompt_cache_breakpoint` and `prompt_cache_options` are **not supported on PTU-M**—strip them at the APIM gateway on the PTU leg while preserving Pos 1–6 ordering and `prompt_cache_key` <span class="ev-badge ev-m">[M]</span>.
-- **Regime 2 — GPT-6 & GPT-6.1 (`gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-6.1-sol`):**
+- **Regime 2 — GPT-6, GPT-6.1 & GPT-6.2 (`gpt-6-astra/sol/luna`, `gpt-6.1-sol`, `gpt-6.2-sol/astra`):**
   - Explicit breakpoints are **supported on PTU-M** <span class="ev-badge ev-m">[M]</span>.
-  - Normalized token weights apply: ordinary input = `1.0x`, cached read = `0.10x` (`0.05x` on `gpt-6.1-sol`), cache write = `1.25x`, output = `5.0x` <span class="ev-badge ev-m">[M]</span>.
+  - Short-context (`<=272K`) normalized token weights apply: ordinary input = `1.0x`, cached read = `0.10x` (`0.05x` on `gpt-6.1-sol`, `gpt-6.2-sol`, and `gpt-6.2-astra`), cache write = `1.25x` (`2.5x` for `12h` TTL), output = `5.0x` (`>272K` doubles input/cache weights and uses `7.5x` output) <span class="ev-badge ev-m">[M]</span>.
   - Steady-state cached hit fraction is bounded by `k / (k + 1)` at Read/Write ratio `k:1` (`≥10:1` recommended so write overhead stays `<3%`).
 
 ---

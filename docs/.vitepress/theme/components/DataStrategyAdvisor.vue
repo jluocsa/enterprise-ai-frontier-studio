@@ -179,9 +179,11 @@ const cliSnippet = computed(() => {
     `  --contract ./data-readiness-contract.json --json`,
   ]
   if (useCosmosHybrid.value) {
+    const autoscaleMaxRu = Math.max(1000, Math.ceil((sizing.singlePartitionRu * 10) / 1000) * 1000)
     lines.push(
-      `# 2. Provision single-partition Cosmos DB DiskANN + RRF autoscale floor (${sizing.singlePartitionRu} RU/s)`,
-      `az cosmosdb sql container throughput migrate --account-name foundry-data-cosmos --database-name ai-memory --name memory-v2 --throughput-type autoscale`
+      `# 2. Switch Cosmos DB DiskANN + RRF container to autoscale, then set max RU/s (${sizing.singlePartitionRu} RU/s min / ${autoscaleMaxRu} RU/s max)`,
+      `az cosmosdb sql container throughput migrate -g foundry-prod-rg --account-name foundry-data-cosmos --database-name ai-memory --name memory-v2 --throughput-type autoscale`,
+      `az cosmosdb sql container throughput update -g foundry-prod-rg --account-name foundry-data-cosmos --database-name ai-memory --name memory-v2 --max-throughput ${autoscaleMaxRu}`
     )
   }
   if (useFabricIq.value) {

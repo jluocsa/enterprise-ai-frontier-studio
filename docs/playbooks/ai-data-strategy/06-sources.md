@@ -8,7 +8,7 @@ description: Authoritative Microsoft Learn specifications backing Playbook 05 (A
 <PlaybookMeta
   track="05 · AI Data Strategy, Fabric–Foundry & Governance"
   verified="2026-11-23 19:30 PST"
-  status="Live v2.0"
+  status="Live v2.1"
 />
 
 <PageBrief

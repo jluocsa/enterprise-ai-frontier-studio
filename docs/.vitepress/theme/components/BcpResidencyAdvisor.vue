@@ -183,7 +183,7 @@ async function copyBcpPlan() {
       <div class="bcp-metric highlight">
         <span class="k">Cold-Cache Failover Surge (First 5–15m)</span>
         <div class="v">{{ result.coldSurgeFactor }}&times; TPM</div>
-        <span class="sub">~{{ result.coldSurgePtuEquiv }} PTU-equiv draw while secondary KV cache warms</span>
+        <span class="sub">~{{ result.coldSurgePtuEquiv }} PTU-equiv draw while secondary KV cache warms (~72% normalized input share; prompt-heavy 10K-in/500-out GPT-5.6 workloads reach ~2.56&times;&ndash;2.60&times;)</span>
       </div>
       <div class="bcp-metric">
         <span class="k">Target Gateway Cutover RTO</span>

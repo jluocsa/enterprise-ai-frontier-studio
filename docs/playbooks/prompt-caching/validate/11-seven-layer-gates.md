@@ -42,7 +42,7 @@ Rather than creating a separate governance silo, prompt-caching and PTU readines
     <rect x="252" y="92" width="196" height="44" rx="5" fill="#fff" stroke="#16858a"/>
     <text x="258" y="107" font-size="9.3" font-weight="700" fill="#115e63">L5. End-to-End UI &amp; Load Tests</text>
     <text x="258" y="120" font-size="8.2" fill="#0e7279">+ Peak RPM shard test (&gt;15 RPM/key)</text>
-    <text x="258" y="131" font-size="8.2" fill="#355d65">+ Zero 429s at target PTU allocation</text>
+    <text x="258" y="131" font-size="8.2" fill="#355d65">+ &le;0.5% 429 rate at target PTU</text>
     <path d="M456 76 H478" stroke="#16858a" stroke-width="2" marker-end="url(#arr08)"/>
     <rect x="482" y="8" width="212" height="136" rx="7" fill="#edf3fb" stroke="#93adc7"/>
     <text x="492" y="26" font-size="10.5" font-weight="700" fill="#183e62">Production &amp; Runtime Assurance</text>

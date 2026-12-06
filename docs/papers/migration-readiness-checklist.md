@@ -7,8 +7,8 @@ description: Copy-ready Pull Request and Azure DevOps release sign-off templates
 
 <PlaybookMeta
   track="Release Governance · All 5 Live Playbooks"
-  verified="2026-11-23 19:30 PST"
-  status="Live v2.0"
+  verified="2026-12-05 12:00 PST"
+  status="Live v2.1"
   printable
 />
 

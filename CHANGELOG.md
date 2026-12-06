@@ -8,7 +8,7 @@ All notable platform releases, interactive studio simulators, architecture bluep
 
 - **Flagship Enterprise Reference Architectures (`/architectures/`):** Replaced personal portfolio showcase framing with 4 industry-grade Microsoft Foundry production topologies (Regulated Financial & Assurance Ethical Walls, 3-Tier ACA MicroVM Agentic RAG & Evals, Sovereign Multi-Region BCP Failover, and Unified Fabric IQ / Purview DSPM / Cosmos DiskANN+RRF Data Plane) plus the privilege-separated Dual-Agent Governance Loop.
 - **Streamlined Platform Navigation:** Simplified top-level navigation to `Overview`, `Architectures`, `Blueprints`, `Decision Studio`, and `Kits & Papers` (removing the legacy radar route in `6a79c0d`).
-- **Executable Proof & Authoritative Visuals:** Added verified `pcr_lint.py` CLI output directly in `README.md`, regenerated `og-card.png` (1200×630) and 1080p video studio cards without portfolio/showcase boilerplate, updated the 5:45 full-stack walkthrough film to v2.1 (fixing the 11-column progress bar and removing internal CSA Forum copy), and added a dedicated 60–75s LinkedIn marketing trailer pipeline (`npm run video:linkedin`).
+- **Executable Proof & Authoritative Visuals:** Added verified `pcr_lint.py` CLI output directly in `README.md`, regenerated `og-card.png` (1200×630) and 1080p video studio cards without portfolio/showcase boilerplate, updated the 5:47 full-stack walkthrough film to v2.1 (fixing the 11-column progress bar and removing internal CSA Forum copy), and added a dedicated 1:18 LinkedIn overview trailer pipeline (`npm run video:linkedin`).
 - **Public-Repo Sanitization Hygiene:** Moved all private customer, stakeholder, internal-org, and invention-disclosure denylist entries out of committed `scripts/check-sanitized.mjs` into the gitignored `.sanitize-local.txt` loader.
 
 ## [2.0.0] - 2026-12-04
@@ -40,6 +40,6 @@ All notable platform releases, interactive studio simulators, architecture bluep
     - `apim-foundry-spillover-policy.xml` + 3 Application Insights KQL workbooks (`ptu-cache-release-gate.kql`, `bcp-failover-readiness-gate.kql`, `data-grounding-freshness-gate.kql`)
     - Unified reusable composite GitHub Action (`uses: jluocsa/enterprise-ai-frontier-studio@v1`) with inline PR annotations, Marketplace-ready 121-char description, and Markdown job summaries.
   - **64 Standing Cutover Checklists & 2 Printable Executive White Papers (`@media print`).**
-  - **5:45 Full-Stack Studio Walkthrough Film:** 11-chapter 1080p HD film with neural voiceover, ambient score, clickable README video card, and synchronized WebVTT captions.
+  - **5:47 Full-Stack Studio Walkthrough Film:** 11-chapter 1080p HD film with neural voiceover, ambient score, clickable README video card, and synchronized WebVTT captions.
   - **SEO & Discovery:** `docs/public/robots.txt` pointing crawlers to `https://jluocsa.github.io/enterprise-ai-frontier-studio/sitemap.xml` plus OpenGraph social preview card (`og-card.png`).
   - **Closed-Loop Dual-Agent Continuous Improvement Engine:** `hub-improver` + read-only `hub-arb-reviewer` with cross-platform background daemon and OS watchdog.

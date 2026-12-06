@@ -1,7 +1,15 @@
-// Application Insights KQL: Per-node cache efficiency + Two-Regime Shard & Deployment-Wide PTU Normalized TPM
-// Last verified: 2026-11-18 21:21 PST | License: MIT
+// ============================================================================
+// Enterprise AI Frontier Studio · MIT Engineering Kit
+// Artifact: ptu-cache-release-gate.kql (Playbook 01)
+// Purpose:  Per-node cache efficiency + Two-Regime Shard & Deployment-Wide PTU
+//           Normalized TPM (supports GPT-5.6, GPT-6, GPT-6.1 & GPT-6.2,
+//           including short-context <=272K and long-context >272K weights).
+// Last verified: 2026-12-05 | License: MIT
+// Note: 30m cache-write weights (1.25x short / 2.5x long) apply by default;
+//       if prompt_cache_options.ttl == "12h", substitute 2.5x / 5.0x write weights.
+// ============================================================================
 let AllCalls = AppDependencies
-| where TimeGenerated > ago(24h) and Type == "AzureOpenAI"
+| where TimeGenerated > ago(24h) and Type in ("AzureOpenAI", "Azure.OpenAI", "GenAI")
 | extend cd = parse_json(Properties)
 | extend cache_key = tostring(cd["gen_ai.prompt_cache.key"]), node_name = tostring(cd["agent.node_name"]),
          model_name = tostring(cd["gen_ai.request.model"]), sku = tostring(cd["azure.deployment.sku"]),
@@ -9,10 +17,15 @@ let AllCalls = AppDependencies
          cached_tok = tolong(coalesce(cd["gen_ai.usage.cached_tokens"], 0)),
          write_tok = tolong(coalesce(cd["gen_ai.usage.cache_write_tokens"], 0)),
          ttft_ms = todouble(cd["gen_ai.latency.ttft_ms"])
-| extend uncached_tok = max_of(input_tok - cached_tok - write_tok, 0)
-| extend norm_tok = case(  // Short-context (<=272K) weights; use 2x input/cache & 7.5x output if input_tok > 272000
-         model_name has "6.1", uncached_tok + 0.05 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
-         model_name has "gpt-6", uncached_tok + 0.10 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
+| where isnotempty(model_name)
+| extend uncached_tok = max_of(input_tok - cached_tok - write_tok, 0),
+         is_long_ctx = input_tok > 272000,
+         is_gpt61_or_62 = model_name has "6.1" or model_name has "6.2"
+| extend norm_tok = case(
+         is_gpt61_or_62 and is_long_ctx, 2.0 * uncached_tok + 0.10 * cached_tok + 2.50 * write_tok + 7.5 * output_tok,
+         is_gpt61_or_62,                 1.0 * uncached_tok + 0.05 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
+         model_name has "gpt-6" and is_long_ctx, 2.0 * uncached_tok + 0.20 * cached_tok + 2.50 * write_tok + 7.5 * output_tok,
+         model_name has "gpt-6",                 1.0 * uncached_tok + 0.10 * cached_tok + 1.25 * write_tok + 5.0 * output_tok,
          (input_tok - cached_tok) + 6.0 * output_tok);  // Pre-GPT-6 (5.6 / 5.4): 0x cached, 6x output
 let DeployPeak = AllCalls  // Includes <1,024-token & unkeyed calls that share the same PTU deployment
 | summarize DeployMinuteTPM = sum(norm_tok) by model_name, sku, bin(TimeGenerated, 1m)

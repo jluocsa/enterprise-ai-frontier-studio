@@ -1,6 +1,6 @@
 ---
 title: "White Paper · Model Migration Readiness: Prompt Caching on GPT-5.6 & Later"
-description: Consolidated single-page architecture white paper covering stateless agent hydration, GPT-5.6 / GPT-6 / GPT-6.1 prompt caching mechanics, two-regime PTU sizing economics, Scope × Volatility prefix engineering, and 7-layer CI/OTel release gates.
+description: Consolidated single-page architecture white paper covering stateless agent hydration, GPT-5.6 / GPT-6 / GPT-6.1 / GPT-6.2 prompt caching mechanics, two-regime PTU sizing economics, Scope × Volatility prefix engineering, and 7-layer CI/OTel release gates.
 ---
 
 # Model Migration Readiness: Prompt Caching on GPT-5.6 & Later
@@ -8,12 +8,12 @@ description: Consolidated single-page architecture white paper covering stateles
 *Prefix architecture, explicit cache controls, two-regime PTU capacity economics, and 7-layer quality gates for stateless enterprise agents.*
 
 <PlaybookMeta
-  track="White Paper v1.0 · Single-Page Reader & Print Edition"
-  provenance="Customer-Zero Validated (Sanitized Reference Edition)"
+  track="White Paper v2.1 · Single-Page Reader & Print Edition"
+  provenance="Production-Validated (Sanitized Reference Edition)"
   governance="Sanitized · Peer Reviewed · IP Screened"
   owners="Enterprise AI Frontier Studio Contributors"
-  verified="2026-11-18 21:21 PST"
-  status="Active v1.0"
+  verified="2026-12-05 12:00 PST"
+  status="Live v2.1"
   printable
 />
 
@@ -130,9 +130,11 @@ Azure OpenAI evaluates the rendered prefix in strict wire order: **(1)** structu
 | `gpt-6-luna` (2026-09-22) | **59,400** | `15` \| `15` | `5` \| `5` | Normalized weights: input `1.0`, cached read `0.1`, write `1.25`, output `5.0`. |
 | `gpt-6-sol` (2026-09-22) | **3,000** | `15` \| `15` | `5` \| `5` | Normalized weights: input `1.0`, cached read `0.1`, write `1.25`, output `5.0`. |
 | `gpt-6.1-sol` (2026-09-29) | **3,000** | `15` \| `25` | `5` \| `25` | Normalized weights: input `1.0`, **cached read `0.05`**, write `1.25`, output `5.0`. |
+| `gpt-6.2-sol` (2026-11-17) | **2,950** | `15` \| `25` | `5` \| `25` | Normalized weights: input `1.0`, **cached read `0.05`**, write `1.25`, output `5.0`. |
+| `gpt-6.2-astra` (2026-11-17) | **750** | `15` \| `25` | `5` \| `25` | Normalized weights: input `1.0`, **cached read `0.05`**, write `1.25`, output `5.0`. |
 
 - **Regime 1 — Pre-GPT-6 (incl. GPT-5.6):** `Normalized TPM = Input TPM × (1 − Cache Rate) + (6 × Output TPM)`. At `100 RPM`, `10,000` input tokens, and `500` output tokens on `gpt-5.6-terra` (`3,000` Input TPM/PTU): **80% cache hit** = `500,000` Norm TPM → **170 PTUs** vs. **0% cache hit** = `1,300,000` Norm TPM → **435 PTUs** (**2.56× spike**).
-- **Regime 2 — GPT-6 & GPT-6.1 (`<=272K`):** `Normalized TPM = (Uncached × 1.0) + (Cached Read × w_read) + (Cache Write × 1.25) + (Output × 5.0)`, where each input token is counted in exactly one category (`>272K` long-context weights double input/cache weights and use `7.5x` output).
+- **Regime 2 — GPT-6, GPT-6.1 & GPT-6.2 (`<=272K`):** `Normalized TPM = (Uncached × 1.0) + (Cached Read × w_read) + (Cache Write × 1.25) + (Output × 5.0)`, where `w_read = 0.10` on GPT-6 and `0.05` on `6.1/6.2`, and each input token is counted in exactly one category (`>272K` long-context weights double input/cache weights and use `7.5x` output).
 
 <div class="no-print">
   <PtuCalculator />
@@ -250,8 +252,8 @@ def build_messages_cache_ready(
 
 ## 07 · Wire Controls, `>15 RPM` Sharding & APIM Spillover {#sec-07}
 
-- **Deterministic Sharded Key (`[M]` + `[Arch]`):** Format keys as `{app}:{node_or_skill}:{prompt_ver}:shard-{0..N-1}` where `N = max(1, ceil(Peak_RPM / 12))`, routing turns via `hash(thread_id) % N` so per-key traffic stays below the `~15 RPM` partition threshold without embedding `user_id` or `uuid4()`.
-- **Breakpoint Budgets (`[M]`):** Up to **4 new cache writes**/request (`3` explicit + `1` automatic latest-message write in `implicit` mode; `4` explicit in `explicit` mode) and **50 read candidates** across history.
+- **Deterministic Sharded Key (`[M]` + `[Arch]`):** Format keys as `{app}:{node_or_skill}:{prompt_ver}:shard-{0..N-1}` where `N = max(1, ceil(Peak_RPM / 12))`, routing turns via `hash(thread_id) % N` (Microsoft Learn documents `~15 RPM` overflow specifically on pre-5.6 models `[M]`; retaining sharding on 5.6+ is a defensive `[Arch]` portability pattern that avoids embedding `user_id` or `uuid4()`).
+- **Breakpoint Budgets & Tool API Boundary (`[M]`):** Up to **4 new cache writes**/request (`3` explicit + `1` automatic latest-message write in `implicit` mode; `4` explicit in `explicit` mode) and **50 read candidates** across history. On `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.2-astra`, and `gpt-6.2-sol`, function tool calling requires the **Responses API** (`12h` TTL is supported on Responses & Decisions APIs; Chat Completions supports `30m`).
 - **APIM SKU-Aware Spillover (`[Arch]`):** Size base PTU-M below `~60–70%` saturation; preserve `prompt_cache_key` across both legs; strip unsupported `prompt_cache_breakpoint` / `prompt_cache_options` fields when forwarding to a **GPT-5.6 PTU-M** backend while keeping them intact on Standard spillover and GPT-6+ PTU-M; honor `Retry-After` on HTTP `429`.
 
 <div class="arch-diagram">
@@ -323,7 +325,7 @@ Copy-ready PR template available at [`C1–C15` Migration Readiness PR Checklist
 
 ## 10 · Verification Matrix & Official Microsoft Sources {#sec-10}
 
-*Last verified against published Microsoft Learn documentation: **2026-11-18 21:21 PST**.*
+*Last verified against published Microsoft Learn documentation: **2026-12-05 12:00 PST**.*
 
 - **R1 · Prompt caching in Azure OpenAI (`[M]`):** <https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching>
 - **R2 · Azure OpenAI Service pricing (`[M]`):** <https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/>

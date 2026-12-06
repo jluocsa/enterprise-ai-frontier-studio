@@ -7,8 +7,8 @@ description: Integrating Azure AI Search agentic retrieval (Foundry IQ MCP) with
 
 <PlaybookMeta
   track="04 · Sandboxed Agentic Harness, Foundry IQ RAG & 7-Layer Evals"
-  verified="2026-11-19 22:12 PST"
-  status="Live v2.0"
+  verified="2026-12-05 12:00 PST"
+  status="Live v2.1"
 />
 
 <PageBrief
@@ -29,7 +29,8 @@ search_token = await credential.get_token("https://search.azure.com/.default")
 
 mcp_servers = {
     "foundry-iq-kb": {
-        "url": f"{azure_search_endpoint}/knowledgebases/{kb_name}/mcp?api-version=2025-11-01-preview",
+        # GA contract: 2026-10-01 (use 2026-11-01-preview for preview features)
+        "url": f"{azure_search_endpoint}/knowledgebases/{kb_name}/mcp?api-version=2026-10-01",
         "headers": {"Authorization": f"Bearer {search_token.token}"},
         "tools": ["knowledge_base_retrieve"],
     }
@@ -43,9 +44,9 @@ mcp_servers = {
 | Design Dimension | Anti-Pattern to Avoid | Industrialized Standard |
 | :--- | :--- | :--- |
 | **Prompt Placement ([Playbook 01](/playbooks/prompt-caching/design/07-prefix-taxonomy))** | Prepending `rag_chunks` into `Pos 1` `developer`/`system` instructions on every turn (`0%` `T0` cache hit). | Keep `Pos 1–3` (`T0` instructions + sorted `tools[]` including `knowledge_base_retrieve`) byte-identical; append retrieved passages in **Position 6** (or tool-output tail) <span class="ev-badge ev-arch">[Arch]</span>. |
-| **Document-Level Access Control** | Indexing firm-wide and client-confidential PDFs in one flat index without security filters. | Populate `acl_group_ids` / `engagement_scope` fields at index time and enforce mandatory OData / Entra token trimming (`search.in(...)`) on every retrieval call <span class="ev-badge ev-m">[M]</span>. |
+| **Document-Level Access Control** | Indexing firm-wide and client-confidential PDFs in one flat index without security filters. | Populate `acl_group_ids` (`Collection(Edm.String)`, `filterable=true`, `retrievable=false`) at index time and enforce mandatory OData `any` lambda trimming (`acl_group_ids/any(g: search.in(g, '<caller_groups>', ','))`) on every retrieval call <span class="ev-badge ev-m">[M]</span>. |
 | **Citation Verifiability** | Allowing the agent to synthesize prose citations without chunk IDs or source URIs. | Require structured `[doc_id#page_or_section]` inline citations mapped to returned `knowledge_base_retrieve` reference objects; verify in CI via [`agent_release_gate.py`](/papers/engineering-kits#agent-gate). |
-| **Least-Privilege RBAC** | Passing Azure AI Search admin keys (`AZURE_SEARCH_KEY`) into runtime session containers. | Restrict admin keys strictly to offline index-provisioning scripts; grant runtime Managed Identities only `Search Index Data Reader` <span class="ev-badge ev-m">[M]</span>. |
+| **Least-Privilege RBAC** | Passing Azure AI Search admin keys (`AZURE_SEARCH_KEY`) into runtime session containers. | Restrict admin keys strictly to offline index-provisioning scripts; grant runtime Managed Identities `Search Index Data Reader` at the **Search service scope** (a single-knowledge-base assignment authorizes direct `retrieve` calls, but does **not** authorize the MCP endpoint) <span class="ev-badge ev-m">[M]</span>. |
 
 ::: tip Extending Upstream to Fabric IQ, Purview DSPM & Cosmos DB Hybrid
 For dual-path structured routing (**Microsoft Fabric / OneLake & Fabric IQ**), end-to-end **Purview DSPM for AI** sensitivity-label inheritance & `<=5m`/`<=15m` ACL tombstoning, and **Cosmos DB `DiskANN` + `RRF`** tenant-partitioned hybrid retrieval, see [Playbook 05 · AI Data Strategy, Fabric–Foundry & Governance](/playbooks/ai-data-strategy/01-executive-thesis).

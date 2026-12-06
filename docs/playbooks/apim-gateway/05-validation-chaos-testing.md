@@ -8,7 +8,7 @@ description: Pre-production verification protocol for testing APIM Retry-After c
 <PlaybookMeta
   track="02 · Multi-Backend Foundry APIM AI Gateway & Governance"
   verified="2026-11-19 22:12 PST"
-  status="Live v2.0"
+  status="Live v2.1"
   printable
 />
 
