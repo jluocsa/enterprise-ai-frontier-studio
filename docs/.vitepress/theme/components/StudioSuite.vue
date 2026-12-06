@@ -65,11 +65,39 @@ const tabs: { id: TabId; badge: string; title: string; subtitle: string; playboo
   },
 ]
 
+const trackedStudioTabs = new Set<string>()
+
+function trackStudioTab(id: TabId) {
+  if (typeof window === 'undefined') return
+  const key = `efs_gc_studio_${id}`
+  if (trackedStudioTabs.has(key)) return
+  try {
+    if (window.sessionStorage?.getItem(key)) {
+      trackedStudioTabs.add(key)
+      return
+    }
+  } catch {}
+  const gc = (window as Window & { goatcounter?: { count?: (vars?: { path?: string; title?: string; event?: boolean }) => void } })
+    .goatcounter
+  if (typeof gc?.count !== 'function') return
+  const tab = tabs.find(t => t.id === id)
+  gc.count({
+    path: `frontier-studio-tab-${id}`,
+    title: `Frontier Studio Tool: ${tab?.title || id}`,
+    event: true,
+  })
+  trackedStudioTabs.add(key)
+  try {
+    window.sessionStorage?.setItem(key, '1')
+  } catch {}
+}
+
 function selectTab(id: TabId) {
   activeTab.value = id
   if (typeof window !== 'undefined') {
     window.history.replaceState(null, '', `#${id}`)
   }
+  trackStudioTab(id)
 }
 
 function onTabKeydown(event: KeyboardEvent, id: TabId) {
