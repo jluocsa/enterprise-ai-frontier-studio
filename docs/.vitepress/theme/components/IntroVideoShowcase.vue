@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 
 type FilmId = 'trailer' | 'full'
@@ -87,6 +87,8 @@ const videoRef = ref<HTMLVideoElement | null>(null)
 const sectionRef = ref<HTMLElement | null>(null)
 const isPlaying = ref(false)
 const hasStarted = ref(false)
+const mutedFallback = ref(false)
+const loadError = ref(false)
 const trackedEvents = new Set<string>()
 
 type GoatCounterWindow = Window & {
@@ -121,14 +123,44 @@ function ensureAudible(el: HTMLVideoElement) {
   if (el.volume === 0) el.volume = 1
 }
 
+function startPlayback(el: HTMLVideoElement) {
+  loadError.value = false
+  mutedFallback.value = false
+  hasStarted.value = true
+  ensureAudible(el)
+  const p = el.play()
+  if (p && typeof p.catch === 'function') {
+    p.catch(() => {
+      // Strict mobile WebViews may block unmuted play(); retry muted so playback still starts immediately.
+      el.muted = true
+      mutedFallback.value = true
+      el.play().catch(() => {
+        hasStarted.value = false
+      })
+    })
+  }
+}
+
 function selectFilm(id: FilmId) {
   if (activeFilmId.value === id) return
-  if (videoRef.value) {
-    videoRef.value.pause()
-  }
   activeFilmId.value = id
   isPlaying.value = false
   hasStarted.value = false
+  mutedFallback.value = false
+  loadError.value = false
+  const el = videoRef.value
+  if (el) {
+    el.pause()
+    el.src = withBase(FILMS[id].mp4)
+    el.poster = withBase(FILMS[id].poster)
+    el.load()
+  }
+}
+
+function onVolumeChange() {
+  if (videoRef.value && !videoRef.value.muted) {
+    mutedFallback.value = false
+  }
 }
 
 function onTimeUpdate() {
@@ -160,22 +192,27 @@ function onDownloadClick() {
 function playWithSound() {
   const el = videoRef.value
   if (!el) return
-  hasStarted.value = true
-  ensureAudible(el)
-  el.play().catch(() => {})
+  if (el.networkState === 0 || el.error) {
+    el.load()
+  }
+  startPlayback(el)
 }
 
-async function playFromStart(id: FilmId = 'trailer') {
-  if (activeFilmId.value !== id) {
-    selectFilm(id)
-    await nextTick()
-  }
+function playFromStart(id: FilmId = 'trailer') {
   const el = videoRef.value
   if (!el) return
-  hasStarted.value = true
-  ensureAudible(el)
+  if (activeFilmId.value !== id) {
+    // Update src synchronously inside the tap gesture so iOS Safari allows play() without NotAllowedError.
+    activeFilmId.value = id
+    el.pause()
+    el.src = withBase(FILMS[id].mp4)
+    el.poster = withBase(FILMS[id].poster)
+    el.load()
+  } else if (el.networkState === 0 || el.error) {
+    el.load()
+  }
   sectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  el.play().catch(() => {})
+  startPlayback(el)
 }
 
 onMounted(() => {
@@ -252,39 +289,35 @@ defineExpose({ playFromStart })
 
         <div class="ivs-player-wrap" :class="{ 'is-playing': isPlaying }">
           <video
-            :key="activeFilm.id"
             ref="videoRef"
             class="ivs-video"
             controls
             playsinline
+            webkit-playsinline="true"
+            x5-playsinline="true"
             preload="metadata"
+            :src="withBase(activeFilm.mp4)"
             :poster="withBase(activeFilm.poster)"
             @timeupdate="onTimeUpdate"
-            @play="isPlaying = true; hasStarted = true"
+            @volumechange="onVolumeChange"
+            @play="isPlaying = true; hasStarted = true; loadError = false"
             @pause="isPlaying = false"
             @ended="onVideoEnded"
+            @error="loadError = true; isPlaying = false"
           >
-            <source
-              :src="withBase(activeFilm.mp4)"
-              type='video/mp4; codecs="avc1.64002a, mp4a.40.2"'
-            />
-            <source
-              v-if="activeFilm.webm"
-              :src="withBase(activeFilm.webm)"
-              type='video/webm; codecs="vp9, opus"'
-            />
             <track
-              kind="captions"
+              :key="activeFilm.vtt"
+              :kind="activeFilm.vttDefault ? 'captions' : 'subtitles'"
               label="English (Synchronized Captions)"
               srclang="en"
               :src="withBase(activeFilm.vtt)"
-              :default="activeFilm.vttDefault"
+              :default="activeFilm.vttDefault || undefined"
             />
             Your browser does not support HTML5 video.
           </video>
 
           <button
-            v-if="!isPlaying && !hasStarted"
+            v-if="!isPlaying && !hasStarted && !loadError"
             type="button"
             class="ivs-play-overlay"
             :aria-label="activeFilm.ariaLabel"
@@ -303,6 +336,20 @@ defineExpose({ playFromStart })
             </span>
           </button>
         </div>
+
+        <p v-if="mutedFallback" class="ivs-mobile-hint">
+          Your mobile browser started playback muted — tap the speaker icon on the player for narration.
+        </p>
+        <p v-if="loadError" class="ivs-mobile-hint">
+          Inline video playback was blocked by this browser.
+          <a
+            :href="withBase(activeFilm.mp4)"
+            target="_blank"
+            rel="noopener"
+          >
+            Open MP4 directly in your device player &nearr;
+          </a>
+        </p>
       </div>
     </div>
   </section>
