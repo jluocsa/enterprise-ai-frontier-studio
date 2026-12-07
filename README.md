@@ -87,8 +87,6 @@ Run `pcr-lint` (`PCR000–PCR006`), `agent-release` (`ARG001–ARG007`), `bcp-sn
 </a>
 
 > **▶ Watch Online with Sound:** [**Play 1:18 Overview Trailer**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#trailer) &middot; [**Play 5:47 Full Walkthrough**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#full-walkthrough) &middot; [**Download 5:47 MP4**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.mp4?v=4) &middot; [**Stream WebM**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.webm?v=4)
->
-> **🎬 Quick Overview (1:18 · LinkedIn Ready):** [**Download 1080p Trailer (MP4)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-trailer.mp4?v=1) &middot; [**Captions (.srt)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-trailer.srt?v=1) &middot; [**Cover Thumbnail (PNG)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-trailer-poster.png?v=1)
 
 ---
 
