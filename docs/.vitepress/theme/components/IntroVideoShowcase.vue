@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 
 type FilmId = 'trailer' | 'full'
@@ -39,10 +39,10 @@ const FILMS: Record<FilmId, FilmSpec> = {
     title: 'From AI Prototype to Production Cutover — in 78 Seconds',
     description:
       'See the four production bottlenecks that quietly stall enterprise Microsoft Foundry rollouts—then watch live browser calculators and zero-dependency MIT CI gates catch them before cutover.',
-    poster: '/video/enterprise-ai-frontier-studio-linkedin-poster.png?v=3',
-    mp4: '/video/enterprise-ai-frontier-studio-linkedin.mp4?v=3',
+    poster: '/video/enterprise-ai-frontier-studio-linkedin-poster.png?v=4',
+    mp4: '/video/enterprise-ai-frontier-studio-linkedin.mp4?v=4',
     mp4Filename: 'enterprise-ai-frontier-studio-linkedin.mp4',
-    vtt: '/video/enterprise-ai-frontier-studio-linkedin.vtt?v=3',
+    vtt: '/video/enterprise-ai-frontier-studio-linkedin.vtt?v=4',
     vttDefault: false,
     playLabel: 'Play 1:18 Overview Trailer',
     playSub: '1080p HD · Live Studio Demo + Real CI Proof · Sound On',
@@ -63,11 +63,11 @@ const FILMS: Record<FilmId, FilmSpec> = {
     title: 'How Five Production Layers Fit Together End-to-End',
     description:
       'A chapter-by-chapter tour of how caching economics, APIM gateways, multi-region failover, sandboxed agents, and governed AI data work as one system—paired with live browser calculators and runnable MIT release gates you can reuse today.',
-    poster: '/video/enterprise-ai-frontier-studio-intro-poster.png?v=3',
-    mp4: '/video/enterprise-ai-frontier-studio-intro.mp4?v=3',
+    poster: '/video/enterprise-ai-frontier-studio-intro-poster.png?v=4',
+    mp4: '/video/enterprise-ai-frontier-studio-intro.mp4?v=4',
     mp4Filename: 'enterprise-ai-frontier-studio-intro.mp4',
-    webm: '/video/enterprise-ai-frontier-studio-intro.webm?v=3',
-    vtt: '/video/enterprise-ai-frontier-studio-intro.vtt?v=3',
+    webm: '/video/enterprise-ai-frontier-studio-intro.webm?v=4',
+    vtt: '/video/enterprise-ai-frontier-studio-intro.vtt?v=4',
     vttDefault: true,
     playLabel: 'Play Full-Stack Walkthrough (5:47)',
     playSub: '1080p HD · Voiceover + Score · Synchronized Captions',
@@ -85,6 +85,7 @@ const activeFilmId = ref<FilmId>('trailer')
 const activeFilm = computed(() => FILMS[activeFilmId.value])
 const videoRef = ref<HTMLVideoElement | null>(null)
 const sectionRef = ref<HTMLElement | null>(null)
+const isMounted = ref(false)
 const isPlaying = ref(false)
 const hasStarted = ref(false)
 const mutedFallback = ref(false)
@@ -187,11 +188,21 @@ function playWithSound() {
   startPlayback(el)
 }
 
-function playFromStart(id: FilmId = 'trailer') {
+function isMobileTouchViewport() {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: none), (pointer: coarse), (max-width: 768px)').matches
+  )
+}
+
+async function playFromStart(id: FilmId = 'trailer') {
   if (activeFilmId.value !== id) {
     selectFilm(id)
+    await nextTick()
   }
   sectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  // Avoid off-screen programmatic play() on iOS/mobile touch WebViews; let native <video controls> start playback.
+  if (isMobileTouchViewport()) return
   const el = videoRef.value
   if (el) startPlayback(el)
 }
@@ -204,6 +215,7 @@ onMounted(() => {
   } else if (hash === '#trailer') {
     activeFilmId.value = 'trailer'
   }
+  isMounted.value = true
   if (
     hash === '#studio-film' ||
     hash === '#trailer' ||
@@ -270,6 +282,7 @@ defineExpose({ playFromStart })
 
         <div class="ivs-player-wrap" :class="{ 'is-playing': isPlaying }">
           <video
+            v-if="isMounted"
             :key="activeFilm.id"
             ref="videoRef"
             class="ivs-video"
@@ -289,7 +302,7 @@ defineExpose({ playFromStart })
               type="video/mp4"
             />
             <track
-              :kind="activeFilm.vttDefault ? 'captions' : 'subtitles'"
+              kind="captions"
               label="English (Synchronized Captions)"
               srclang="en"
               :src="withBase(activeFilm.vtt)"
@@ -297,9 +310,15 @@ defineExpose({ playFromStart })
             />
             Your browser does not support HTML5 video.
           </video>
+          <img
+            v-else
+            class="ivs-video"
+            :src="withBase(activeFilm.poster)"
+            :alt="activeFilm.title"
+          />
 
           <button
-            v-if="!isPlaying && !hasStarted && !loadError"
+            v-if="isMounted && !isPlaying && !hasStarted && !loadError"
             type="button"
             class="ivs-play-overlay"
             :aria-label="activeFilm.ariaLabel"

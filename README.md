@@ -86,9 +86,9 @@ Run `pcr-lint` (`PCR000–PCR006`), `agent-release` (`ARG001–ARG007`), `bcp-sn
   <img src="./docs/public/video/readme-video-card.png" alt="Watch the 5:47 Enterprise AI Frontier Studio Architecture Walkthrough (1080p HD with Voiceover, Score & Synchronized Captions)" width="100%" />
 </a>
 
-> **▶ Watch Online with Sound:** [**Play 1:18 Overview Trailer**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#trailer) &middot; [**Play 5:47 Full Walkthrough**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#full-walkthrough) &middot; [**Download 5:47 MP4**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.mp4) &middot; [**Stream WebM**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.webm)
+> **▶ Watch Online with Sound:** [**Play 1:18 Overview Trailer**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#trailer) &middot; [**Play 5:47 Full Walkthrough**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#full-walkthrough) &middot; [**Download 5:47 MP4**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.mp4?v=4) &middot; [**Stream WebM**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.webm?v=4)
 >
-> **🎬 Quick Overview (1:18 · LinkedIn Ready):** [**Download 1080p Trailer (MP4)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-linkedin.mp4) &middot; [**Captions (.srt)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-linkedin.srt) &middot; [**Cover Thumbnail (PNG)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-linkedin-poster.png)
+> **🎬 Quick Overview (1:18 · LinkedIn Ready):** [**Download 1080p Trailer (MP4)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-linkedin.mp4?v=4) &middot; [**Captions (.srt)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-linkedin.srt?v=4) &middot; [**Cover Thumbnail (PNG)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-linkedin-poster.png?v=4)
 
 ---
 
