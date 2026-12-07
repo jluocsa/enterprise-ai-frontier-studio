@@ -9,8 +9,8 @@ mixes an energetic 48 kHz stereo modern electronic keynote score with
 lookahead sidechain ducking and scene transition SFX, and writes:
   - cache/linkedin-video-build/master_audio.wav
   - cache/linkedin-video-build/timeline.json
-  - docs/public/video/enterprise-ai-frontier-studio-linkedin.srt
-  - docs/public/video/enterprise-ai-frontier-studio-linkedin.vtt
+  - docs/public/video/enterprise-ai-frontier-studio-trailer.srt
+  - docs/public/video/enterprise-ai-frontier-studio-trailer.vtt
 """
 
 from __future__ import annotations
@@ -639,8 +639,8 @@ async def main() -> None:
         srt_lines.append(cue["text"])
         srt_lines.append("")
 
-    vtt_path = PUBLIC_VIDEO_DIR / "enterprise-ai-frontier-studio-linkedin.vtt"
-    srt_path = PUBLIC_VIDEO_DIR / "enterprise-ai-frontier-studio-linkedin.srt"
+    vtt_path = PUBLIC_VIDEO_DIR / "enterprise-ai-frontier-studio-trailer.vtt"
+    srt_path = PUBLIC_VIDEO_DIR / "enterprise-ai-frontier-studio-trailer.srt"
     vtt_path.write_text("\n".join(vtt_lines), encoding="utf-8")
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
 

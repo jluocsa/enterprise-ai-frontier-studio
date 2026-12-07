@@ -39,10 +39,10 @@ const FILMS: Record<FilmId, FilmSpec> = {
     title: 'From AI Prototype to Production Cutover — in 78 Seconds',
     description:
       'See the four production bottlenecks that quietly stall enterprise Microsoft Foundry rollouts—then watch live browser calculators and zero-dependency MIT CI gates catch them before cutover.',
-    poster: '/video/enterprise-ai-frontier-studio-linkedin-poster.png?v=4',
-    mp4: '/video/enterprise-ai-frontier-studio-linkedin.mp4?v=4',
-    mp4Filename: 'enterprise-ai-frontier-studio-linkedin.mp4',
-    vtt: '/video/enterprise-ai-frontier-studio-linkedin.vtt?v=4',
+    poster: '/video/enterprise-ai-frontier-studio-trailer-poster.png?v=1',
+    mp4: '/video/enterprise-ai-frontier-studio-trailer.mp4?v=1',
+    mp4Filename: 'enterprise-ai-frontier-studio-trailer.mp4',
+    vtt: '/video/enterprise-ai-frontier-studio-trailer.vtt?v=1',
     vttDefault: false,
     playLabel: 'Play 1:18 Overview Trailer',
     playSub: '1080p HD · Live Studio Demo + Real CI Proof · Sound On',
@@ -300,6 +300,7 @@ defineExpose({ playFromStart })
             <source
               :src="withBase(activeFilm.mp4)"
               type="video/mp4"
+              @error="loadError = true; isPlaying = false"
             />
             <track
               kind="captions"
