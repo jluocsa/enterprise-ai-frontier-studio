@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 
 type FilmId = 'trailer' | 'full'
@@ -39,10 +39,10 @@ const FILMS: Record<FilmId, FilmSpec> = {
     title: 'From AI Prototype to Production Cutover — in 78 Seconds',
     description:
       'See the four production bottlenecks that quietly stall enterprise Microsoft Foundry rollouts—then watch live browser calculators and zero-dependency MIT CI gates catch them before cutover.',
-    poster: '/video/enterprise-ai-frontier-studio-trailer-poster.png?v=1',
-    mp4: '/video/enterprise-ai-frontier-studio-trailer.mp4?v=1',
+    poster: '/video/enterprise-ai-frontier-studio-trailer-poster.png?v=2',
+    mp4: '/video/enterprise-ai-frontier-studio-trailer.mp4?v=2',
     mp4Filename: 'enterprise-ai-frontier-studio-trailer.mp4',
-    vtt: '/video/enterprise-ai-frontier-studio-trailer.vtt?v=1',
+    vtt: '/video/enterprise-ai-frontier-studio-trailer.vtt?v=2',
     vttDefault: false,
     playLabel: 'Play 1:18 Overview Trailer',
     playSub: '1080p HD · Live Studio Demo + Real CI Proof · Sound On',
@@ -63,11 +63,11 @@ const FILMS: Record<FilmId, FilmSpec> = {
     title: 'How Five Production Layers Fit Together End-to-End',
     description:
       'A chapter-by-chapter tour of how caching economics, APIM gateways, multi-region failover, sandboxed agents, and governed AI data work as one system—paired with live browser calculators and runnable MIT release gates you can reuse today.',
-    poster: '/video/enterprise-ai-frontier-studio-intro-poster.png?v=4',
-    mp4: '/video/enterprise-ai-frontier-studio-intro.mp4?v=4',
+    poster: '/video/enterprise-ai-frontier-studio-intro-poster.png?v=5',
+    mp4: '/video/enterprise-ai-frontier-studio-intro.mp4?v=5',
     mp4Filename: 'enterprise-ai-frontier-studio-intro.mp4',
-    webm: '/video/enterprise-ai-frontier-studio-intro.webm?v=4',
-    vtt: '/video/enterprise-ai-frontier-studio-intro.vtt?v=4',
+    webm: '/video/enterprise-ai-frontier-studio-intro.webm?v=5',
+    vtt: '/video/enterprise-ai-frontier-studio-intro.vtt?v=5',
     vttDefault: true,
     playLabel: 'Play Full-Stack Walkthrough (5:47)',
     playSub: '1080p HD · Voiceover + Score · Synchronized Captions',
@@ -90,7 +90,58 @@ const isPlaying = ref(false)
 const hasStarted = ref(false)
 const mutedFallback = ref(false)
 const loadError = ref(false)
+const stallDiagnostics = ref('')
 const trackedEvents = new Set<string>()
+let stallTimer: ReturnType<typeof setTimeout> | null = null
+let recoveredCurrentFilm = false
+let isRecovering = false
+
+function clearStallTimer() {
+  if (stallTimer !== null) {
+    clearTimeout(stallTimer)
+    stallTimer = null
+  }
+}
+
+function captureDiag(el: HTMLVideoElement | null) {
+  if (!el) return ''
+  const srcName = (el.currentSrc || el.getAttribute('src') || '').split('/').pop() || 'none'
+  const errCode = el.error ? String(el.error.code) : '0'
+  const dur = Number.isFinite(el.duration) ? el.duration.toFixed(1) : 'NaN'
+  return `${srcName} · rs=${el.readyState} ns=${el.networkState} dur=${dur} err=${errCode}`
+}
+
+function scheduleStallCheck() {
+  clearStallTimer()
+  stallTimer = setTimeout(() => {
+    const el = videoRef.value
+    if (!el || el.paused) return
+    if (el.readyState >= 2 && Number.isFinite(el.duration) && el.duration > 0) return
+
+    if (!recoveredCurrentFilm) {
+      recoveredCurrentFilm = true
+      isRecovering = true
+      const freshSrc = withBase(activeFilm.value.mp4)
+      el.src = freshSrc
+      el.load()
+      el.play().catch(() => {})
+      isRecovering = false
+      clearStallTimer()
+      stallTimer = setTimeout(() => {
+        const cur = videoRef.value
+        if (!cur) return
+        if (cur.readyState < 2 || !Number.isFinite(cur.duration) || cur.duration <= 0) {
+          stallDiagnostics.value = captureDiag(cur)
+          loadError.value = true
+        }
+      }, 3500)
+      return
+    }
+
+    stallDiagnostics.value = captureDiag(el)
+    loadError.value = true
+  }, 2500)
+}
 
 type GoatCounterWindow = Window & {
   goatcounter?: {
@@ -140,6 +191,7 @@ function startPlayback(el: HTMLVideoElement) {
 
 function selectFilm(id: FilmId) {
   if (activeFilmId.value === id) return
+  clearStallTimer()
   if (videoRef.value) {
     videoRef.value.pause()
   }
@@ -148,6 +200,38 @@ function selectFilm(id: FilmId) {
   hasStarted.value = false
   mutedFallback.value = false
   loadError.value = false
+  stallDiagnostics.value = ''
+  recoveredCurrentFilm = false
+}
+
+function onVideoPlay() {
+  isPlaying.value = true
+  hasStarted.value = true
+  loadError.value = false
+  stallDiagnostics.value = ''
+  scheduleStallCheck()
+}
+
+function onVideoPlaying() {
+  clearStallTimer()
+  isPlaying.value = true
+  hasStarted.value = true
+  loadError.value = false
+  stallDiagnostics.value = ''
+}
+
+function onVideoPause() {
+  if (!isRecovering) {
+    clearStallTimer()
+  }
+  isPlaying.value = false
+}
+
+function onVideoError() {
+  clearStallTimer()
+  stallDiagnostics.value = captureDiag(videoRef.value)
+  loadError.value = true
+  isPlaying.value = false
 }
 
 function onVolumeChange() {
@@ -161,6 +245,7 @@ function onTimeUpdate() {
   if (!el) return
   const film = activeFilm.value
   if (el.currentTime > 0.05) {
+    clearStallTimer()
     hasStarted.value = true
   }
   if (el.currentTime >= 3) {
@@ -228,6 +313,10 @@ onMounted(() => {
   }
 })
 
+onBeforeUnmount(() => {
+  clearStallTimer()
+})
+
 defineExpose({ playFromStart })
 </script>
 
@@ -286,28 +375,26 @@ defineExpose({ playFromStart })
             :key="activeFilm.id"
             ref="videoRef"
             class="ivs-video"
+            :src="withBase(activeFilm.mp4)"
             controls
             playsinline
-            preload="metadata"
+            preload="auto"
             :poster="withBase(activeFilm.poster)"
             @timeupdate="onTimeUpdate"
             @volumechange="onVolumeChange"
-            @play="isPlaying = true; hasStarted = true; loadError = false"
-            @pause="isPlaying = false"
+            @play="onVideoPlay"
+            @playing="onVideoPlaying"
+            @pause="onVideoPause"
             @ended="onVideoEnded"
-            @error="loadError = true; isPlaying = false"
+            @error="onVideoError"
           >
-            <source
-              :src="withBase(activeFilm.mp4)"
-              type="video/mp4"
-              @error="loadError = true; isPlaying = false"
-            />
             <track
+              v-if="activeFilm.vttDefault"
               kind="captions"
               label="English (Synchronized Captions)"
               srclang="en"
               :src="withBase(activeFilm.vtt)"
-              :default="activeFilm.vttDefault || undefined"
+              default
             />
             Your browser does not support HTML5 video.
           </video>
@@ -343,7 +430,7 @@ defineExpose({ playFromStart })
           Your mobile browser started playback muted — tap the speaker icon on the player for narration.
         </p>
         <p v-if="loadError" class="ivs-mobile-hint">
-          Inline video playback was blocked by this browser.
+          Inline video playback stalled or was blocked by this browser.
           <a
             :href="withBase(activeFilm.mp4)"
             target="_blank"
@@ -351,6 +438,7 @@ defineExpose({ playFromStart })
           >
             Open MP4 directly in your device player &nearr;
           </a>
+          <span v-if="stallDiagnostics"> ({{ stallDiagnostics }})</span>
         </p>
       </div>
     </div>
