@@ -63,11 +63,11 @@ const FILMS: Record<FilmId, FilmSpec> = {
     title: 'How Five Production Layers Fit Together End-to-End',
     description:
       'A chapter-by-chapter tour of how caching economics, APIM gateways, multi-region failover, sandboxed agents, and governed AI data work as one system—paired with live browser calculators and runnable MIT release gates you can reuse today.',
-    poster: '/video/enterprise-ai-frontier-studio-intro-poster.png?v=5',
-    mp4: '/video/enterprise-ai-frontier-studio-intro.mp4?v=5',
+    poster: '/video/enterprise-ai-frontier-studio-intro-poster.png?v=6',
+    mp4: '/video/enterprise-ai-frontier-studio-intro.mp4?v=6',
     mp4Filename: 'enterprise-ai-frontier-studio-intro.mp4',
-    webm: '/video/enterprise-ai-frontier-studio-intro.webm?v=5',
-    vtt: '/video/enterprise-ai-frontier-studio-intro.vtt?v=5',
+    webm: '/video/enterprise-ai-frontier-studio-intro.webm?v=6',
+    vtt: '/video/enterprise-ai-frontier-studio-intro.vtt?v=6',
     vttDefault: true,
     playLabel: 'Play Full-Stack Walkthrough (5:47)',
     playSub: '1080p HD · Voiceover + Score · Synchronized Captions',
@@ -86,6 +86,7 @@ const activeFilm = computed(() => FILMS[activeFilmId.value])
 const videoRef = ref<HTMLVideoElement | null>(null)
 const sectionRef = ref<HTMLElement | null>(null)
 const isMounted = ref(false)
+const isMobileTouch = ref(false)
 const isPlaying = ref(false)
 const hasStarted = ref(false)
 const mutedFallback = ref(false)
@@ -140,7 +141,7 @@ function scheduleStallCheck() {
 
     stallDiagnostics.value = captureDiag(el)
     loadError.value = true
-  }, 2500)
+  }, 4000)
 }
 
 type GoatCounterWindow = Window & {
@@ -189,11 +190,12 @@ function startPlayback(el: HTMLVideoElement) {
   }
 }
 
-function selectFilm(id: FilmId) {
+async function selectFilm(id: FilmId) {
   if (activeFilmId.value === id) return
   clearStallTimer()
-  if (videoRef.value) {
-    videoRef.value.pause()
+  const el = videoRef.value
+  if (el) {
+    el.pause()
   }
   activeFilmId.value = id
   isPlaying.value = false
@@ -202,6 +204,9 @@ function selectFilm(id: FilmId) {
   loadError.value = false
   stallDiagnostics.value = ''
   recoveredCurrentFilm = false
+  await nextTick()
+  // Reuse the single <video> element and call load() once Vue commits the new :src attribute.
+  videoRef.value?.load()
 }
 
 function onVideoPlay() {
@@ -228,6 +233,7 @@ function onVideoPause() {
 }
 
 function onVideoError() {
+  if (isRecovering || !videoRef.value?.getAttribute('src')) return
   clearStallTimer()
   stallDiagnostics.value = captureDiag(videoRef.value)
   loadError.value = true
@@ -282,8 +288,7 @@ function isMobileTouchViewport() {
 
 async function playFromStart(id: FilmId = 'trailer') {
   if (activeFilmId.value !== id) {
-    selectFilm(id)
-    await nextTick()
+    await selectFilm(id)
   }
   sectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   // Avoid off-screen programmatic play() on iOS/mobile touch WebViews; let native <video controls> start playback.
@@ -294,6 +299,7 @@ async function playFromStart(id: FilmId = 'trailer') {
 
 onMounted(() => {
   if (typeof window === 'undefined') return
+  isMobileTouch.value = isMobileTouchViewport()
   const hash = window.location.hash
   if (hash === '#full-walkthrough') {
     activeFilmId.value = 'full'
@@ -315,6 +321,12 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   clearStallTimer()
+  const el = videoRef.value
+  if (el) {
+    el.pause()
+    el.removeAttribute('src')
+    el.load()
+  }
 })
 
 defineExpose({ playFromStart })
@@ -372,7 +384,6 @@ defineExpose({ playFromStart })
         <div class="ivs-player-wrap" :class="{ 'is-playing': isPlaying }">
           <video
             v-if="isMounted"
-            :key="activeFilm.id"
             ref="videoRef"
             class="ivs-video"
             :src="withBase(activeFilm.mp4)"
@@ -389,7 +400,8 @@ defineExpose({ playFromStart })
             @error="onVideoError"
           >
             <track
-              v-if="activeFilm.vttDefault"
+              v-if="!isMobileTouch && activeFilm.vttDefault"
+              :key="activeFilm.vtt"
               kind="captions"
               label="English (Synchronized Captions)"
               srclang="en"
