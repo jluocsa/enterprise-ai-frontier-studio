@@ -18,11 +18,25 @@ description: Architectural thesis and verified engineering answers for migrating
 
 <PageBrief
   stage="start"
-  readTime="3 min read"
-  problem="Upgrading apps from GPT-4 / o3-mini to GPT-5.6, GPT-6, and GPT-6.1 without prompt discipline causes a 2.56× jump in PTU capacity and slower responses."
-  takeaway="Keep static instructions and sorted tools first, shard cache keys above 15 RPM, match controls to SKU, and enforce automated CI + KQL gates."
-  csaUse="Start migration planning here—walk through the 5-box diagram below, then select the matching intake, design, or CI kit workflow."
+  readTime="4 min read"
+  problem="Microsoft Learn documents the raw prompt-caching API parameters, yet stateless enterprise upgrades to GPT-5.6/6/6.1/6.2 still hit 2.56× modeled PTU spikes, APIM SKU mismatches, and ethical-wall blockers."
+  takeaway="This blueprint does not duplicate Learn or Azure Architecture Center—it adds the cross-service Pos 1–6 middleware pattern, APIM SKU spillover seam, two-regime TCO calculator, and offline-tested CI/KQL kits."
+  csaUse="Use Microsoft Learn for API syntax, Azure Architecture Center for evergreen foundations, and this blueprint to size, refactor, and test prefix-caching readiness before cutover."
 />
+
+## How Blueprint 01 Differs From (and Complements) Microsoft Learn &amp; Azure Architecture Center
+
+This blueprint **never replaces or forks official Microsoft documentation**. Every product specification links back to [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) as <span class="ev-badge ev-m">[M]</span> truth, and matured cross-service patterns are earmarked for upstream [Microsoft Learn / AAC](/operating-model/industrialization-pipeline#where-this-hub-fits) contribution (converting duplicated prose to direct `[M]` links once upstreamed). What follows is the **cross-service cutover layer** that sits on top of both:
+
+| Production Problem | What [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching) &amp; [AAC](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend) Cover | What Blueprint 01 Adds (Cross-Service Cutover &amp; Tools) |
+| :--- | :--- | :--- |
+| **1. Stateless Agent Middleware** | Learn documents the `1,024`-token floor, `prompt_cache_key`, `prompt_cache_breakpoint`, and single-call JSON snippets. | **Scope &times; Volatility `Pos 1–6` prefix architecture** (`T0 → L2 → L1 → Volatile Tail`), canonical `tools[]` sorting, and the **6 middleware anti-patterns** that silently zero out hits in stateless web/container agents ([Ch 02](./02-stateless-agents), [Ch 07](../design/07-prefix-taxonomy), [Ch 08](../design/08-anti-patterns)). |
+| **2. Cross-Service Gateway &amp; Chargeback Seams** | AAC outlines conceptual multi-backend APIM gateway trade-offs; Learn documents PTU-M breakpoint limits on a separate service page. | **Exact APIM + Foundry + OTel seam:** stripping unsupported `prompt_cache_breakpoint` fields on GPT-5.6 PTU-M while restoring them on `429 Retry-After` Standard PAYG spillover, and moving `x-cost-center` chargeback out-of-band so billing thousands of engagements never shatters cache keys ([Ch 10](../design/10-apim-spillover), [Regulated Profile](../profiles/regulated-multi-engagement)). |
+| **3. Two-Regime PTU &amp; Seasonal FinOps Math** | Learn publishes per-model normalized token weights and pricing tables separately. | **Interactive PTU &amp; shard simulator** (`N = ⌈RPM ÷ 12⌉`), `30m`/`12h` TTL break-even math, `2.56×` un-tuned spike model, and a worked 12-month **filing-cliff hybrid TCO model** saving `71%` vs. peak-sized PTUs ([Ch 04](../qualify/04-ptu-sizing-math), [Ch 06](../qualify/06-breakeven-economics)). |
+| **4. Regulated Ethical Walls &amp; Auditability** | Learn states that prompt caches are not shared across Azure subscriptions and respect Data Zone / Regional boundaries. | **Posture A (Zero-Client-Cache Mode)** vs. **Posture B** patterns for assurance, tax, legal, and financial platforms, plus **`C-WP1–C-WP4` workpaper reproducibility controls** ([Regulated Profile](../profiles/regulated-multi-engagement)). |
+| **5. Offline CI Gates &amp; Cutover Checklists** | Learn and AAC do not ship static AST linters, eval contracts, or KQL starter gates. | **Drop-in MIT kits:** offline-tested `pcr_lint.py` (`PCR000–006`), illustrative 2-pass DeepEval cache assertions, two-regime App Insights KQL starter query, and `C1–C15` PR checklist ([Ch 11–14](../validate/11-seven-layer-gates), [Kits](/papers/engineering-kits)) — verify `[Validate]` probes in your target Azure subscription. |
+
+---
 
 ## At a Glance: Problem Solved & Practical Workflow
 

@@ -482,9 +482,10 @@ const filteredCatalog = computed(() => {
             </div>
             <h3>How This Differs From Official Microsoft Learn Docs</h3>
             <ul class="hh-verify-list">
-              <li><strong>Microsoft Learn (System of Record):</strong> Owns single-service API specs, quotas, and pricing. Every <code>[M]</code> claim here links directly to Learn rather than forking it.</li>
-              <li><strong>Azure Architecture Center (AAC):</strong> Owns evergreen cross-industry reference architectures and WAF guidance.</li>
-              <li><strong>This Studio (Cross-Service Cutover Layer):</strong> Adds browser-only two-regime PTU/BCP/data calculators, cross-service seams (e.g., stripping GPT-5.6 PTU-M breakpoints in APIM on <code>429</code> Standard spillover), and zero-dependency MIT CI linters.</li>
+              <li><strong><a href="https://learn.microsoft.com/en-us/azure/foundry/" target="_blank" rel="noopener">Microsoft Learn</a> (System of Record):</strong> Authoritative single-service API syntax, token limits, quotas, and pricing. Every <code>[M]</code> claim links directly to Learn rather than forking it.</li>
+              <li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/" target="_blank" rel="noopener">Azure Architecture Center (AAC)</a>:</strong> Broad, evergreen reference architectures and WAF/CAF guidance&mdash;and our upstream graduation target.</li>
+              <li><strong>This Studio (Last-Mile Cutover Tools):</strong> Adds what single-service docs intentionally omit: browser-only two-regime PTU/BCP/data calculators, cross-service seams (e.g., GPT-5.6 PTU-M breakpoint stripping in APIM on <code>429</code> Standard spillover), regulated ethical-wall profiles, and zero-dependency MIT CI linters.</li>
+              <li><strong>De-Duplication Rule:</strong> When a cross-service pattern matures and lands in Learn or AAC, prose is replaced with a direct <code>[M]</code> link and only the calculators/CI kits remain (<a :href="withBase('/operating-model/industrialization-pipeline#where-this-hub-fits')">see Ecosystem Fit &rarr;</a>).</li>
             </ul>
           </article>
 

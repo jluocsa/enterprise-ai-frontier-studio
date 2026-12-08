@@ -26,14 +26,23 @@
 
 > **5-Minute Entry Point:** Don't try to read all 39 chapters—start with the [**PTU & Spillover Simulator**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu) and [**Blueprint 01 (Prompt Caching & PTU Economics)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis).
 
-### Scope, Microsoft Learn Fit & Honest Verification Status
+### How This Studio Complements Microsoft Learn &amp; Azure Architecture Center
 
-| Area | Status & Verification Boundary |
+> **Positioning:** Microsoft Learn is the authoritative single-service specification (`[M]`) and Azure Architecture Center provides broad, evergreen reference architectures. This studio **never duplicates or forks official Microsoft docs**—it adds the cross-service cutover layer (interactive sizing calculators, multi-service failure seams, regulated profiles, and offline MIT CI gates), and follows an **Upstream De-Duplication Rule**: when a cross-service pattern matures and lands in Learn or AAC, this site links straight back as `[M]` and retains only the last-mile tools.
+
+| Surface | Role &amp; Cadence | Concrete Deliverables | Relationship |
+| :--- | :--- | :--- | :--- |
+| **[Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/)** | Authoritative single-service API &amp; feature specification | Parameter syntax, token thresholds, limits, quotas &amp; pricing tables (e.g., [Prompt Caching](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching)) | **System of record** (cited via `[M]` links) |
+| **[Azure Architecture Center (AAC)](https://learn.microsoft.com/en-us/azure/architecture/)** | Evergreen reference architectures &amp; WAF / CAF guidance | Broad conceptual diagrams, decision trees &amp; service-choice guides (e.g., [Multi-Backend AI Gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend)) | **Upstream graduation target** (mature patterns graduate to Learn/AAC PRs) |
+| **This Studio (`enterprise-ai-frontier-studio`)** | Cross-service cutover reference &amp; offline workbench | Interactive PTU/APIM/BCP/Sandbox/Data simulators, `Pos 1–6` prefix patterns, GPT-5.6 PTU-M/Standard APIM spillover seam, regulated ethical-wall profiles, 4 MIT Python CLIs, APIM XML &amp; 3 KQL starters | **Complementary last-mile tools** Learn &amp; AAC intentionally do not publish |
+
+### Honest Verification Status (What Is vs. Isn't Tested)
+
+| Area | Status &amp; Verification Boundary |
 | :--- | :--- |
-| **Vs. Microsoft Learn & AAC** | **Complements, never forks.** Learn is the system of record for single-service specs (`[M]`); AAC owns evergreen reference architectures. This repo focuses on cross-service cutover seams (e.g., GPT-5.6 PTU-M breakpoint stripping in APIM on `429` Standard spillover), interactive sizing math, and offline MIT CI gates. |
-| **4 Python CI CLIs + 6 Browser Calculators** | **Automated offline tests (`npm run verify`)** — zero-dependency CLI `--self-test` suites and 36+ Node unit tests covering formulas and edge cases. |
+| **4 Python CI CLIs + 6 Browser Calculators** | **Automated offline tests (`npm run verify`)** — zero-dependency CLI `--self-test` suites and 37 Node unit tests covering formulas, validation, and edge cases. |
 | **APIM XML Policy + 3 KQL Workbooks** | **Static / syntax checks only** — verified locally via `check:apim` and `check:kits`; **not** runtime-tested against a live APIM instance or live Log Analytics workspace in CI. |
-| **5 Blueprints & 4 Reference Topologies** | **Architectural design reference (no Bicep/Terraform IaC in this repo)** — Blueprints 01, 02 & 04 reflect sanitized enterprise migration/agent patterns and companion code; Blueprints 03 & 05 are cross-service syntheses. Validate `[Validate]` probes in your target Azure subscription before cutover. |
+| **5 Blueprints &amp; 4 Reference Topologies** | **Architectural design reference (no Bicep/Terraform IaC in this repo)** — Blueprints 01, 02 &amp; 04 build on Learn/AAC patterns plus sanitized enterprise migration/agent work and companion repos; Blueprints 03 &amp; 05 are cross-service syntheses. Verify `[Validate]` probes in your target Azure subscription before cutover. |
 
 | **`2.56×` PTU Spike Avoided** | **`71%` Seasonal TCO Saved** | **`<15s` Multi-Region Failover RTO** | **`64` Automated CI &amp; OTel Gates** |
 | :--- | :--- | :--- | :--- |
