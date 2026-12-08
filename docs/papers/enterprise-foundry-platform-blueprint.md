@@ -7,8 +7,8 @@ description: Consolidated executive white paper uniting Prompt Caching & PTU Eco
 
 <PlaybookMeta
   track="Executive Blueprint · Playbooks 01–05 Synthesis"
-  provenance="Production-Validated Across Regulated Enterprise Platforms"
-  governance="Sanitized · Peer Reviewed · IP Screened"
+  provenance="Reference Architecture Synthesis · Offline CI-Tested Kits (Not Live-Deployed IaC)"
+  governance="Sanitized · Learn-Verified [M] · Offline CI Gates"
   owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-12-05 12:00 PST"
   status="Live v2.1"

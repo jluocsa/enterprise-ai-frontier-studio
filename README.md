@@ -22,7 +22,18 @@
 
 > **Direct Entry:** [**6-Tool Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**Reference Architectures**](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/) &middot; [**5 Production Blueprints (39 Ch)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) &middot; [**8 MIT Release Kits &amp; 64 Gates**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
 
-**Enterprise AI Frontier Studio** is an open-source engineering reference, browser-only decision workbench, and CI/CD release-gate toolkit distilled from large-scale enterprise **Microsoft Foundry &amp; Azure AI** deployments. Every claim separates published `[M]` Microsoft Learn specifications from `[Arch]` reference patterns and `[Validate]` subscription checks.
+**Enterprise AI Frontier Studio** is an open-source, AI-assisted engineering reference, browser-only decision workbench, and offline CI/CD release-gate toolkit grounded in public [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/) specifications and enterprise architecture lessons. Every claim separates published `[M]` Learn specs from `[Arch]` reference patterns, `[Agree]` target SLOs, and `[Validate]` subscription checks.
+
+> **5-Minute Entry Point:** Don't try to read all 39 chapters—start with the [**PTU & Spillover Simulator**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu) and [**Blueprint 01 (Prompt Caching & PTU Economics)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis).
+
+### Scope, Microsoft Learn Fit & Honest Verification Status
+
+| Area | Status & Verification Boundary |
+| :--- | :--- |
+| **Vs. Microsoft Learn & AAC** | **Complements, never forks.** Learn is the system of record for single-service specs (`[M]`); AAC owns evergreen reference architectures. This repo focuses on cross-service cutover seams (e.g., GPT-5.6 PTU-M breakpoint stripping in APIM on `429` Standard spillover), interactive sizing math, and offline MIT CI gates. |
+| **4 Python CI CLIs + 6 Browser Calculators** | **Automated offline tests (`npm run verify`)** — zero-dependency CLI `--self-test` suites and 36+ Node unit tests covering formulas and edge cases. |
+| **APIM XML Policy + 3 KQL Workbooks** | **Static / syntax checks only** — verified locally via `check:apim` and `check:kits`; **not** runtime-tested against a live APIM instance or live Log Analytics workspace in CI. |
+| **5 Blueprints & 4 Reference Topologies** | **Architectural design reference (no Bicep/Terraform IaC in this repo)** — Blueprints 01, 02 & 04 reflect sanitized enterprise migration/agent patterns and companion code; Blueprints 03 & 05 are cross-service syntheses. Validate `[Validate]` probes in your target Azure subscription before cutover. |
 
 | **`2.56×` PTU Spike Avoided** | **`71%` Seasonal TCO Saved** | **`<15s` Multi-Region Failover RTO** | **`64` Automated CI &amp; OTel Gates** |
 | :--- | :--- | :--- | :--- |

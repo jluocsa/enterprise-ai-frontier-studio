@@ -293,12 +293,12 @@ const catalogItems: CatalogCard[] = [
   },
   {
     category: 'kits',
-    badge: '7 EXECUTABLE MIT KITS',
+    badge: '8 EXECUTABLE MIT KITS',
     tone: 'gateway',
     title: 'Drop-In Python Linters, Data & Agent Gates, APIM XML & KQL Workbooks',
     summary:
-      'Zero-dependency pcr_lint.py AST scanner, agent_release_gate.py, data_readiness_gate.py (DRG001–007), apim-foundry-spillover-policy.xml, and three Log Analytics KQL release-gate workbooks.',
-    tags: ['pcr_lint.py', 'agent_release_gate.py', 'data_readiness_gate.py', 'KQL Gates'],
+      'Zero-dependency pcr_lint.py AST scanner, bcp_snapshot_gate.py, agent_release_gate.py, data_readiness_gate.py (DRG001–007), apim-foundry-spillover-policy.xml, and three Log Analytics KQL release-gate workbooks.',
+    tags: ['pcr_lint.py', 'bcp_snapshot_gate.py', 'agent_release_gate.py', 'data_readiness_gate.py', 'KQL Gates'],
     href: '/papers/engineering-kits',
     cta: 'Download & Copy MIT Kits',
   },
@@ -378,11 +378,12 @@ const filteredCatalog = computed(() => {
 
           <div class="hh-trust-strip">
             <span class="ev-badge ev-m">[M] Learn Verified</span>
-            <span class="ev-badge ev-arch">[Arch] Production Blueprints</span>
-            <span class="ev-badge ev-agree">[Agree] 64 CI Gates</span>
+            <span class="ev-badge ev-arch">[Arch] Reference Blueprints</span>
+            <span class="ev-badge ev-agree">[Agree] 64 Target Gates</span>
+            <span class="ev-badge ev-val">[Validate] Offline CI · No IaC</span>
             <span class="pb-chip pb-chip-verified">
               <span class="ms-live-dot" aria-hidden="true"></span>
-              <span>v2.1 Full-Stack &middot; Verified {{ verifiedStamp }}</span>
+              <span>v2.1 Reference &middot; Verified {{ verifiedStamp }}</span>
             </span>
           </div>
         </div>
@@ -453,6 +454,54 @@ const filteredCatalog = computed(() => {
 
     <!-- Media Showcase: 1:18 Quick Overview Trailer & 5:47 Full Walkthrough -->
     <IntroVideoShowcase ref="introVideoRef" />
+
+    <!-- Scope, Microsoft Learn Fit & Verification Status -->
+    <section id="verification-scope" class="hh-section hh-section-alt">
+      <div class="ms-container">
+        <div class="hh-sec-head-row">
+          <div>
+            <span class="hh-step-kicker">START HERE &middot; SCOPE, LEARN FIT &amp; VERIFICATION STATUS</span>
+            <h2 class="hh-h2">What This Workbench Is, How It Complements Microsoft Learn &amp; What Is Tested</h2>
+            <p class="hh-sub">
+              An open-source, AI-assisted engineering reference and offline calculator/CI-gate workbench&mdash;<strong>not</strong> official Microsoft documentation and <strong>not</strong> a click-to-deploy Bicep/Terraform accelerator.
+            </p>
+          </div>
+          <div class="hh-quick-entry no-print">
+            <span class="hh-quick-entry-lbl">5-MINUTE ENTRY POINT</span>
+            <div class="hh-quick-entry-links">
+              <a :href="withBase('/studio/#ptu')" class="hh-drawer-link-primary">Try PTU Simulator &rarr;</a>
+              <a :href="withBase('/playbooks/prompt-caching/start/01-executive-thesis')" class="hh-drawer-link-sec">Read Blueprint 01 &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hh-verify-grid">
+          <article class="hh-verify-card">
+            <div class="hh-verify-top">
+              <span class="ev-badge ev-m">[M] Learn &amp; AAC Complement</span>
+            </div>
+            <h3>How This Differs From Official Microsoft Learn Docs</h3>
+            <ul class="hh-verify-list">
+              <li><strong>Microsoft Learn (System of Record):</strong> Owns single-service API specs, quotas, and pricing. Every <code>[M]</code> claim here links directly to Learn rather than forking it.</li>
+              <li><strong>Azure Architecture Center (AAC):</strong> Owns evergreen cross-industry reference architectures and WAF guidance.</li>
+              <li><strong>This Studio (Cross-Service Cutover Layer):</strong> Adds browser-only two-regime PTU/BCP/data calculators, cross-service seams (e.g., stripping GPT-5.6 PTU-M breakpoints in APIM on <code>429</code> Standard spillover), and zero-dependency MIT CI linters.</li>
+            </ul>
+          </article>
+
+          <article class="hh-verify-card">
+            <div class="hh-verify-top">
+              <span class="ev-badge ev-val">[Validate] Honest Verification Boundary</span>
+            </div>
+            <h3>What Is Tested Today vs. Requires Live Azure Verification</h3>
+            <ul class="hh-verify-list">
+              <li><strong>Offline CI-Tested (<code>npm run verify</code>):</strong> All 4 Python CLI gates (<code>--self-test</code>), all 6 browser calculators (Node unit tests), link integrity, and sanitization gates.</li>
+              <li><strong>Statically Checked Only:</strong> <code>apim-foundry-spillover-policy.xml</code> (static XML/contract checks) and 3 KQL workbooks (syntax/regression checks)&mdash;<em>not</em> executed against live APIM or Log Analytics in CI.</li>
+              <li><strong>Reference Design (No IaC):</strong> Blueprints 01&ndash;05 and the 4 topologies are architectural design syntheses, not live-deployed Azure stamps. Validate <code>[Validate]</code> probes in your target subscription before cutover.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- Section 01: Enterprise Reference Architectures -->
     <section id="architectures" class="hh-section">
@@ -610,9 +659,9 @@ const filteredCatalog = computed(() => {
             <text x="626" y="86" font-size="7.8" font-weight="700" fill="#1d4ed8">[&lt;15s Game-Day RTO]</text>
 
             <rect x="618" y="108" width="154" height="68" rx="7" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="626" y="125" font-size="8.4" font-weight="700" fill="#115e59">7 MIT CI &amp; OTel GATES</text>
-            <text x="626" y="140" font-size="7.9" fill="#334e68">&bull; pcr + agent + data CLIs</text>
-            <text x="626" y="153" font-size="7.9" fill="#334e68">&bull; 3 App Insights KQL gates</text>
+            <text x="626" y="125" font-size="8.4" font-weight="700" fill="#115e59">8 MIT CI &amp; OTel GATES</text>
+            <text x="626" y="140" font-size="7.9" fill="#334e68">&bull; 4 Python gate CLIs</text>
+            <text x="626" y="153" font-size="7.9" fill="#334e68">&bull; APIM XML + 3 KQL gates</text>
             <text x="626" y="166" font-size="7.8" font-weight="700" fill="#0f766e">[64 Readiness Checks]</text>
 
             <!-- Foundation Layer: Blueprint 05 AI Data Plane -->
@@ -712,7 +761,7 @@ const filteredCatalog = computed(() => {
             <span class="ev-badge ev-val">[Validate] Verify in Target Subscription</span>
           </div>
           <p>
-            <strong>Open-source &amp; independent engineering reference:</strong> All browser calculators run 100% locally with zero customer data sent externally. Code and CI gates are licensed under MIT; blueprints under CC BY 4.0. Independent architectural guidance grounded in public Microsoft Learn docs&mdash;not official Microsoft product documentation or contractual SLA advice.
+            <strong>Open-source &amp; independent engineering reference:</strong> All browser calculators run 100% locally with zero customer data sent externally. Code and CI gates are licensed under MIT; blueprints under CC BY 4.0. Authored with AI assistance and verified locally via <code>npm run verify</code> (offline CLI self-tests, calculator unit tests, static APIM XML checks, and link checks)&mdash;not live-deployed IaC, not official Microsoft documentation, and not contractual SLA advice.
           </p>
         </div>
 
@@ -1516,6 +1565,86 @@ const filteredCatalog = computed(() => {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+.hh-verify-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .hh-verify-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hh-verify-card {
+  padding: 20px 22px;
+  border-radius: 10px;
+  border: 1px solid var(--ms-border-subtle);
+  background: var(--ms-surface-card);
+  box-shadow: var(--ms-shadow-sm);
+}
+
+.hh-verify-top {
+  margin-bottom: 10px;
+}
+
+.hh-verify-card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 660;
+  color: var(--vp-c-text-1);
+}
+
+.hh-verify-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--vp-c-text-2);
+}
+
+.hh-verify-list li + li {
+  margin-top: 7px;
+}
+
+.hh-verify-list strong {
+  color: var(--vp-c-text-1);
+}
+
+.hh-quick-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--ms-border-subtle);
+  border-left: 3px solid #0078d4;
+  background: var(--ms-surface-card);
+}
+
+@media (max-width: 900px) {
+  .hh-quick-entry {
+    align-items: flex-start;
+    width: 100%;
+  }
+}
+
+.hh-quick-entry-lbl {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--vp-c-brand-1);
+}
+
+.hh-quick-entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
 }
 
 @media (max-width: 780px) {

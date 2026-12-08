@@ -1,6 +1,6 @@
 ---
 title: 01 · Solution Industrialization Pipeline
-description: How production-validated enterprise AI architectures are sanitized, peer-reviewed, screened for IP/upstream disposition, and packaged into repeatable 1:N playbooks and MIT kits.
+description: Target 5-stage operating model for turning enterprise AI engagement lessons into sanitized, Learn-verified reference playbooks, calculators, and offline-tested MIT CI kits.
 ---
 
 # 01 · Solution Industrialization Pipeline
@@ -9,8 +9,8 @@ description: How production-validated enterprise AI architectures are sanitized,
   stepLabel="OPERATING MODEL · 01"
   readTime="3 min read"
   problem="Enterprise teams repeatedly solve the same Azure AI cutover, gateway, failover, and data-governance bottlenecks 1:1 while subsequent workloads hit the exact same issues weeks later."
-  takeaway="A governed 5-stage pipeline turns one production-validated pattern into sanitized, Learn-verified 1:N playbooks, 3-week readiness scopes, and MIT CI kits."
-  csaUse="Apply an existing playbook directly—or route a validated production pattern through these five stages for repeatable 1:N reuse."
+  takeaway="A 5-stage target workflow for converting enterprise engagement lessons into sanitized, Learn-verified reference playbooks, calculators, and offline-tested MIT CI kits."
+  csaUse="Use this workflow to structure sanitization, Microsoft Learn verification, and upstream doc PRs—always tagging which artifacts are live-tested vs. design-only."
 />
 
 Enterprise AI architecture and platform engineering teams regularly solve complex, cross-service production problems for a single first-mover workload—only for those exact same migration, capacity, and resiliency problems to recur across dozens of other enterprise programs weeks later.
@@ -68,7 +68,7 @@ This hub provides the **Solution Industrialization mechanism** that converts bes
 
 | Strategic Pillar | Operational Problem Solved | Mechanism in This Hub |
 | :--- | :--- | :--- |
-| **1. Convert Deep Architecture Work into 1:N Leverage** | When specialist architects are spread thinly across many enterprise portfolios, bespoke per-workload white papers do not scale. | One production-validated engagement establishes a peer-reviewed reference playbook, KQL gate, and CI lint spec reusable across every engineering team. |
+| **1. Convert Deep Architecture Work into 1:N Leverage** | When specialist architects are spread thinly across many enterprise portfolios, bespoke per-workload white papers do not scale. | One sanitized engagement pattern establishes a reusable reference playbook, KQL starter, and CI lint spec that teams can adapt and validate in their own subscriptions. |
 | **2. Protect Production Workloads During Model Retirement Waves** | Model retirements (`gpt-4.x`, `o3-mini` &rarr; `gpt-5.6`, `gpt-6`, `gpt-6.1`, `gpt-6.2`) stall when teams hit `0%` cache hits, `2.56×` PTU spikes, or HTTP `429` storms. | Standardized [`C1–C15` readiness gates](/playbooks/prompt-caching/govern/14-readiness-standard), two-regime PTU math, and SKU-aware APIM spillover make every cutover predictable. |
 | **3. Operationalize Reference Industrialization** | Hard-won architectural patterns often stay trapped in slide decks or single-project PDFs that cannot be shared safely across teams. | Automated sanitization (`check-sanitized.mjs`) + **Interactive Multi-Chapter Playbook + Single-Page Printable White Paper (`.md`)** packaging make blueprints turnkey. |
 | **4. Governed Field-to-Product Innovation Pathway** | Ad-hoc external sharing risks either leaking sensitive context or inadvertently creating prior art on patentable mechanisms. | Every candidate clears a structured **Sanitization + Architecture Review + Tri-Path Disposition Gate** (IP Hold vs. Upstream Docs vs. Open Reference Blueprint). |

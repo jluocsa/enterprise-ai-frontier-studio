@@ -9,8 +9,8 @@ description: Consolidated single-page architecture white paper covering stateles
 
 <PlaybookMeta
   track="White Paper v2.1 · Single-Page Reader & Print Edition"
-  provenance="Production-Validated (Sanitized Reference Edition)"
-  governance="Sanitized · Peer Reviewed · IP Screened"
+  provenance="Enterprise Migration Reference · Offline CI-Tested Kits (Live Azure Validation Required)"
+  governance="Sanitized · Learn-Verified [M] · Offline CI Gates"
   owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-12-05 12:00 PST"
   status="Live v2.1"

@@ -7,8 +7,8 @@ description: Architectural thesis for taking multi-step tool-using and RAG-groun
 
 <PlaybookMeta
   track="04 · Sandboxed Agentic Harness, Foundry IQ RAG & 7-Layer Evals"
-  provenance="Production-Validated (Enterprise Proposal, Research & Compliance Agent Platform)"
-  governance="Sanitized · Peer Reviewed · IP Screened"
+  provenance="Enterprise Agent Pattern + Companion Repos · Offline Trace Gate (Requires Live Azure Validation)"
+  governance="Sanitized · Learn-Verified [M] · Offline Gate Tests"
   owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-19 22:12 PST"
   status="Live v2.1"

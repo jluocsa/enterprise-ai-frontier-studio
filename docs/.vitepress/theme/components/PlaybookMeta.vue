@@ -33,12 +33,12 @@ function printPage() {
         <strong>{{ track }}</strong>
       </div>
       <div>
-        <span class="pb-label">Validation</span>
-        <strong>{{ provenance || 'Production-Validated Blueprint' }}</strong>
+        <span class="pb-label">Origin &amp; Verification</span>
+        <strong>{{ provenance || 'Reference Blueprint · Offline CI-Tested Kits (Live Azure Validation Required)' }}</strong>
       </div>
       <div>
-        <span class="pb-label">Verification Standard</span>
-        <strong>{{ governance || 'Microsoft Learn Verified · CI Gated' }}</strong>
+        <span class="pb-label">Verification Scope</span>
+        <strong>{{ governance || 'Learn-Verified [M] · Offline CI Gates (No IaC)' }}</strong>
       </div>
       <div>
         <span class="pb-label">Maintained By</span>

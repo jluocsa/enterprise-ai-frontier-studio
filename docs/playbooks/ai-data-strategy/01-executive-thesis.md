@@ -7,8 +7,8 @@ description: Architectural thesis for unifying Microsoft Fabric / OneLake & Fabr
 
 <PlaybookMeta
   track="05 · AI Data Strategy, Fabric–Foundry & Governance"
-  provenance="Production-Validated (Enterprise Multi-Source Grounding, Analytics & Regulated Agent Data Plane)"
-  governance="Sanitized · Peer Reviewed · IP Screened"
+  provenance="Cross-Service Reference Synthesis · Offline Data Gate (Not Live-Deployed IaC)"
+  governance="Sanitized · Learn-Verified [M] · Offline Gate Tests"
   owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-23 19:30 PST"
   status="Live v2.1"

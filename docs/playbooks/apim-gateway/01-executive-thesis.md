@@ -7,8 +7,8 @@ description: Architectural thesis, decision matrix, and multi-backend topology p
 
 <PlaybookMeta
   track="02 · Multi-Backend Foundry APIM AI Gateway & Governance"
-  provenance="Production-Validated (Multi-Practice Enterprise GenAI Gateway)"
-  governance="Sanitized · Peer Reviewed · IP Screened"
+  provenance="AAC Multi-Backend Pattern + Enterprise Gateway Design · Static XML Check (Requires Live APIM Validation)"
+  governance="Sanitized · Learn-Verified [M] · Static Policy Check"
   owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-19 22:12 PST"
   status="Live v2.1"

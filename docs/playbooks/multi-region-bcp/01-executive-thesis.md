@@ -7,8 +7,8 @@ description: Business continuity architecture for regulated Microsoft Foundry wo
 
 <PlaybookMeta
   track="03 · Multi-Region Foundry BCP, Residency & Failover Drills"
-  provenance="Production-Validated (Regulated Multi-Region Enterprise AI Stamp)"
-  governance="Sanitized · Peer Reviewed · IP Screened"
+  provenance="Cross-Service Reference Synthesis · Offline Snapshot CLI (Not Live-Deployed IaC)"
+  governance="Sanitized · Learn-Verified [M] · Offline Gate Tests"
   owners="Enterprise AI Frontier Studio Contributors"
   verified="2026-11-19 22:12 PST"
   status="Live v2.1"

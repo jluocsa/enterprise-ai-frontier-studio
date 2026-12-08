@@ -73,51 +73,15 @@ python3 docs/public/kits/data_readiness_gate.py ./artifacts/data-snapshot.json \
 
 ---
 
-### Strict JSON Numeric Constants (`DRG001`) {#strict-json-constants}
+<details>
+<summary>Detailed CLI Input-Validation &amp; Store-Limit Reference (<code>DRG001</code>, <code>DRG002</code>, <code>DRG005</code>)</summary>
 
-Both the acceptance contract and data snapshot reject unquoted `NaN`, `Infinity`, and `-Infinity` anywhere, including ignored root metadata and metadata in a later dataset after otherwise valid evidence. These inputs exit `2` before snapshot evaluation, with no stdout or partial readiness report. The diagnostic identifies the input role without echoing paths, member names, or constant values. Invalid contract JSON is rejected before the snapshot file is read <span class="ev-badge ev-arch">[Arch]</span>.
+- <span id="strict-json-constants"></span>**Strict JSON Numeric Constants (`DRG001`):** Unquoted `NaN`, `Infinity`, and `-Infinity` anywhere in the contract or snapshot (including metadata) exit `2` before evaluation with sanitized diagnostics.
+- <span id="expected-source-inventory"></span>**Approved Dataset Inventory (`DRG001`):** Optional `expected_source_ids` requires an exact, case-sensitive 1:1 match of approved datasets (missing/unexpected IDs exit `1`; invalid inventories exit `2`).
+- <span id="lineage-digest-syntax"></span>**Lineage Digest Syntax (`DRG002`):** Every dataset requires a 64-character ASCII hexadecimal `lineage_sha256` (syntax check only—does not recompute hashes or authenticate provenance).
+- <span id="cosmos-dimension-limits"></span>**Cosmos Vector Index Dimension Limits (`DRG005`):** Enforces [published Cosmos DB vector limits](https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#vector-indexing-policies) (`505` for `flat`, `4,096` for `quantizedFlat` / `diskANN`) <span class="ev-badge ev-m">[M]</span>. This offline metadata check runs in `npm run verify` without accessing live Azure resources <span class="ev-badge ev-val">[Validate]</span>.
 
-Quoted strings such as `"NaN"`, ordinary JSON scalars, and nested metadata remain supported. This is a local JSON-integrity policy, not a Microsoft service requirement, metadata-schema validator, or evidence-authenticity check. Standard JSON numbers that overflow floating-point parsing are not rejected by this constant rule; existing finite-number checks still apply to enforced numeric fields <span class="ev-badge ev-arch">[Arch]</span>.
-
-Offline regressions exercise all three constants in enforced fields and ignored nested metadata for both inputs, text/JSON CLI exit `2`, contract-before-snapshot validation, and exit `0` recovery with valid metadata. They run through `node scripts/run-python.mjs docs/public/kits/data_readiness_gate.py --self-test` in `npm run verify`, without live Azure access <span class="ev-badge ev-val">[Validate]</span>.
-
-### Approved Dataset Inventory (`DRG001`) {#expected-source-inventory}
-
-An optional `expected_source_ids` contract field blocks a clean subset or substituted corpus from passing readiness. `required_stores` checks store coverage, not dataset completeness: several required corpora can share the same store. Approve the inventory independently of the submitted snapshot <span class="ev-badge ev-arch">[Arch]</span>.
-
-```json
-{
-  "expected_source_ids": [
-    "fabric-finance-kpis",
-    "search-regulatory-corpus",
-    "cosmos-agent-episodic-memory"
-  ]
-}
-```
-
-Every expected identifier must appear exactly once, with no unexpected identifiers; matching is exact and case-sensitive, and dataset order is irrelevant. Existing duplicate-source checks remain active. Missing or unexpected sources produce `DRG001` and exit `1`, preserving other findings and dataset counts. Inventory diagnostics use counts and dataset ordinals, never the missing or unexpected identifier values <span class="ev-badge ev-arch">[Arch]</span>.
-
-The field must be a non-empty array of unique, non-empty strings without leading or trailing whitespace. Invalid inventories exit `2` with no stdout before snapshot evidence is read. Omission preserves existing defaults and Decision Studio exports; `null` and empty arrays do not disable the check. This local acceptance contract verifies declared inventory completeness, not artifact authenticity, live connector access, or source-content quality <span class="ev-badge ev-arch">[Arch]</span>.
-
-The kit's offline self-test covers reordered complete snapshots, omitted and substituted datasets, duplicate entries, combined governance failures, and invalid inventory types in text and JSON CLI modes. It runs through `node scripts/run-python.mjs docs/public/kits/data_readiness_gate.py --self-test` in `npm run verify` <span class="ev-badge ev-val">[Validate]</span>.
-
-### Lineage Digest Syntax (`DRG002`) {#lineage-digest-syntax}
-
-Every dataset, across all three store targets, must supply `lineage_sha256` as exactly 64 ASCII hexadecimal characters (`0–9`, `a–f`, `A–F`). Lowercase, uppercase, and mixed-case digests are accepted without normalization. Missing values, non-string types, placeholders, incorrect lengths, non-hex characters, and surrounding or embedded whitespace produce `DRG002` and exit `1`; other findings and dataset counts remain intact. The diagnostic identifies the dataset ordinal and field without echoing the digest or source identifier <span class="ev-badge ev-arch">[Arch]</span>.
-
-This is a local lineage-metadata syntax contract, not a Microsoft service requirement. Generate the digest from an independently defined lineage artifact and retain that artifact for review: the gate does not recompute hashes, authenticate provenance, compare approved lineage pins, or prove zero-copy ingestion. A syntactically valid fabricated or stale digest can still pass <span class="ev-badge ev-arch">[Arch]</span>.
-
-Offline self-tests cover missing and malformed values for every store, valid casing and recovery, combined governance failures, and text/JSON CLI exit codes with non-echoing diagnostics. Existing sample snapshots and Decision Studio contract exports remain compatible. These regressions run in `npm run verify`, without accessing live Fabric, Search, or Cosmos resources <span class="ev-badge ev-val">[Validate]</span>.
-
-### Cosmos Vector Index Dimension Limits (`DRG005`) {#cosmos-dimension-limits}
-
-Azure Cosmos DB for NoSQL supports at most **505 dimensions** for `flat` vector indexes and **4,096 dimensions** for `quantizedFlat` and `diskANN`, according to the [published vector-index limits](https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search#vector-indexing-policies) <span class="ev-badge ev-m">[M]</span>.
-
-For each `cosmos-hybrid` dataset, `DRG005` requires a positive integer `embedding_dim` no greater than the selected index's limit. A `flat` index with `1536` or `3072` dimensions therefore blocks readiness even though those are valid Decision Studio sizing presets. Oversized dimensions exit `1`, with dataset ordinals rather than source identifiers in the new diagnostic; other findings and cross-dataset dimension consistency checks remain active. Fabric and AI Search datasets are unaffected <span class="ev-badge ev-arch">[Arch]</span>.
-
-This offline metadata check does not inspect the deployed container policy, vector lengths, embedding-model compatibility, or retrieval recall. Choose a compatible index and embedding model before creating the container; passing this check does not prove live deployment readiness <span class="ev-badge ev-arch">[Arch]</span>.
-
-Self-tests cover each index's inclusive upper boundary, one dimension above it, small valid dimensions, incompatible `flat` presets, malformed index types, combined governance/parity failures, and text/JSON CLI exit codes. They run through `node scripts/run-python.mjs docs/public/kits/data_readiness_gate.py --self-test` in `npm run verify`, without live Azure access <span class="ev-badge ev-val">[Validate]</span>.
+</details>
 
 ## 3. Continuous Production Drift Monitoring (`data-grounding-freshness-gate.kql`)
 
