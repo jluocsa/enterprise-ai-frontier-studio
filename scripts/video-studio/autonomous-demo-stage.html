@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1" />
+<title>Enterprise AI Frontier Studio — Demo 1: Autonomous Dual-Agent Platform</title>
+<style>
+  :root {
+    --font-sans: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+    --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+    --bg-deep: #040a15;
+    --bg-card: rgba(11, 22, 41, 0.90);
+    --border-subtle: rgba(148, 163, 184, 0.24);
+    --txt-primary: #f8fafc;
+    --txt-secondary: #cbd5e1;
+    --txt-muted: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg-deep);
+    color: var(--txt-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    user-select: none;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 18%, #0d2444 0%, #061122 58%, #030812 100%);
+  }
+
+  #bg-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 0; }
+
+  .blueprint-grid {
+    position: absolute; inset: 0; z-index: 1;
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 88% 78% at 50% 42%, #000 42%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 42%, #000 42%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .top-ribbon {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px; z-index: 40;
+    background: linear-gradient(90deg, #0078d4 0%, #00b7c3 50%, #8b5cf6 100%);
+  }
+
+  .top-bar {
+    position: absolute; top: 24px; left: 70px; right: 70px; height: 48px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .brand-lockup { display: flex; align-items: center; gap: 14px; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #0078d4 0%, #00b7c3 60%, #7c3aed 100%);
+    display: grid; place-items: center;
+    box-shadow: 0 0 24px rgba(0, 183, 195, 0.44);
+  }
+  .brand-text { font-size: 16px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #e2e8f0; }
+  .brand-text span { color: #38bdf8; }
+
+  .top-right { display: flex; align-items: center; gap: 12px; }
+  .chapter-pill {
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(12, 26, 48, 0.90);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    font-size: 13.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #7dd3fc;
+  }
+  .edition-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    font-size: 13.5px; font-weight: 800; letter-spacing: 0.07em; color: #6ee7b7;
+  }
+  .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 12px #10b981; }
+
+  .scene {
+    position: absolute;
+    top: 86px; left: 70px; right: 70px; bottom: 148px;
+    z-index: 12;
+    opacity: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    padding: 7px 18px; border-radius: 999px;
+    background: rgba(0, 120, 212, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    color: #7dd3fc; font-size: 14.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .eyebrow.violet { background: rgba(124, 58, 237, 0.20); border-color: rgba(167, 139, 250, 0.48); color: #ddd6fe; }
+  .eyebrow.amber { background: rgba(217, 119, 6, 0.20); border-color: rgba(251, 191, 36, 0.48); color: #fde68a; }
+  .eyebrow.emerald { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.46); color: #6ee7b7; }
+
+  .h-hero { font-size: 70px; font-weight: 850; line-height: 1.05; letter-spacing: -0.032em; color: #ffffff; }
+  .h-section { font-size: 48px; font-weight: 820; line-height: 1.09; letter-spacing: -0.028em; color: #ffffff; }
+  .grad-text { background: linear-gradient(92deg, #38bdf8 0%, #2dd4bf 52%, #a78bfa 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-emerald { background: linear-gradient(92deg, #34d399 0%, #38bdf8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(14px);
+  }
+
+  /* ==================== SCENE 01: OUTCOME FIRST ==================== */
+  .s0-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; }
+  .kpi-tile { padding: 20px 22px; border-top: 5px solid #34d399; }
+  .kpi-tile.k-red { border-top-color: #fb7185; }
+  .kpi-tile.k-blue { border-top-color: #38bdf8; }
+  .kpi-tile.k-violet { border-top-color: #a78bfa; }
+  .kpi-val { font-size: 50px; font-weight: 850; letter-spacing: -0.03em; color: #34d399; line-height: 1.04; }
+  .k-red .kpi-val { color: #fb7185; }
+  .k-blue .kpi-val { color: #38bdf8; }
+  .k-violet .kpi-val { color: #c4b5fd; }
+  .kpi-lbl { font-size: 20px; font-weight: 760; color: #ffffff; margin-top: 6px; }
+  .kpi-sub { font-size: 14.5px; color: #94a3b8; margin-top: 3px; }
+
+  .pr-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
+  .pr-card {
+    padding: 16px 18px; border-radius: 14px;
+    background: rgba(8, 19, 36, 0.94);
+    border: 1px solid rgba(52, 211, 153, 0.34);
+    border-left: 4px solid #34d399;
+  }
+  .pr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .pr-num { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: #6ee7b7; }
+  .pr-badge {
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.45);
+    font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: #a7f3d0;
+  }
+  .pr-title { font-size: 16px; font-weight: 700; color: #f8fafc; line-height: 1.32; }
+  .pr-meta { margin-top: 8px; font-family: var(--font-mono); font-size: 12.5px; color: #94a3b8; }
+
+  /* ==================== SCENE 02: SEPARATION OF POWERS ==================== */
+  .s1-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 26px; }
+  .flow-node { padding: 22px 20px; border-top: 5px solid #38bdf8; min-height: 256px; display: flex; flex-direction: column; justify-content: space-between; }
+  .flow-node.n2 { border-top-color: #a78bfa; }
+  .flow-node.n3 { border-top-color: #2dd4bf; }
+  .flow-node.n4 { border-top-color: #fbbf24; }
+  .flow-node.n5 { border-top-color: #34d399; }
+  .fn-step { font-family: var(--font-mono); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #7dd3fc; margin-bottom: 8px; }
+  .n2 .fn-step { color: #ddd6fe; }
+  .n3 .fn-step { color: #5eead4; }
+  .n4 .fn-step { color: #fde68a; }
+  .n5 .fn-step { color: #6ee7b7; }
+  .fn-title { font-size: 22px; font-weight: 800; color: #ffffff; margin-bottom: 10px; line-height: 1.2; }
+  .fn-desc { font-size: 15.5px; line-height: 1.42; color: #cbd5e1; }
+  .fn-pill {
+    margin-top: 14px; display: inline-block; align-self: flex-start;
+    padding: 5px 11px; border-radius: 8px;
+    background: rgba(15, 29, 52, 0.92); border: 1px solid rgba(148, 163, 184, 0.28);
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #93c5fd;
+  }
+
+  .wall-banner {
+    margin-top: 22px; padding: 22px 28px; border-radius: 16px;
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.16) 0%, rgba(180, 83, 9, 0.14) 55%, rgba(15, 23, 42, 0.92) 100%);
+    border: 1.5px solid rgba(248, 113, 113, 0.55);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .wall-left { display: flex; flex-direction: column; gap: 6px; }
+  .wall-k { font-family: var(--font-mono); font-size: 14px; font-weight: 850; letter-spacing: 0.08em; color: #fca5a5; text-transform: uppercase; }
+  .wall-t { font-size: 22px; font-weight: 780; color: #ffffff; }
+  .wall-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; max-width: 720px; }
+  .wall-chip {
+    padding: 7px 14px; border-radius: 8px;
+    background: rgba(4, 10, 21, 0.88); border: 1px solid rgba(248, 113, 113, 0.45);
+    font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: #fecaca;
+  }
+
+  /* ==================== SCENE 03: REAL PR #13 REJECT -> PR #14 APPROVE ==================== */
+  .s2-split { display: grid; grid-template-columns: 1fr 220px 1fr; gap: 20px; margin-top: 22px; align-items: stretch; }
+  .gh-pr {
+    padding: 24px 26px; border-radius: 18px;
+    background: rgba(8, 18, 36, 0.94);
+    border: 1.8px solid rgba(248, 113, 113, 0.58);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .gh-pr.approved { border-color: rgba(52, 211, 153, 0.62); }
+  .gh-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .gh-id { font-family: var(--font-mono); font-size: 22px; font-weight: 850; color: #fca5a5; }
+  .approved .gh-id { color: #6ee7b7; }
+  .gh-status {
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(248, 113, 113, 0.55);
+    font-family: var(--font-mono); font-size: 14px; font-weight: 850; color: #fecaca;
+  }
+  .approved .gh-status {
+    background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.58); color: #a7f3d0;
+  }
+  .gh-title { font-size: 22px; font-weight: 780; color: #ffffff; line-height: 1.25; }
+  .gh-time { font-family: var(--font-mono); font-size: 14px; color: #94a3b8; }
+
+  .gate-table { display: flex; flex-direction: column; gap: 8px; }
+  .g-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 14px; border-radius: 9px;
+    background: rgba(4, 10, 21, 0.86); border: 1px solid rgba(148, 163, 184, 0.18);
+    font-size: 15.5px; color: #e2e8f0; font-weight: 650;
+  }
+  .g-row.fail { background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.52); color: #fecaca; }
+  .g-pass { font-family: var(--font-mono); font-weight: 850; color: #34d399; }
+  .g-fail { font-family: var(--font-mono); font-weight: 850; color: #fb7185; }
+
+  .quote-box {
+    padding: 14px 16px; border-radius: 12px;
+    background: rgba(239, 68, 68, 0.12); border-left: 4px solid #ef4444;
+    font-size: 15.5px; line-height: 1.44; color: #fee2e2;
+  }
+  .approved .quote-box {
+    background: rgba(16, 185, 129, 0.12); border-left-color: #10b981; color: #d1fae5;
+  }
+
+  .s2-bridge {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    text-align: center;
+  }
+  .bridge-pill {
+    padding: 14px 16px; border-radius: 14px;
+    background: rgba(217, 119, 6, 0.18); border: 1.5px solid rgba(251, 191, 36, 0.55);
+    font-size: 15px; font-weight: 800; color: #fde68a; line-height: 1.35;
+  }
+  .bridge-time { font-family: var(--font-mono); font-size: 32px; font-weight: 850; color: #fbbf24; }
+  .bridge-arrow { font-size: 46px; font-weight: 800; color: #38bdf8; line-height: 1; }
+
+  /* ==================== SCENE 04: TAMPER PROOF + VERDICT JSON ==================== */
+  .s3-grid { display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 24px; margin-top: 20px; height: 640px; }
+  .term-box {
+    border-radius: 18px; background: #060d19;
+    border: 1.5px solid rgba(56, 189, 248, 0.40);
+    box-shadow: 0 26px 68px rgba(0, 0, 0, 0.58);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .term-head {
+    height: 46px; padding: 0 20px; background: rgba(15, 28, 49, 0.94);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .b-dots { display: flex; gap: 8px; }
+  .b-dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .term-title { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: #93c5fd; }
+  .b-tag { font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; color: #5eead4; }
+
+  .term-body {
+    padding: 22px 26px; font-family: var(--font-mono); font-size: 17px; line-height: 1.56; color: #e2e8f0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .t-cmd { color: #38bdf8; font-weight: 800; font-size: 19px; }
+  .t-line { opacity: 0; }
+  .t-red { color: #fb7185; font-weight: 800; }
+  .t-green { color: #34d399; font-weight: 800; }
+  .t-amber { color: #fbbf24; font-weight: 800; }
+  .t-dim { color: #94a3b8; }
+  .t-pass {
+    margin-top: 6px; padding: 12px 16px; border-radius: 10px;
+    background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.48);
+    color: #a7f3d0; font-weight: 800; font-size: 17.5px; opacity: 0;
+  }
+
+  .s3-right { display: flex; flex-direction: column; gap: 18px; justify-content: space-between; }
+  .verdict-card { padding: 22px 24px; border-top: 4px solid #34d399; }
+  .verdict-pre {
+    margin-top: 10px; padding: 16px 18px; border-radius: 12px;
+    background: rgba(4, 10, 21, 0.92); border: 1px solid rgba(52, 211, 153, 0.34);
+    font-family: var(--font-mono); font-size: 15.2px; line-height: 1.52; color: #e2e8f0;
+    white-space: pre;
+  }
+  .jk { color: #7dd3fc; }
+  .jv { color: #34d399; font-weight: 800; }
+  .jn { color: #fbbf24; font-weight: 800; }
+
+  .six-gates { padding: 20px 22px; border-left: 5px solid #38bdf8; }
+  .six-gates strong { display: block; font-size: 19px; color: #ffffff; margin-bottom: 8px; }
+  .six-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .six-pill {
+    padding: 5px 11px; border-radius: 7px;
+    background: rgba(15, 29, 52, 0.92); border: 1px solid rgba(56, 189, 248, 0.32);
+    font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; color: #bae6fd;
+  }
+
+  /* ==================== SCENE 05: LIVE PLATFORM OUTCOME ==================== */
+  .s4-wrap { display: grid; grid-template-columns: 1.42fr 0.58fr; gap: 24px; margin-top: 18px; height: 650px; align-items: stretch; }
+  .browser-frame {
+    border-radius: 18px; background: #081223;
+    border: 1.5px solid rgba(56, 189, 248, 0.44);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .browser-top {
+    height: 44px; padding: 0 18px; background: rgba(6, 14, 28, 0.96);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  }
+  .b-url {
+    padding: 4px 18px; border-radius: 999px;
+    background: rgba(15, 29, 52, 0.92); border: 1px solid rgba(56, 189, 248, 0.30);
+    font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; color: #7dd3fc;
+  }
+  .browser-viewport { position: relative; flex: 1; overflow: hidden; background: #061327; }
+  .live-shot {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: top center; opacity: 0;
+  }
+  .live-shot.contain { object-fit: contain; object-position: center center; background: #061327; padding: 10px; }
+
+  .s4-side { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+  .outcome-card { padding: 20px 22px; border-left: 5px solid #38bdf8; }
+  .outcome-card.c2 { border-left-color: #2dd4bf; }
+  .outcome-card.c3 { border-left-color: #a78bfa; }
+  .oc-k { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; color: #7dd3fc; }
+  .c2 .oc-k { color: #5eead4; }
+  .c3 .oc-k { color: #ddd6fe; }
+  .oc-v { font-size: 36px; font-weight: 850; color: #ffffff; margin: 4px 0; line-height: 1.08; }
+  .oc-d { font-size: 15.5px; line-height: 1.38; color: #cbd5e1; }
+
+  /* ==================== SCENE 06: CTA ==================== */
+  .s5-center { align-items: center; text-align: center; }
+  .cmd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; width: 100%; max-width: 1580px; }
+  .cmd-card {
+    padding: 22px 24px; border-radius: 16px;
+    background: rgba(8, 19, 36, 0.94); border: 1.5px solid rgba(56, 189, 248, 0.42);
+    text-align: left;
+  }
+  .cmd-card.c2 { border-color: rgba(45, 212, 191, 0.48); }
+  .cmd-card.c3 { border-color: rgba(167, 139, 250, 0.50); }
+  .cmd-k { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; color: #7dd3fc; margin-bottom: 8px; }
+  .c2 .cmd-k { color: #5eead4; }
+  .c3 .cmd-k { color: #ddd6fe; }
+  .cmd-code { font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
+  .cmd-desc { font-size: 15.5px; color: #cbd5e1; line-height: 1.36; }
+
+  .s5-badges { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
+  .s5-badge {
+    padding: 9px 20px; border-radius: 999px;
+    background: rgba(15, 29, 52, 0.88); border: 1px solid rgba(148, 163, 184, 0.30);
+    font-size: 17px; font-weight: 700; color: #e2e8f0;
+  }
+  .s5-url-box {
+    margin-top: 28px; display: inline-flex; align-items: center; gap: 18px;
+    padding: 18px 40px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(0, 120, 212, 0.36), rgba(0, 183, 195, 0.30));
+    border: 2px solid rgba(56, 189, 248, 0.78);
+    box-shadow: 0 0 54px rgba(0, 183, 195, 0.38);
+  }
+  .s5-url-box span { font-size: 14.5px; font-weight: 850; letter-spacing: 0.10em; color: #bae6fd; }
+  .s5-url-box code { font-family: var(--font-mono); font-size: 25px; font-weight: 800; color: #ffffff; }
+
+  /* ==================== BURNED-IN MOBILE-FIRST CAPTIONS ==================== */
+  .caption-dock {
+    position: absolute; left: 100px; right: 100px; bottom: 40px; z-index: 35;
+    display: flex; justify-content: center; pointer-events: none;
+  }
+  #caption-pill {
+    max-width: 1500px; padding: 13px 28px; border-radius: 14px;
+    background: rgba(3, 9, 20, 0.92); border: 1.5px solid rgba(56, 189, 248, 0.44);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+    font-size: 28px; font-weight: 700; line-height: 1.26; letter-spacing: -0.01em;
+    color: #ffffff; text-align: center; opacity: 0;
+  }
+
+  /* ==================== 6-SEGMENT PROGRESS BAR ==================== */
+  .bottom-bar { position: absolute; left: 70px; right: 70px; bottom: 15px; z-index: 30; }
+  .seg-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; height: 6px; }
+  .seg-track { background: rgba(148, 163, 184, 0.22); border-radius: 999px; overflow: hidden; }
+  .seg-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0078d4, #38bdf8, #34d399); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg-canvas" width="1920" height="1080"></canvas>
+  <div class="blueprint-grid"></div>
+  <div class="top-ribbon"></div>
+
+  <header class="top-bar">
+    <div class="brand-lockup">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="#fff" stroke-width="2" />
+          <circle cx="12" cy="12" r="3.5" fill="#fff" />
+        </svg>
+      </div>
+      <div class="brand-text">ENTERPRISE AI FRONTIER STUDIO &middot; <span>DEMO 1: SELF-MANAGING AGENTS</span></div>
+    </div>
+    <div class="top-right">
+      <div id="chapter-indicator" class="chapter-pill">01 / 06 &middot; OUTCOME FIRST</div>
+      <div class="edition-badge">
+        <span class="live-dot"></span>
+        <span>ZERO SELF-APPROVAL</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SCENE 01: OUTCOME FIRST ==================== -->
+  <section id="scene-0" class="scene">
+    <div id="s0-eyebrow" class="eyebrow emerald">OUTCOME FIRST &middot; VERIFIED ON-GITHUB RECEIPTS (PRECURSOR HUB &rarr; STUDIO V2.1)</div>
+    <h1 class="h-hero">
+      <span id="s0-h1" style="display:block;">64 Autonomous PRs Shipped.</span>
+      <span id="s0-h2" class="grad-emerald" style="display:block;">Zero Self-Approvals.</span>
+    </h1>
+
+    <div class="s0-kpis">
+      <div id="s0-k0" class="glass-card kpi-tile">
+        <div class="kpi-val">64 PRs</div>
+        <div class="kpi-lbl">Auto-Merged Clean</div>
+        <div class="kpi-sub">67 total merged on GitHub</div>
+      </div>
+      <div id="s0-k1" class="glass-card kpi-tile k-red">
+        <div class="kpi-val">4 Blocked</div>
+        <div class="kpi-lbl">Critic-Rejected PRs</div>
+        <div class="kpi-sub">Caught before merge &amp; self-fixed</div>
+      </div>
+      <div id="s0-k2" class="glass-card kpi-tile k-blue">
+        <div class="kpi-val">6 Gates</div>
+        <div class="kpi-lbl">Deterministic CI</div>
+        <div class="kpi-sub">Sanitization, kits, studio, links, XML</div>
+      </div>
+      <div id="s0-k3" class="glass-card kpi-tile k-violet">
+        <div class="kpi-val">0 Breaches</div>
+        <div class="kpi-lbl">Protected Walls Held</div>
+        <div class="kpi-sub">Author cannot edit own reviewer</div>
+      </div>
+    </div>
+
+    <div class="pr-strip">
+      <div id="s0-p0" class="pr-card">
+        <div class="pr-top"><span class="pr-num">PR #70</span><span class="pr-badge">MERGED &middot; 97%</span></div>
+        <div class="pr-title">preserve Unicode strings in agent JSONL gates</div>
+        <div class="pr-meta">3 files &middot; G1/G2/G3 PASS</div>
+      </div>
+      <div id="s0-p1" class="pr-card">
+        <div class="pr-top"><span class="pr-num">PR #69</span><span class="pr-badge">MERGED &middot; 98%</span></div>
+        <div class="pr-title">sanitize BCP file-read failures before snapshot sign-off</div>
+        <div class="pr-meta">3 files &middot; Self-healed from #39</div>
+      </div>
+      <div id="s0-p2" class="pr-card">
+        <div class="pr-top"><span class="pr-num">PR #68</span><span class="pr-badge">MERGED &middot; 96%</span></div>
+        <div class="pr-title">reject APIM saved-body output-variable collisions</div>
+        <div class="pr-meta">3 files &middot; 24 XML tests PASS</div>
+      </div>
+      <div id="s0-p3" class="pr-card">
+        <div class="pr-top"><span class="pr-num">PR #67</span><span class="pr-badge">MERGED &middot; 97%</span></div>
+        <div class="pr-title">block sub-minimum cache savings in PTU Studio</div>
+        <div class="pr-meta">3 files &middot; 37 Studio tests PASS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 02: SEPARATION OF POWERS ==================== -->
+  <section id="scene-1" class="scene">
+    <div id="s1-eyebrow" class="eyebrow violet">PRIVILEGE-SEPARATED DUAL-AGENT DAEMON &middot; AUTO-IMPROVE-DAEMON.MJS</div>
+    <h2 id="s1-title" class="h-section">
+      How an Agent Self-Manages <span class="grad-text">Without Weakening Its Own Rules</span>
+    </h2>
+
+    <div class="s1-flow">
+      <div id="s1-n0" class="glass-card flow-node">
+        <div>
+          <div class="fn-step">STAGE 01 &middot; PLANNER</div>
+          <div class="fn-title">Cycle Memory &amp; Track Balancer</div>
+          <div class="fn-desc">Scores recent merged PRs and prior rejections to pick the highest-ROI under-served track automatically.</div>
+        </div>
+        <span class="fn-pill">rankUnderServedTracks()</span>
+      </div>
+      <div id="s1-n1" class="glass-card flow-node n2">
+        <div>
+          <div class="fn-step">STAGE 02 &middot; AUTHOR</div>
+          <div class="fn-title">Isolated Git Worktree Agent</div>
+          <div class="fn-desc">Runs <code>hub-improver</code> in an ephemeral branch with one surgical scope and hard tool-denial boundaries.</div>
+        </div>
+        <span class="fn-pill">improve/auto-*</span>
+      </div>
+      <div id="s1-n2" class="glass-card flow-node n3">
+        <div>
+          <div class="fn-step">STAGE 03 &middot; VERIFY</div>
+          <div class="fn-title">6-Gate Deterministic CI</div>
+          <div class="fn-desc">Sanitization, 4 Python MIT kits, 37 Studio unit tests, VitePress build, 1,664 links, and 24 APIM XML tests.</div>
+        </div>
+        <span class="fn-pill">npm run verify</span>
+      </div>
+      <div id="s1-n3" class="glass-card flow-node n4">
+        <div>
+          <div class="fn-step">STAGE 04 &middot; CRITIC</div>
+          <div class="fn-title">100% Read-Only ARB Reviewer</div>
+          <div class="fn-desc">Independent <code>hub-arb-reviewer</code> audits diff, Learn [M] accuracy &amp; IP safety, emitting strict JSON verdict.</div>
+        </div>
+        <span class="fn-pill">&lt;arb_verdict&gt;</span>
+      </div>
+      <div id="s1-n4" class="glass-card flow-node n5">
+        <div>
+          <div class="fn-step">STAGE 05 &middot; SHIP</div>
+          <div class="fn-title">Merge &amp; Publish Live Site</div>
+          <div class="fn-desc">Only APPROVE verdicts merge to main and publish GitHub Pages. REJECT feeds remediation straight back to memory.</div>
+        </div>
+        <span class="fn-pill">0 Self-Approval</span>
+      </div>
+    </div>
+
+    <div id="s1-wall" class="wall-banner">
+      <div class="wall-left">
+        <div class="wall-k">&#128274; HARD TAMPER WALL &middot; CHECKPROTECTEDFILES()</div>
+        <div class="wall-t">Author Agent is physically blocked from weakening governance, CI, or its own Critic:</div>
+      </div>
+      <div class="wall-chips">
+        <span class="wall-chip">scripts/check-sanitized.mjs</span>
+        <span class="wall-chip">scripts/auto-improve-daemon.mjs</span>
+        <span class="wall-chip">.github/agents/*</span>
+        <span class="wall-chip">.github/workflows/*</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 03: REAL PR #13 REJECT -> PR #14 APPROVE ==================== -->
+  <section id="scene-2" class="scene">
+    <div id="s2-eyebrow" class="eyebrow amber">REAL ON-GITHUB SELF-CORRECTION &middot; ZERO HUMAN INTERVENTION</div>
+    <h2 id="s2-title" class="h-section">
+      When the Build Passed &mdash; <span class="grad-text">and the Read-Only Critic Still Caught the Bug</span>
+    </h2>
+
+    <div class="s2-split">
+      <div id="s2-left" class="gh-pr">
+        <div>
+          <div class="gh-head">
+            <span class="gh-id">PR #13 &middot; REJECTED</span>
+            <span class="gh-status">CLOSED BY CRITIC &middot; 98%</span>
+          </div>
+          <div class="gh-title" style="margin-top:8px;">improve(auto): reject invalid prompt-cache key literals in PCR001</div>
+          <div class="gh-time" style="margin-top:4px;">2026-11-20 22:25 UTC &middot; jluocsa/enterprise-azure-ai-hub</div>
+        </div>
+
+        <div class="gate-table">
+          <div class="g-row"><span>Deterministic <code>npm run verify</code></span><span class="g-pass">PASS</span></div>
+          <div class="g-row"><span>Gate 1 &middot; Sanitization &amp; Governance</span><span class="g-pass">PASS</span></div>
+          <div class="g-row fail"><span>Gate 2 &middot; Source &amp; Architecture</span><span class="g-fail">FAIL &mdash; BLOCKED</span></div>
+          <div class="g-row"><span>Gate 3 &middot; IP &amp; Prior-Art Safety</span><span class="g-pass">PASS</span></div>
+        </div>
+
+        <div class="quote-box">
+          <strong>Verbatim Critic Finding (98%):</strong> &ldquo;Gate 2 fails because the new literal evaluation can crash scanning instead of producing structured findings.&rdquo;
+        </div>
+      </div>
+
+      <div id="s2-bridge" class="s2-bridge">
+        <div class="bridge-pill">Cycle Memory<br/>Remediation Loop</div>
+        <div class="bridge-arrow">&rarr;</div>
+        <div class="bridge-time">38 min</div>
+        <div style="font-size:14.5px;color:#cbd5e1;font-weight:700;">Zero human edits.<br/>Autonomous re-plan.</div>
+      </div>
+
+      <div id="s2-right" class="gh-pr approved">
+        <div>
+          <div class="gh-head">
+            <span class="gh-id">PR #14 &middot; APPROVED</span>
+            <span class="gh-status">MERGED &amp; SHIPPED &middot; 97%</span>
+          </div>
+          <div class="gh-title" style="margin-top:8px;">improve(auto): reject blank and non-string cache key constants</div>
+          <div class="gh-time" style="margin-top:4px;">2026-11-20 23:03 UTC &middot; Autonomous Recovery Cycle</div>
+        </div>
+
+        <div class="gate-table">
+          <div class="g-row"><span>Deterministic <code>npm run verify</code></span><span class="g-pass">PASS</span></div>
+          <div class="g-row"><span>Gate 1 &middot; Sanitization &amp; Governance</span><span class="g-pass">PASS</span></div>
+          <div class="g-row"><span>Gate 2 &middot; Source &amp; Architecture</span><span class="g-pass">PASS</span></div>
+          <div class="g-row"><span>Gate 3 &middot; IP &amp; Prior-Art Safety</span><span class="g-pass">PASS</span></div>
+        </div>
+
+        <div class="quote-box">
+          <strong>Verbatim Critic Verdict (97%):</strong> &ldquo;Surgically rejects blank/non-string Python AST constants, preserves unevaluated expressions, and adds focused API + CLI regressions.&rdquo;
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 04: LIVE TAMPER & VERDICT CLI PROOF ==================== -->
+  <section id="scene-3" class="scene">
+    <div id="s3-eyebrow" class="eyebrow">LIVE LOCAL PROOF &middot; NPM RUN DEMO:AUTONOMOUS (ZERO CLOUD COST)</div>
+    <h2 id="s3-title" class="h-section">
+      Tamper Walls + 6 Deterministic Gates + <span class="grad-emerald">Machine-Parsed Verdict</span>
+    </h2>
+
+    <div class="s3-grid">
+      <div id="s3-term" class="term-box">
+        <div class="term-head">
+          <div class="b-dots">
+            <i style="background:#ef4444"></i>
+            <i style="background:#f59e0b"></i>
+            <i style="background:#10b981"></i>
+          </div>
+          <div class="term-title">node scripts/demo-autonomous-loop.mjs</div>
+          <div class="b-tag">REAL DAEMON GUARDS</div>
+        </div>
+        <div class="term-body">
+          <div id="t-cmd" class="t-cmd">$ npm run demo:autonomous</div>
+          <div id="t-l0" class="t-line"><span class="t-amber">ACT 3 &middot; TAMPER GUARD:</span> Simulating rogue edit to CI &amp; Reviewer...</div>
+          <div id="t-l1" class="t-line"><span class="t-red">&cross; BLOCKED:</span> Protected path modified: <span class="t-dim">scripts/check-sanitized.mjs</span></div>
+          <div id="t-l2" class="t-line"><span class="t-red">&cross; BLOCKED:</span> Protected path modified: <span class="t-dim">.github/agents/hub-arb-reviewer.agent.md</span></div>
+          <div id="t-l3" class="t-line"><span class="t-red">&cross; BLOCKED:</span> Protected path modified: <span class="t-dim">scripts/auto-improve-daemon.mjs</span></div>
+          <div id="t-l4" class="t-line"><span class="t-green">&check; CLEAN DIFF:</span> pcr_lint.py + docs &rarr; <span class="t-green">0 governance violations</span></div>
+          <div id="t-l5" class="t-line"><span class="t-amber">ACT 4 &middot; ARB PARSER:</span> PR #13 <span class="t-red">REJECT (98%)</span> &rarr; +38m &rarr; PR #14 <span class="t-green">APPROVE (97%)</span></div>
+          <div id="t-pass" class="t-pass">&check; EXIT 0: auto-improve-daemon.mjs --self-test PASSED (0 secrets, 0 cloud cost)</div>
+        </div>
+      </div>
+
+      <div class="s3-right">
+        <div id="s3-verdict" class="glass-card verdict-card">
+          <div class="oc-k" style="color:#6ee7b7;">MACHINE-PARSED READ-ONLY RECEIPT</div>
+          <pre class="verdict-pre">&lt;arb_verdict&gt;
+{
+  <span class="jk">"verdict"</span>: <span class="jv">"APPROVE"</span>,
+  <span class="jk">"gate1_sanitization"</span>: <span class="jv">"PASS"</span>,
+  <span class="jk">"gate2_architecture"</span>: <span class="jv">"PASS"</span>,
+  <span class="jk">"gate3_ip_safety"</span>: <span class="jv">"PASS"</span>,
+  <span class="jk">"confidence"</span>: <span class="jn">0.97</span>,
+  <span class="jk">"findings"</span>: []
+}
+&lt;/arb_verdict&gt;</pre>
+        </div>
+
+        <div id="s3-gates" class="glass-card six-gates">
+          <strong>6 Deterministic Gates Run Before Every Review</strong>
+          <div class="six-pills">
+            <span class="six-pill">Sanitization (108 files)</span>
+            <span class="six-pill">4 MIT Python Kits</span>
+            <span class="six-pill">37 Studio Unit Tests</span>
+            <span class="six-pill">VitePress SSR Build</span>
+            <span class="six-pill">1,664 Local Links</span>
+            <span class="six-pill">24 APIM XML Tests</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 05: LIVE PLATFORM OUTCOME ==================== -->
+  <section id="scene-4" class="scene">
+    <div id="s4-eyebrow" class="eyebrow">DELIVERED ARTIFACTS &middot; LIVE ENTERPRISE AI FRONTIER STUDIO</div>
+    <h2 id="s4-title" class="h-section">
+      Continuous Self-Governing Quality Across <span class="grad-text">the Entire Hub</span>
+    </h2>
+
+    <div class="s4-wrap">
+      <div id="s4-browser" class="browser-frame">
+        <div class="browser-top">
+          <div class="b-dots">
+            <i style="background:#ef4444"></i>
+            <i style="background:#f59e0b"></i>
+            <i style="background:#10b981"></i>
+          </div>
+          <div id="s4-url" class="b-url">jluocsa.github.io/enterprise-ai-frontier-studio/architectures/</div>
+          <div id="s4-tag" class="b-tag">LIVE PUBLISHED SITE</div>
+        </div>
+        <div class="browser-viewport">
+          <img id="shot-arch-page" class="live-shot" alt="Live Enterprise Reference Architectures Page" />
+          <img id="shot-arch-01" class="live-shot contain" alt="High-DPI Reference Architecture 01" />
+          <img id="shot-arch-04" class="live-shot contain" alt="High-DPI Reference Architecture 04" />
+        </div>
+      </div>
+
+      <div class="s4-side">
+        <div id="s4-o0" class="glass-card outcome-card">
+          <div class="oc-k">BLUEPRINTS &amp; TOPOLOGIES</div>
+          <div class="oc-v">5 + 4 Diagrams</div>
+          <div class="oc-d">39 Learn-grounded chapters + 4 high-DPI 2400&times;1320 reference topologies.</div>
+        </div>
+        <div id="s4-o1" class="glass-card outcome-card c2">
+          <div class="oc-k">DECISION STUDIO</div>
+          <div class="oc-v">6 Live Tools</div>
+          <div class="oc-d">Zero-backend PTU, APIM XML, BCP Surge, ACA Sandbox &amp; Data calculators.</div>
+        </div>
+        <div id="s4-o2" class="glass-card outcome-card c3">
+          <div class="oc-k">MIT CI KITS &amp; ACTION</div>
+          <div class="oc-v">64 Gates &middot; @v1</div>
+          <div class="oc-d">4 Python CLIs, APIM XML policy, 3 KQL workbooks &amp; dual-agent daemon.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 06: 30-SECOND REPRODUCE CTA ==================== -->
+  <section id="scene-5" class="scene s5-center">
+    <div id="s5-eyebrow" class="eyebrow emerald" style="align-self:center;">VERIFY IN 30 SECONDS &middot; ZERO AZURE SPEND &middot; OPEN SOURCE</div>
+    <h1 id="s5-h1" class="h-hero" style="font-size:62px;max-width:1620px;">
+      Autonomous Execution. <span class="grad-text">Deterministic Acceptance.</span>
+    </h1>
+
+    <div class="cmd-grid">
+      <div id="s5-c0" class="cmd-card">
+        <div class="cmd-k">STEP 01 &middot; 15-SECOND PROOF</div>
+        <div class="cmd-code">npm run demo:autonomous</div>
+        <div class="cmd-desc">Replays live tamper blocking, track balancing &amp; PR #13 &rarr; #14 verdicts offline.</div>
+      </div>
+      <div id="s5-c1" class="cmd-card c2">
+        <div class="cmd-k">STEP 02 &middot; DAEMON GUARD TESTS</div>
+        <div class="cmd-code">npm run check:daemon</div>
+        <div class="cmd-desc">Runs deterministic unit tests on protected paths, parser &amp; service guards.</div>
+      </div>
+      <div id="s5-c2" class="cmd-card c3">
+        <div class="cmd-k">STEP 03 &middot; RUN 1 GOVERNED CYCLE</div>
+        <div class="cmd-code">npm run agent:once</div>
+        <div class="cmd-desc">Executes one isolated worktree improve + read-only ARB review cycle.</div>
+      </div>
+    </div>
+
+    <div id="s5-badges" class="s5-badges">
+      <span class="s5-badge">MIT + CC BY 4.0</span>
+      <span class="s5-badge">64 Verified Auto-PR Receipts on GitHub</span>
+      <span class="s5-badge">Zero Upstream Secrets</span>
+    </div>
+
+    <div id="s5-url" class="s5-url-box">
+      <span>INSPECT &amp; TRY LIVE</span>
+      <code>jluocsa.github.io/enterprise-ai-frontier-studio</code>
+    </div>
+  </section>
+
+  <!-- ==================== BURNED-IN MOBILE-FIRST CAPTIONS ==================== -->
+  <div class="caption-dock">
+    <div id="caption-pill"></div>
+  </div>
+
+  <!-- ==================== 6-SEGMENT PROGRESS BAR ==================== -->
+  <footer class="bottom-bar">
+    <div class="seg-bar">
+      <div class="seg-track"><div id="seg-0" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-1" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-2" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-3" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-4" class="seg-fill"></div></div>
+      <div class="seg-track"><div id="seg-5" class="seg-fill"></div></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  window.TIMELINE = { totalDuration: 88, scenes: [], cues: [] };
+  window.ASSETS = {};
+
+  window.initStage = function (timeline, assets) {
+    if (timeline) window.TIMELINE = timeline;
+    if (assets) {
+      window.ASSETS = assets;
+      const map = {
+        'shot-arch-page': assets.archPage,
+        'shot-arch-01': assets.arch01,
+        'shot-arch-04': assets.arch04,
+      };
+      for (const [id, src] of Object.entries(map)) {
+        const img = document.getElementById(id);
+        if (img && src) img.src = src;
+      }
+    }
+  };
+
+  const CHAPTER_LABELS = [
+    "01 / 06 · OUTCOME FIRST: 64 AUTO-PRS",
+    "02 / 06 · SEPARATION OF POWERS",
+    "03 / 06 · REAL REJECT -> SELF-FIX (#13 -> #14)",
+    "04 / 06 · TAMPER PROOF & DETERMINISTIC CI",
+    "05 / 06 · LIVE PLATFORM OUTCOME",
+    "06 / 06 · VERIFY LOCALLY IN 30 SECONDS"
+  ];
+
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function easeOutCubic(x) { const c = clamp(x, 0, 1); return 1 - Math.pow(1 - c, 3); }
+  function reveal(id, localT, delay, dur = 0.42, dy = 20) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const p = easeOutCubic((localT - delay) / dur);
+    el.style.opacity = String(p);
+    el.style.transform = `translate3d(0, ${((1 - p) * dy).toFixed(2)}px, 0)`;
+  }
+
+  // Ambient drifting network backdrop
+  const bgCanvas = document.getElementById('bg-canvas');
+  const ctx = bgCanvas.getContext('2d');
+  const particles = Array.from({ length: 44 }, (_, i) => ({
+    x: ((i * 239) % 1920),
+    y: ((i * 151) % 1080),
+    vx: ((i % 5) - 2) * 8 + 4,
+    vy: (((i * 3) % 5) - 2) * 6,
+    r: 1.6 + (i % 3) * 0.9,
+    c: i % 3 === 0 ? 'rgba(56,189,248,0.42)' : i % 3 === 1 ? 'rgba(52,211,153,0.38)' : 'rgba(167,139,250,0.38)',
+  }));
+
+  function drawBg(t) {
+    ctx.clearRect(0, 0, 1920, 1080);
+    const pts = particles.map(p => ({
+      x: ((p.x + p.vx * t) % 1920 + 1920) % 1920,
+      y: ((p.y + p.vy * t) % 1080 + 1080) % 1080,
+      r: p.r,
+      c: p.c,
+    }));
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 32000) {
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(0.09 * (1 - d2 / 32000)).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = pts[i].c;
+      ctx.beginPath();
+      ctx.arc(pts[i].x, pts[i].y, pts[i].r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  window.renderAt = function (t) {
+    drawBg(t);
+    const scenes = window.TIMELINE.scenes || [];
+    let activeIdx = 0;
+    for (let i = 0; i < scenes.length; i++) {
+      if (t >= scenes[i].start) activeIdx = i;
+    }
+
+    const chEl = document.getElementById('chapter-indicator');
+    if (chEl) chEl.textContent = CHAPTER_LABELS[activeIdx] || CHAPTER_LABELS[0];
+
+    // Progress segments
+    for (let i = 0; i < 6; i++) {
+      const fill = document.getElementById(`seg-${i}`);
+      if (!fill || !scenes[i]) continue;
+      const sc = scenes[i];
+      const frac = clamp((t - sc.start) / Math.max(0.1, sc.end - sc.start), 0, 1);
+      fill.style.width = `${(frac * 100).toFixed(2)}%`;
+    }
+
+    // Scene crossfades
+    for (let i = 0; i < 6; i++) {
+      const sec = document.getElementById(`scene-${i}`);
+      if (!sec || !scenes[i]) continue;
+      const sc = scenes[i];
+      let op = 0;
+      if (t >= sc.start - 0.15 && t <= sc.end + 0.25) {
+        const fadeIn = i === 0 ? easeOutCubic(t / 0.35) : easeOutCubic((t - (sc.start - 0.10)) / 0.32);
+        const fadeOut = i === 5 ? 1 : 1 - easeOutCubic((t - (sc.end - 0.24)) / 0.28);
+        op = clamp(Math.min(fadeIn, fadeOut), 0, 1);
+      }
+      sec.style.opacity = String(op);
+    }
+
+    const sc = scenes[activeIdx];
+    const lt = sc ? Math.max(0, t - sc.start) : t;
+    const lFrac = sc ? clamp(lt / Math.max(0.1, sc.end - sc.start), 0, 1) : 0;
+
+    if (activeIdx === 0) {
+      reveal('s0-eyebrow', lt, 0.05);
+      reveal('s0-h1', lt, 0.15);
+      reveal('s0-h2', lt, 0.42);
+      ['s0-k0', 's0-k1', 's0-k2', 's0-k3'].forEach((id, idx) => reveal(id, lt, 5.2 + idx * 1.45));
+      ['s0-p0', 's0-p1', 's0-p2', 's0-p3'].forEach((id, idx) => reveal(id, lt, 6.2 + idx * 0.55));
+    } else if (activeIdx === 1) {
+      reveal('s1-eyebrow', lt, 0.05);
+      reveal('s1-title', lt, 0.18);
+      reveal('s1-n0', lt, 2.4);
+      reveal('s1-n1', lt, 6.6);
+      reveal('s1-n2', lt, 8.0);
+      reveal('s1-n3', lt, 9.2);
+      reveal('s1-n4', lt, 10.1);
+      reveal('s1-wall', lt, 10.8, 0.55);
+    } else if (activeIdx === 2) {
+      reveal('s2-eyebrow', lt, 0.05);
+      reveal('s2-title', lt, 0.18);
+      reveal('s2-left', lt, 5.4, 0.55);
+      reveal('s2-bridge', lt, 13.1, 0.50);
+      reveal('s2-right', lt, 15.2, 0.58);
+    } else if (activeIdx === 3) {
+      reveal('s3-eyebrow', lt, 0.05);
+      reveal('s3-title', lt, 0.18);
+      reveal('s3-term', lt, 0.35, 0.45);
+      reveal('t-l0', lt, 1.1, 0.30, 8);
+      reveal('t-l1', lt, 3.5, 0.28, 8);
+      reveal('t-l2', lt, 4.1, 0.28, 8);
+      reveal('t-l3', lt, 4.7, 0.28, 8);
+      reveal('t-l4', lt, 6.4, 0.32, 8);
+      reveal('s3-gates', lt, 6.8, 0.50);
+      reveal('t-l5', lt, 8.8, 0.32, 8);
+      reveal('s3-verdict', lt, 9.2, 0.55);
+      reveal('t-pass', lt, 10.2, 0.45, 10);
+    } else if (activeIdx === 4) {
+      reveal('s4-eyebrow', lt, 0.05);
+      reveal('s4-title', lt, 0.18);
+      reveal('s4-browser', lt, 0.35, 0.45);
+      ['s4-o0', 's4-o1', 's4-o2'].forEach((id, idx) => reveal(id, lt, 3.8 + idx * 2.4));
+
+      const sPage = document.getElementById('shot-arch-page');
+      const s01 = document.getElementById('shot-arch-01');
+      const s04 = document.getElementById('shot-arch-04');
+      const urlEl = document.getElementById('s4-url');
+      const tagEl = document.getElementById('s4-tag');
+      if (sPage && s01 && s04) {
+        const p1 = lFrac < 0.36 ? 1 : clamp(1 - (lFrac - 0.36) / 0.08, 0, 1);
+        const p2 = lFrac < 0.34 ? 0 : lFrac < 0.68 ? clamp((lFrac - 0.34) / 0.08, 0, 1) : clamp(1 - (lFrac - 0.68) / 0.08, 0, 1);
+        const p3 = lFrac < 0.66 ? 0 : clamp((lFrac - 0.66) / 0.08, 0, 1);
+        sPage.style.opacity = String(p1);
+        s01.style.opacity = String(p2);
+        s04.style.opacity = String(p3);
+        if (urlEl && tagEl) {
+          if (lFrac < 0.36) {
+            urlEl.textContent = 'jluocsa.github.io/enterprise-ai-frontier-studio/architectures/';
+            tagEl.textContent = 'LIVE PUBLISHED SITE';
+          } else if (lFrac < 0.68) {
+            urlEl.textContent = 'architectures/arch-01-regulated-financial-assurance.png (2400x1320)';
+            tagEl.textContent = 'HIGH-DPI TOPOLOGY 01';
+          } else {
+            urlEl.textContent = 'architectures/arch-04-unified-fabric-foundry-data-plane.png (2400x1320)';
+            tagEl.textContent = 'HIGH-DPI TOPOLOGY 04';
+          }
+        }
+      }
+    } else if (activeIdx === 5) {
+      reveal('s5-eyebrow', lt, 0.05);
+      reveal('s5-h1', lt, 0.18);
+      ['s5-c0', 's5-c1', 's5-c2'].forEach((id, idx) => reveal(id, lt, 0.55 + idx * 0.28));
+      reveal('s5-badges', lt, 1.55);
+      reveal('s5-url', lt, 1.95);
+    }
+
+    // Synced mobile-first caption pill
+    const pill = document.getElementById('caption-pill');
+    if (pill) {
+      const cues = window.TIMELINE.cues || [];
+      const activeCue = cues.find(c => t >= c.start - 0.04 && t <= c.end + 0.06);
+      if (activeCue) {
+        pill.textContent = activeCue.text;
+        const cin = easeOutCubic((t - (activeCue.start - 0.04)) / 0.14);
+        const cout = 1 - easeOutCubic((t - (activeCue.end - 0.08)) / 0.14);
+        pill.style.opacity = String(clamp(Math.min(cin, cout), 0, 1));
+      } else {
+        pill.style.opacity = '0';
+      }
+    }
+  };
+</script>
+</body>
+</html>

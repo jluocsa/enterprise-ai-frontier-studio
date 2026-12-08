@@ -444,8 +444,11 @@ const platformProof = [
             </p>
           </div>
           <div class="ea-cta-btns">
-            <a class="ms-btn ms-btn-primary" :href="withBase('/playbooks/')">
-              Explore 5 Production Blueprints &rarr;
+            <a class="ms-btn ms-btn-primary" :href="withBase('/#autonomous-demo')">
+              Watch 1:38 Autonomous Agent Demo &rarr;
+            </a>
+            <a class="ms-btn ms-btn-secondary" :href="withBase('/playbooks/')">
+              Explore 5 Production Blueprints
             </a>
             <a class="ms-btn ms-btn-secondary" :href="withBase('/studio/')">
               Launch 6-Tool Decision Studio

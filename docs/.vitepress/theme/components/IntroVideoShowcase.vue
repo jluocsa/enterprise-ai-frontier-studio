@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 
-type FilmId = 'trailer' | 'full'
+type FilmId = 'trailer' | 'autonomous' | 'full'
 
 interface FilmSpec {
   id: FilmId
@@ -15,6 +15,7 @@ interface FilmSpec {
   poster: string
   mp4: string
   mp4Filename: string
+  downloadLabel: string
   webm?: string
   vtt: string
   vttDefault: boolean
@@ -42,6 +43,7 @@ const FILMS: Record<FilmId, FilmSpec> = {
     poster: '/video/enterprise-ai-frontier-studio-trailer-poster.png?v=2',
     mp4: '/video/enterprise-ai-frontier-studio-trailer.mp4?v=2',
     mp4Filename: 'enterprise-ai-frontier-studio-trailer.mp4',
+    downloadLabel: 'Download 1:18 Trailer (MP4)',
     vtt: '/video/enterprise-ai-frontier-studio-trailer.vtt?v=2',
     vttDefault: false,
     playLabel: 'Play 1:18 Overview Trailer',
@@ -54,10 +56,35 @@ const FILMS: Record<FilmId, FilmSpec> = {
     downloadEvent: 'frontier-video-download-trailer-mp4',
     downloadEventTitle: 'Frontier Studio 1:18 Trailer MP4 Downloaded',
   },
+  autonomous: {
+    id: 'autonomous',
+    tabBadge: '1:38 · AGENT DEMO 1',
+    tabTitle: 'Self-Managing Agent Demo (1:38)',
+    tabMeta: '64 verified auto-PRs, PR #13 Reject → #14 self-fix & zero self-approval',
+    kicker: 'DEMO 1 · AUTONOMOUS DUAL-AGENT PLATFORM · 1:38 · 1080P HD',
+    title: '64 Autonomous PRs Shipped. Zero Self-Approvals.',
+    description:
+      'Outcome-first proof of an enterprise agent managing its own repository safely: tamper-proof checkProtectedFiles() walls, 6 deterministic CI gates, and real GitHub receipts where the read-only ARB Critic rejected PR #13 at 98% and the Author Agent self-fixed PR #14 38 minutes later.',
+    poster: '/video/enterprise-ai-frontier-studio-autonomous-demo-poster.png?v=1',
+    mp4: '/video/enterprise-ai-frontier-studio-autonomous-demo.mp4?v=1',
+    mp4Filename: 'enterprise-ai-frontier-studio-autonomous-demo.mp4',
+    downloadLabel: 'Download 1:38 Agent Demo (MP4)',
+    vtt: '/video/enterprise-ai-frontier-studio-autonomous-demo.vtt?v=1',
+    vttDefault: false,
+    playLabel: 'Play 1:38 Autonomous Agent Demo',
+    playSub: '1080p HD · Real PR #13 → #14 Receipts · Burned-In Captions · Sound On',
+    ariaLabel: 'Play 1:38 Autonomous Dual-Agent Demo with sound',
+    playEvent: 'frontier-video-play-autonomous',
+    playEventTitle: 'Frontier Studio 1:38 Autonomous Demo Played (>=3s)',
+    completeEvent: 'frontier-video-complete-autonomous',
+    completeEventTitle: 'Frontier Studio 1:38 Autonomous Demo Completed (>=80%)',
+    downloadEvent: 'frontier-video-download-autonomous-mp4',
+    downloadEventTitle: 'Frontier Studio 1:38 Autonomous Demo MP4 Downloaded',
+  },
   full: {
     id: 'full',
     tabBadge: '5:47 · 11 CHAPTERS',
-    tabTitle: 'Full-Stack Technical Walkthrough (5:47)',
+    tabTitle: 'Full-Stack Walkthrough (5:47)',
     tabMeta: '11-chapter deep dive across all 5 blueprints, calculators & MIT gates',
     kicker: 'FULL-STACK WALKTHROUGH · 5:47 · 1080P HD · 11 CHAPTERS & CAPTIONS',
     title: 'How Five Production Layers Fit Together End-to-End',
@@ -66,6 +93,7 @@ const FILMS: Record<FilmId, FilmSpec> = {
     poster: '/video/enterprise-ai-frontier-studio-intro-poster.png?v=6',
     mp4: '/video/enterprise-ai-frontier-studio-intro.mp4?v=6',
     mp4Filename: 'enterprise-ai-frontier-studio-intro.mp4',
+    downloadLabel: 'Download 5:47 Walkthrough (MP4)',
     webm: '/video/enterprise-ai-frontier-studio-intro.webm?v=6',
     vtt: '/video/enterprise-ai-frontier-studio-intro.vtt?v=6',
     vttDefault: true,
@@ -303,6 +331,8 @@ onMounted(() => {
   const hash = window.location.hash
   if (hash === '#full-walkthrough') {
     activeFilmId.value = 'full'
+  } else if (hash === '#autonomous-demo') {
+    activeFilmId.value = 'autonomous'
   } else if (hash === '#trailer') {
     activeFilmId.value = 'trailer'
   }
@@ -310,6 +340,7 @@ onMounted(() => {
   if (
     hash === '#studio-film' ||
     hash === '#trailer' ||
+    hash === '#autonomous-demo' ||
     hash === '#full-walkthrough' ||
     hash === '#csa-forum-video'
   ) {
@@ -335,11 +366,13 @@ defineExpose({ playFromStart })
 <template>
   <section id="studio-film" ref="sectionRef" class="ivs-section no-print">
     <div id="trailer" aria-hidden="true"></div>
+    <div id="autonomous-demo" aria-hidden="true"></div>
+    <div id="full-walkthrough" aria-hidden="true"></div>
     <div class="ms-container">
       <div class="ivs-card">
-        <div class="ivs-switcher" role="tablist" aria-label="Choose overview trailer or full walkthrough video">
+        <div class="ivs-switcher" role="tablist" aria-label="Choose overview trailer, autonomous agent demo, or full walkthrough video">
           <button
-            v-for="film in [FILMS.trailer, FILMS.full]"
+            v-for="film in [FILMS.trailer, FILMS.autonomous, FILMS.full]"
             :key="film.id"
             type="button"
             role="tab"
@@ -376,7 +409,7 @@ defineExpose({ playFromStart })
                   d="M8.75 1.75a.75.75 0 0 0-1.5 0v6.69L4.97 6.16a.75.75 0 0 0-1.06 1.06l3.56 3.56a.75.75 0 0 0 1.06 0l3.56-3.56a.75.75 0 1 0-1.06-1.06L8.75 8.44V1.75ZM2.5 11.75a.75.75 0 0 0-1.5 0v1.5A1.75 1.75 0 0 0 2.75 15h10.5A1.75 1.75 0 0 0 15 13.25v-1.5a.75.75 0 0 0-1.5 0v1.5a.25.25 0 0 1-.25.25H2.75a.25.25 0 0 1-.25-.25v-1.5Z"
                 />
               </svg>
-              <span>{{ activeFilmId === 'trailer' ? 'Download 1:18 Trailer (MP4)' : 'Download 5:47 Walkthrough (MP4)' }}</span>
+              <span>{{ activeFilm.downloadLabel }}</span>
             </a>
           </div>
         </div>
