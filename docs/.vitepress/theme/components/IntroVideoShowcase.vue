@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 
-type FilmId = 'trailer' | 'autonomous' | 'full'
+type FilmId = 'trailer' | 'autonomous' | 'data-security' | 'full'
 
 interface FilmSpec {
   id: FilmId
@@ -80,6 +80,31 @@ const FILMS: Record<FilmId, FilmSpec> = {
     completeEventTitle: 'Frontier Studio 1:38 Autonomous Demo Completed (>=80%)',
     downloadEvent: 'frontier-video-download-autonomous-mp4',
     downloadEventTitle: 'Frontier Studio 1:38 Autonomous Demo MP4 Downloaded',
+  },
+  'data-security': {
+    id: 'data-security',
+    tabBadge: '2:02 · AGENT DEMO 2',
+    tabTitle: 'Tri-Store Data Security (2:02)',
+    tabMeta: 'Real CLI proof blocking prompt poisoning, stale ethical-wall ACLs & Exit 2 tamper',
+    kicker: 'DEMO 2 · TRI-STORE AI DATA SECURITY & ANTI-POISONING · 2:02 · 1080P HD',
+    title: 'Stop Indirect Prompt Injection & Stale Ethical-Wall ACLs Before Cutover',
+    description:
+      'Live browser capture of /studio/#data-strategy paired with real data_readiness_gate.py execution blocking 7 violations across Fabric IQ, Foundry IQ (AI Search) & Cosmos DB Hybrid (Exit 1), passing clean remediation (Exit 0), and failing closed on tampered inputs (Exit 2). Offline CI gate — validate live telemetry in Azure.',
+    poster: '/video/enterprise-ai-frontier-studio-data-security-demo-poster.png?v=1',
+    mp4: '/video/enterprise-ai-frontier-studio-data-security-demo.mp4?v=1',
+    mp4Filename: 'enterprise-ai-frontier-studio-data-security-demo.mp4',
+    downloadLabel: 'Download 2:02 Security Demo (MP4)',
+    vtt: '/video/enterprise-ai-frontier-studio-data-security-demo.vtt?v=1',
+    vttDefault: false,
+    playLabel: 'Play 2:02 Tri-Store Data Security Demo',
+    playSub: '1080p HD · Real DRG002–006 CLI Proof · Burned-In Captions · Sound On',
+    ariaLabel: 'Play 2:02 Tri-Store AI Data Security and Anti-Poisoning Demo with sound',
+    playEvent: 'frontier-video-play-data-security',
+    playEventTitle: 'Frontier Studio 2:02 Data Security Demo Played (>=3s)',
+    completeEvent: 'frontier-video-complete-data-security',
+    completeEventTitle: 'Frontier Studio 2:02 Data Security Demo Completed (>=80%)',
+    downloadEvent: 'frontier-video-download-data-security-mp4',
+    downloadEventTitle: 'Frontier Studio 2:02 Data Security Demo MP4 Downloaded',
   },
   full: {
     id: 'full',
@@ -333,6 +358,8 @@ onMounted(() => {
     activeFilmId.value = 'full'
   } else if (hash === '#autonomous-demo') {
     activeFilmId.value = 'autonomous'
+  } else if (hash === '#data-security-demo') {
+    activeFilmId.value = 'data-security'
   } else if (hash === '#trailer') {
     activeFilmId.value = 'trailer'
   }
@@ -341,6 +368,7 @@ onMounted(() => {
     hash === '#studio-film' ||
     hash === '#trailer' ||
     hash === '#autonomous-demo' ||
+    hash === '#data-security-demo' ||
     hash === '#full-walkthrough' ||
     hash === '#csa-forum-video'
   ) {
@@ -367,12 +395,13 @@ defineExpose({ playFromStart })
   <section id="studio-film" ref="sectionRef" class="ivs-section no-print">
     <div id="trailer" aria-hidden="true"></div>
     <div id="autonomous-demo" aria-hidden="true"></div>
+    <div id="data-security-demo" aria-hidden="true"></div>
     <div id="full-walkthrough" aria-hidden="true"></div>
     <div class="ms-container">
       <div class="ivs-card">
-        <div class="ivs-switcher" role="tablist" aria-label="Choose overview trailer, autonomous agent demo, or full walkthrough video">
+        <div class="ivs-switcher" role="tablist" aria-label="Choose overview trailer, autonomous agent demo, data security demo, or full walkthrough video">
           <button
-            v-for="film in [FILMS.trailer, FILMS.autonomous, FILMS.full]"
+            v-for="film in [FILMS.trailer, FILMS.autonomous, FILMS['data-security'], FILMS.full]"
             :key="film.id"
             type="button"
             role="tab"

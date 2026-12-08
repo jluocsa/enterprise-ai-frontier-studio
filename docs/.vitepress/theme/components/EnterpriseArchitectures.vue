@@ -30,6 +30,7 @@ interface ReferenceArchitecture {
   interlockingModules: string[]
   primaryCta: { label: string; href: string }
   secondaryCta: { label: string; href: string }
+  demoCta?: { label: string; href: string }
   accelerator?: { label: string; href: string }
 }
 
@@ -151,6 +152,7 @@ const architectures: ReferenceArchitecture[] = [
     interlockingModules: ['Blueprint 05 (AI Data Strategy)', 'AI Data Strategy Advisor', 'data_readiness_gate.py', 'data-grounding-freshness-gate.kql', 'D1–D12 Gates'],
     primaryCta: { label: 'Launch AI Data Strategy Advisor', href: '/studio/#data-strategy' },
     secondaryCta: { label: 'Read AI Data Strategy Blueprint', href: '/playbooks/ai-data-strategy/01-executive-thesis' },
+    demoCta: { label: 'Watch 2:02 Data Security Demo', href: '/#data-security-demo' },
     accelerator: { label: 'Multi-Turn Safety Eval Harness (sentinel-evals) ↗', href: 'https://github.com/jluocsa/sentinel-evals' },
   },
 ]
@@ -342,6 +344,9 @@ const platformProof = [
               </a>
               <a class="ms-btn ms-btn-secondary" :href="withBase(arch.secondaryCta.href)">
                 {{ arch.secondaryCta.label }} &rarr;
+              </a>
+              <a v-if="arch.demoCta" class="ms-btn ms-btn-secondary" :href="withBase(arch.demoCta.href)">
+                &#9654; {{ arch.demoCta.label }}
               </a>
               <a
                 v-if="arch.accelerator"

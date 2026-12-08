@@ -106,7 +106,9 @@ Run `pcr-lint` (`PCR000–PCR006`), `agent-release` (`ARG001–ARG007`), `bcp-sn
   <img src="./docs/public/video/readme-video-card.png" alt="Watch the 5:47 Enterprise AI Frontier Studio Architecture Walkthrough (1080p HD with Voiceover, Score & Synchronized Captions)" width="100%" />
 </a>
 
-> **▶ Watch Online with Sound:** [**Play 1:18 Overview Trailer**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#trailer) &middot; [**Play 5:47 Full Walkthrough**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#full-walkthrough) &middot; [**Download 5:47 MP4**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.mp4?v=4) &middot; [**Stream WebM**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-intro.webm?v=4)
+> **▶ Watch Online with Sound:** [**Play 1:18 Overview Trailer**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#trailer) &middot; [**Play 1:38 Autonomous Agent Demo**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#autonomous-demo) &middot; [**Play 2:02 Tri-Store Data Security Demo**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#data-security-demo) &middot; [**Play 5:47 Full Walkthrough**](https://jluocsa.github.io/enterprise-ai-frontier-studio/#full-walkthrough) &middot; [**Download 2:02 Data Security MP4**](https://jluocsa.github.io/enterprise-ai-frontier-studio/video/enterprise-ai-frontier-studio-data-security-demo.mp4?v=1)
+>
+> **Zero-Cost CLI Proofs:** Run `npm run demo:autonomous` (dual-agent tamper + PR receipts) or `npm run demo:data-security` (real `data_readiness_gate.py` Exit 1 → Exit 0 → Exit 2 tri-store proof) locally in 15 seconds.
 
 ---
 
