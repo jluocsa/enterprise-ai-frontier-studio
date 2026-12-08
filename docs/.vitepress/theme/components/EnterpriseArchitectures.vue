@@ -1,10 +1,17 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 
 type DomainFilter = 'all' | 'regulated' | 'agentic' | 'sovereign'
 
 const activeFilter = ref<DomainFilter>('all')
+
+interface ArchitectureDiagram {
+  src: string
+  filename: string
+  alt: string
+  caption: string
+}
 
 interface ReferenceArchitecture {
   id: string
@@ -18,6 +25,7 @@ interface ReferenceArchitecture {
   impactMetric: string
   impactLabel: string
   summary: string
+  diagram: ArchitectureDiagram
   architectureStack: string[]
   interlockingModules: string[]
   primaryCta: { label: string; href: string }
@@ -40,6 +48,12 @@ const architectures: ReferenceArchitecture[] = [
     impactLabel: 'PTU spike eliminated · Seasonal filing-cliff TCO saved',
     summary:
       'Enforces Posture A zero-client-cache ethical walls alongside deterministic Pos 1–6 static prefix reuse, >15 RPM prompt_cache_key sharding, out-of-band x-cost-center FinOps OTel dimensions, and steady PTU-M baselines backed by APIM Retry-After spillover to Standard PAYG.',
+    diagram: {
+      src: '/architectures/arch-01-regulated-financial-assurance.png',
+      filename: 'arch-01-regulated-financial-assurance.png',
+      alt: 'Reference Architecture 01: Multi-Engagement Ethical-Wall and Filing-Cliff Capacity Platform showing Pos 1–6 prefix ordering, out-of-band x-cost-center FinOps extraction in Azure APIM, Priority 1 PTU-M baseline, Priority 2 Standard PAYG 429 spillover, and Purview DSPM plus KQL gates.',
+      caption: 'End-to-end request path: Pos 1–6 prefix middleware → APIM SKU-aware gateway → P1 PTU-M baseline + P2 Standard PAYG 4× spillover + Out-of-Band FinOps OTel.',
+    },
     architectureStack: [
       'Pos 1–6 Prefix Taxonomy (T0 → L2 → L1 → Volatile Tail) with >15 RPM deterministic key sharding',
       'Azure APIM AI Gateway stripping unsupported GPT-5.6 PTU-M breakpoints while routing 4× bursts to Standard PAYG',
@@ -64,6 +78,12 @@ const architectures: ReferenceArchitecture[] = [
     impactLabel: 'Session isolation · Grounded citation precision SLO',
     summary:
       'Separates the stateless FastAPI/web orchestrator from ephemeral Azure Container Apps (ACA) Dynamic Sessions microVMs, streams state mutations line-by-line over unbuffered AG-UI SSE, grounds answers via Foundry IQ MCP + Content Understanding, and enforces deterministic CI acceptance contracts alongside multi-turn adversarial red-teaming.',
+    diagram: {
+      src: '/architectures/arch-02-sandboxed-agentic-platform.png',
+      filename: 'arch-02-sandboxed-agentic-platform.png',
+      alt: 'Reference Architecture 02: 3-Tier MicroVM-Sandboxed Agentic RAG and Deterministic Eval Stack showing AG-UI SSE client, Content Understanding ingestion, SDK-free Tier 1 Orchestrator, Tier 2 per-session ACA Dynamic Sessions microVMs, Tier 3 Foundry IQ MCP plus Microsoft Foundry, and ARG001–007 CI gates.',
+      caption: '3-tier isolation boundary: SDK-free orchestrator → per-session ACA Dynamic Sessions microVM → Foundry IQ MCP + privacy-safe gen_ai.* OTel & ARG001–007 CI.',
+    },
     architectureStack: [
       '3-Tier Isolation: Stateless Orchestrator + ACA Dynamic Sessions MicroVM + Foundry IQ / Content Understanding',
       'Line-by-line unbuffered AG-UI SSE proxy with gen_ai.* OpenTelemetry spans and privacy redaction',
@@ -88,6 +108,12 @@ const architectures: ReferenceArchitecture[] = [
     impactLabel: 'APIM gateway cutover · Pinned model snapshot parity',
     summary:
       'Aligns Global, Data Zone, and Regional PTU-M boundaries to sovereignty tiers, budgets a 15-minute cold-cache warm-up surge absorbed by Standard PAYG overflow, synchronizes Cosmos DB and Azure AI Search replicas per stamp, and validates readiness via quarterly chaos Game-Day drills.',
+    diagram: {
+      src: '/architectures/arch-03-sovereign-multi-region-bcp.png',
+      filename: 'arch-03-sovereign-multi-region-bcp.png',
+      alt: 'Reference Architecture 03: Sovereign Multi-Region Microsoft Foundry BCP and Cold-Cache Failover Stamp showing APIM multi-region Retry-After failover under 15 seconds from Primary PTU-M stamp to Secondary DR stamp with Standard PAYG cold-cache surge buffer, RA-GZRS ADLS and Cosmos DB geo-sync, and zero snapshot drift parity.',
+      caption: 'Stamp-level continuity: APIM <15s Retry-After failover + 15-min cold-cache PAYG surge buffer + Cosmos/AI Search geo-sync + bcp_snapshot_gate.py parity.',
+    },
     architectureStack: [
       'APIM backend-pool Retry-After circuit breakers automating <15s regional stamp failover',
       'Cold-cache cutover surge modeling ensuring secondary PAYG/PTU capacity absorbs 0%-hit warm-up traffic',
@@ -111,6 +137,12 @@ const architectures: ReferenceArchitecture[] = [
     impactLabel: 'Regulated ACL tombstoning SLA · Purview label inheritance',
     summary:
       'Routes structured analytical KPIs to Microsoft Fabric / OneLake & Fabric IQ on dedicated interactive F-SKUs, unstructured corpora to Foundry IQ / Azure AI Search with alias swaps, and operational agent state to tenant-partitioned Azure Cosmos DB DiskANN + RRF hybrid search—governed end-to-end by Purview DSPM for AI.',
+    diagram: {
+      src: '/architectures/arch-04-unified-fabric-foundry-data-plane.png',
+      filename: 'arch-04-unified-fabric-foundry-data-plane.png',
+      alt: 'Reference Architecture 04: Tri-Store Enterprise AI Data Plane spanning Microsoft Purview DSPM for AI across OneLake Shortcuts, Content Understanding hygiene, Entra ACL tombstoning, Fabric IQ structured KPIs, Azure AI Search Foundry IQ, Cosmos DB DiskANN plus RRF hybrid memory, and OneLake Gold eval flywheel.',
+      caption: 'Governed tri-store architecture: Purview DSPM & ≤5m ACL tombstoning spanning Fabric IQ (OBO), Foundry IQ (aliases), and Cosmos DiskANN + RRF.',
+    },
     architectureStack: [
       'Tri-store separation: Fabric IQ (structured BI) · AI Search (corpora) · Cosmos DiskANN + RRF (agent memory)',
       'Dedicated interactive F-SKU isolation preventing batch Lakehouse ETL from throttling live agent queries',
@@ -126,6 +158,39 @@ const architectures: ReferenceArchitecture[] = [
 const filteredArchitectures = computed(() => {
   if (activeFilter.value === 'all') return architectures
   return architectures.filter(a => a.domain === activeFilter.value)
+})
+
+const expandedArch = ref<ReferenceArchitecture | null>(null)
+
+function openDiagram(arch: ReferenceArchitecture) {
+  expandedArch.value = arch
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = 'hidden'
+  }
+}
+
+function closeDiagram() {
+  expandedArch.value = null
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
+  }
+}
+
+function onKeydown(ev: KeyboardEvent) {
+  if (ev.key === 'Escape' && expandedArch.value) {
+    closeDiagram()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
+  }
 })
 
 const platformProof = [
@@ -219,6 +284,49 @@ const platformProof = [
             </div>
 
             <p class="ea-card-desc">{{ arch.summary }}</p>
+
+            <figure class="ea-diagram-frame">
+              <div class="ea-diagram-bar">
+                <div class="ea-diagram-meta">
+                  <span class="ea-diagram-badge">HIGH-DPI REFERENCE TOPOLOGY &middot; 2400&times;1320 PNG</span>
+                  <figcaption class="ea-diagram-caption">{{ arch.diagram.caption }}</figcaption>
+                </div>
+                <div class="ea-diagram-tools">
+                  <button
+                    type="button"
+                    class="ea-diagram-btn"
+                    :aria-label="`Expand full-resolution diagram for ${arch.title}`"
+                    @click="openDiagram(arch)"
+                  >
+                    Expand Full-Res &#x2922;
+                  </button>
+                  <a
+                    class="ea-diagram-btn ea-diagram-dl"
+                    :href="withBase(arch.diagram.src)"
+                    :download="arch.diagram.filename"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Download PNG &darr;
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="ea-diagram-trigger"
+                :aria-label="`Zoom reference architecture diagram: ${arch.title}`"
+                @click="openDiagram(arch)"
+              >
+                <img
+                  :src="withBase(arch.diagram.src)"
+                  :alt="arch.diagram.alt"
+                  width="2400"
+                  height="1320"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </figure>
 
             <ul class="ea-arch-list">
               <li v-for="pt in arch.architectureStack" :key="pt">{{ pt }}</li>
@@ -349,6 +457,53 @@ const platformProof = [
         </div>
       </div>
     </section>
+
+    <!-- Full-Resolution Architecture Diagram Lightbox -->
+    <div
+      v-if="expandedArch"
+      class="ea-lightbox"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="expandedArch.title"
+      @click.self="closeDiagram"
+    >
+      <div class="ea-lightbox-panel">
+        <div class="ea-lightbox-head">
+          <div>
+            <span class="ea-lightbox-code">{{ expandedArch.code }}</span>
+            <strong class="ea-lightbox-title">{{ expandedArch.title }}</strong>
+          </div>
+          <div class="ea-lightbox-actions">
+            <a
+              class="ea-diagram-btn ea-diagram-dl"
+              :href="withBase(expandedArch.diagram.src)"
+              :download="expandedArch.diagram.filename"
+              target="_blank"
+              rel="noopener"
+            >
+              Download 2400&times;1320 PNG &darr;
+            </a>
+            <button
+              type="button"
+              class="ea-lightbox-close"
+              aria-label="Close full-resolution diagram"
+              @click="closeDiagram"
+            >
+              Close (Esc) &times;
+            </button>
+          </div>
+        </div>
+        <div class="ea-lightbox-stage">
+          <img
+            :src="withBase(expandedArch.diagram.src)"
+            :alt="expandedArch.diagram.alt"
+            width="2400"
+            height="1320"
+          />
+        </div>
+        <p class="ea-lightbox-cap">{{ expandedArch.diagram.caption }}</p>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -393,7 +548,20 @@ const platformProof = [
 .ea-impact-lbl { display: block; font-size: 0.74rem; line-height: 1.35; color: var(--vp-c-text-2); }
 .ea-failure-bar { padding: 8px 12px; margin-bottom: 12px; border-radius: 7px; border-left: 3px solid #d97706; background: rgba(180, 83, 9, 0.06); font-size: 0.82rem; line-height: 1.48; color: var(--vp-c-text-1); }
 .ea-failure-kicker { font-size: 0.69rem; font-weight: 750; letter-spacing: 0.06em; color: var(--ms-accent-amber); margin-right: 6px; }
-.ea-card-desc { margin: 0 0 12px; font-size: 0.91rem; line-height: 1.62; color: var(--vp-c-text-2); }
+.ea-card-desc { margin: 0 0 14px; font-size: 0.91rem; line-height: 1.62; color: var(--vp-c-text-2); }
+.ea-diagram-frame { margin: 0 0 16px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.28); background: #061327; box-shadow: 0 10px 28px rgba(4, 14, 30, 0.22); }
+.ea-diagram-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 14px; background: linear-gradient(90deg, #07162e 0%, #0b203f 100%); border-bottom: 1px solid rgba(148, 163, 184, 0.18); }
+.ea-diagram-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ea-diagram-badge { font-size: 0.67rem; font-weight: 800; letter-spacing: 0.08em; color: #7dd3fc; text-transform: uppercase; }
+.ea-diagram-caption { font-size: 0.78rem; line-height: 1.4; color: #cbd5e1; }
+.ea-diagram-tools { display: flex; flex-wrap: wrap; gap: 7px; flex-shrink: 0; }
+.ea-diagram-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 7px; border: 1px solid rgba(56, 189, 248, 0.36); background: rgba(15, 28, 49, 0.9); color: #e2e8f0 !important; font-family: inherit; font-size: 0.75rem; font-weight: 650; text-decoration: none !important; cursor: pointer; transition: all 0.14s ease; }
+.ea-diagram-btn:hover { border-color: #38bdf8; background: rgba(2, 132, 199, 0.28); color: #ffffff !important; }
+.ea-diagram-dl { border-color: rgba(45, 212, 191, 0.38); color: #99f6e4 !important; }
+.ea-diagram-dl:hover { border-color: #2dd4bf; background: rgba(13, 148, 136, 0.28); color: #ffffff !important; }
+.ea-diagram-trigger { display: block; width: 100%; padding: 0; border: 0; background: #061327; cursor: zoom-in; line-height: 0; }
+.ea-diagram-trigger img { display: block; width: 100%; height: auto; transition: transform 0.22s ease; }
+.ea-diagram-trigger:hover img { transform: scale(1.006); }
 .ea-arch-list { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 5px; font-size: 0.85rem; line-height: 1.5; color: var(--vp-c-text-1); }
 .ea-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 .ea-tag { font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 5px; background: var(--vp-c-bg-soft); border: 1px solid var(--ms-border-subtle); color: var(--vp-c-text-2); }
@@ -406,4 +574,15 @@ const platformProof = [
 .ea-cta-band strong { display: block; font-size: 1.05rem; margin-bottom: 5px; }
 .ea-cta-band p { margin: 0; font-size: 0.88rem; line-height: 1.56; color: var(--vp-c-text-2); }
 .ea-cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.ea-lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(3, 9, 20, 0.86); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.ea-lightbox-panel { width: min(1440px, 100%); max-height: calc(100vh - 40px); display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: #061327; border: 1px solid rgba(56, 189, 248, 0.38); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65); }
+.ea-lightbox-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 16px; background: #07162e; border-bottom: 1px solid rgba(148, 163, 184, 0.22); }
+.ea-lightbox-code { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; color: #7dd3fc; text-transform: uppercase; }
+.ea-lightbox-title { display: block; font-size: 0.98rem; font-weight: 720; color: #ffffff; }
+.ea-lightbox-actions { display: flex; align-items: center; gap: 8px; }
+.ea-lightbox-close { padding: 5px 12px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.36); background: rgba(30, 41, 59, 0.85); color: #f8fafc; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+.ea-lightbox-close:hover { border-color: #f8fafc; background: rgba(51, 65, 85, 0.95); }
+.ea-lightbox-stage { flex: 1; overflow: auto; padding: 12px; background: #040c1a; display: flex; align-items: center; justify-content: center; }
+.ea-lightbox-stage img { display: block; max-width: 100%; max-height: calc(100vh - 150px); width: auto; height: auto; border-radius: 8px; }
+.ea-lightbox-cap { margin: 0; padding: 9px 16px; font-size: 0.8rem; color: #cbd5e1; background: #07162e; border-top: 1px solid rgba(148, 163, 184, 0.18); }
 </style>

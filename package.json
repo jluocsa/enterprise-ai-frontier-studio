@@ -9,6 +9,7 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "cards:build": "node scripts/build-marketing-cards.mjs",
+    "diagrams:build": "node scripts/build-architecture-diagrams.mjs",
     "video:build": "node scripts/build-intro-video.mjs",
     "video:linkedin": "node scripts/build-linkedin-video.mjs",
     "check:sanitized": "node scripts/check-sanitized.mjs",
