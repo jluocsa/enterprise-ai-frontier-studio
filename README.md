@@ -1,12 +1,12 @@
 <div align="center">
 
 <a href="https://jluocsa.github.io/enterprise-ai-frontier-studio/">
-  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio — Microsoft Foundry Production Reference & Decision Studio" width="100%" />
+  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio — CSA Architecture Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates" width="100%" />
 </a>
 
 # Enterprise AI Frontier Studio
 
-### Production Reference Architectures, Interactive Calculators &amp; MIT CI Gates for Microsoft Foundry
+### CSA Architecture Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates
 
 [![Live Site](https://img.shields.io/badge/Live_Site-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/enterprise-ai-frontier-studio/)
 [![Decision Studio](https://img.shields.io/badge/Decision_Studio-6_Live_Simulators-0284C7?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/)

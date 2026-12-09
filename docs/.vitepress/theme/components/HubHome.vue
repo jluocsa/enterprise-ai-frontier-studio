@@ -327,18 +327,19 @@ const filteredCatalog = computed(() => {
         <div class="hh-hero-copy">
           <div class="ms-eyebrow">
             <span class="ms-eyebrow-dot"></span>
-            <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; OPEN-SOURCE PRODUCTION REFERENCE</span>
+            <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY &middot; OPEN-SOURCE</span>
           </div>
 
           <h1 class="hh-title">
             Enterprise AI Frontier Studio
-            <span class="ms-hero-accent">Production Reference &amp; Decision Studio</span>
+            <span class="ms-hero-accent">CSA Architecture Workbench for Microsoft Foundry</span>
           </h1>
 
           <p class="hh-lead">
+            <strong>ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates.</strong>
             Enterprise AI prototypes rarely fail on model quality—they stall at cutover on
             <strong>capacity spikes, gateway 429s, regional failover surges, and unguarded agent tools</strong>.
-            Use these sanitized Microsoft Foundry blueprints, zero-backend calculators, and MIT CI gates to test your architecture before shipping.
+            Use these Learn-grounded blueprints, zero-backend calculators, and offline CI gates live in customer Architecture Design Sessions.
           </p>
 
           <div class="hh-actions no-print">

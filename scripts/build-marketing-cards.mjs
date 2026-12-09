@@ -182,7 +182,7 @@ function buildOgCardHtml() {
     <div class="top-row">
       <div class="eyebrow">
         <span class="dot"></span>
-        <span>MICROSOFT FOUNDRY &amp; AZURE AI &middot; OPEN-SOURCE PRODUCTION REFERENCE</span>
+        <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY &middot; OPEN-SOURCE</span>
       </div>
       <div class="edition-pill">MIT &amp; CC BY 4.0 &middot; V2.1</div>
     </div>
@@ -190,11 +190,11 @@ function buildOgCardHtml() {
     <div class="hero">
       <h1>
         Enterprise AI Frontier Studio
-        <span class="accent">Production Reference &amp; Decision Studio</span>
+        <span class="accent" style="font-size:44px;">CSA Architecture Workbench for Microsoft Foundry</span>
       </h1>
       <p class="lead">
-        <strong>5 Full-Stack Blueprints (39 Chapters)</strong>, <strong>6 Browser-Native Engineering Calculators</strong>,
-        4 Enterprise Reference Topologies &amp; <strong>8 Executable MIT CI Kits</strong>.
+        <strong>ADS Sizing Calculators</strong>, <strong>Cross-Service Cutover Blueprints (39 Chapters)</strong>,
+        4 Enterprise Topologies &amp; <strong>8 Executable MIT CI Gates</strong>.
       </p>
       <div class="kpi-strip">
         <div class="kpi-chip"><strong>2.56×</strong> Modeled PTU Spike Avoided</div>

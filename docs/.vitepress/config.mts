@@ -10,7 +10,7 @@ const buildVerifiedStamp = formatPacificTimestamp(buildTimestamp)
 export default defineConfig({
   title: 'Enterprise AI Frontier Studio',
   description:
-    'Enterprise AI Frontier Studio: Open-source production reference architectures, 5 full-stack Microsoft Foundry blueprints (39 chapters), 6 browser-native engineering calculators, and 7 executable MIT CI gates.',
+    'Enterprise AI Frontier Studio — CSA Architecture Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates.',
   lang: 'en-US',
   base,
   cleanUrls: true,
@@ -30,10 +30,10 @@ export default defineConfig({
     ['link', { rel: 'icon', sizes: '48x48 32x32 16x16', href: `${base}favicon.ico?v=5` }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}apple-touch-icon.png?v=5` }],
     ['meta', { name: 'theme-color', content: '#08214a' }],
-    ['meta', { property: 'og:site_name', content: 'Enterprise AI Frontier Studio — Microsoft Foundry Reference & Decision Studio' }],
+    ['meta', { property: 'og:site_name', content: 'Enterprise AI Frontier Studio — CSA Architecture Workbench for Microsoft Foundry' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
-    ['meta', { property: 'og:image', content: `${siteUrl}og-card.png?v=2` }],
+    ['meta', { property: 'og:image', content: `${siteUrl}og-card.png?v=3` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     [
@@ -41,11 +41,11 @@ export default defineConfig({
       {
         property: 'og:image:alt',
         content:
-          'Enterprise AI Frontier Studio — Production Reference & Decision Studio: 5 Microsoft Foundry Blueprints, 6 Zero-Backend Calculators, 4 Enterprise Topologies & 8 MIT CI Kits',
+          'Enterprise AI Frontier Studio — CSA Architecture Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates',
       },
     ],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: `${siteUrl}og-card.png?v=2` }],
+    ['meta', { name: 'twitter:image', content: `${siteUrl}og-card.png?v=3` }],
     [
       'script',
       {
@@ -61,12 +61,12 @@ export default defineConfig({
     const canonicalUrl = `${siteUrl}${relPath}`
     const pageTitle =
       pageData.relativePath === 'index.md'
-        ? 'Enterprise AI Frontier Studio — Microsoft Foundry Reference & Decision Studio'
+        ? 'Enterprise AI Frontier Studio — CSA Architecture Workbench for Microsoft Foundry'
         : `${pageData.title} | Enterprise AI Frontier Studio`
     const pageDesc =
       pageData.description ||
       pageData.frontmatter.description ||
-      'Open-source Microsoft Foundry production reference: 4 enterprise topologies, 5 full-stack blueprints, 6 browser-native calculators, and 8 MIT CI/CD release kits.'
+      'CSA Architecture Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates.'
 
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],
