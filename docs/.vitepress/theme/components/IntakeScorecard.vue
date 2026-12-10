@@ -2,6 +2,15 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 
+// Gate 0: Agent-Shaped Fit (Checkpoint A) & Build Readiness (Checkpoint B)
+const needsMultiStepJudgment = ref(true)
+const steerableAndVerifiable = ref(true)
+const commercialValueAndControls = ref(true)
+const systemsAndDataAccessReady = ref(true)
+const smeAndDriAllocated = ref(true)
+const securityReviewStarted = ref(true)
+
+// Architectural & Cutover Exposure Boundaries (9 interactive controls)
 const retiringSoon = ref(true)
 const statelessRuntime = ref(true)
 const skuMix = ref<'ptu-hybrid' | 'ptu-only' | 'payg'>('ptu-hybrid')
@@ -12,6 +21,69 @@ const agenticRagSandbox = ref(true)
 const dataStrategyGrounding = ref(true)
 const regulatedMultiClient = ref(false)
 const copied = ref(false)
+
+const gate0 = computed(() => {
+  if (!needsMultiStepJudgment.value) {
+    return {
+      route: 'REDIRECT' as const,
+      tone: 'redirect',
+      badge: 'Gate 0: REDIRECT — Do Not Build an Autonomous Agent',
+      summary:
+        'Work that follows deterministic rules, classic prediction/optimization, or a one-pass prompt should be implemented with plain code, classic ML, an OR solver, or a single Foundry API call.',
+      blockers: [
+        'Decompose the workflow step by step and automate deterministic steps with code before introducing agent loops.',
+      ],
+    }
+  }
+
+  const fitGaps: string[] = []
+  if (!steerableAndVerifiable.value) {
+    fitGaps.push('Draft a written SOP/policy, one-sentence trigger/done definition, and structured verifiable output schema.')
+  }
+  if (!commercialValueAndControls.value) {
+    fitGaps.push('Confirm ROI-clearing volume/value, acceptable error profile, and layered compensating controls (e.g., maker-checker).')
+  }
+  if (fitGaps.length) {
+    return {
+      route: 'BACKLOG' as const,
+      tone: 'backlog',
+      badge: 'Gate 0: BACKLOG — Clarify Steerability, ROI & Controls First',
+      summary:
+        'The workload needs contextual judgment, but lacks clear SOP steerability, verifiable outputs, or commercial/control justification.',
+      blockers: fitGaps,
+    }
+  }
+
+  const readinessBlockers: string[] = []
+  if (!systemsAndDataAccessReady.value) {
+    readinessBlockers.push('Confirm source APIs, a prod-mirror test environment, and masked live-data snapshot access for mock-MCP evals.')
+  }
+  if (!smeAndDriAllocated.value) {
+    readinessBlockers.push('Assign one business DRI to settle disputed cases and commit dedicated weekly SME review hours before Week 1.')
+  }
+  if (!securityReviewStarted.value) {
+    readinessBlockers.push('Initiate security, privacy, and compliance review on Day 1 so governance runs in parallel with the build.')
+  }
+  if (readinessBlockers.length) {
+    return {
+      route: 'DELAY' as const,
+      tone: 'delay',
+      badge: 'Gate 0: DELAY — Agent-Shaped, Blocked on Readiness Prerequisites',
+      summary:
+        'Use case passes Agent-Shaped fit, but schedule risk sits in missing access, SME bandwidth, or governance kickoff. Clear these prerequisites with firm dates before committing a sprint.',
+      blockers: readinessBlockers,
+    }
+  }
+
+  return {
+    route: 'BUILD' as const,
+    tone: 'build',
+    badge: 'Gate 0: BUILD — Agent-Shaped & Ready for Scoped Sprint',
+    summary:
+      'Clears both Agent-Shaped fit and Build Readiness checkpoints. Proceed into the scoped Microsoft Foundry delivery motion below.',
+    blockers: [] as string[],
+  }
+})
 
 const score = computed(() => {
   let pts = 0
@@ -131,12 +203,23 @@ const branches = computed(() => {
 async function copyScopeSummary() {
   const lines = [
     `### Enterprise Azure AI Readiness — 30-Minute Discovery Summary`,
-    `- **Recommended Delivery Motion:** ${tier.value.level}`,
-    `- **Assessment:** ${tier.value.summary}`,
-    `- **Activated Hub Tracks:** ${recommendedTracks.value.map(t => `${t.code} (${t.title})`).join('; ') || 'Core Operating Model'}`,
-    `- **Required Engineering Guardrails:**`,
-    ...branches.value.map(b => `  - ${b}`),
+    `- **Gate 0 Route:** ${gate0.value.route} (${gate0.value.badge})`,
+    `- **Gate 0 Assessment:** ${gate0.value.summary}`,
   ]
+  if (gate0.value.blockers.length) {
+    lines.push(`- **Gate 0 Action Items / Blockers:**`)
+    lines.push(...gate0.value.blockers.map(b => `  - ${b}`))
+  }
+  if (gate0.value.route === 'BUILD' || gate0.value.route === 'DELAY') {
+    lines.push(
+      `- **${gate0.value.route === 'DELAY' ? 'Target Delivery Motion (Post-Unblock)' : 'Recommended Delivery Motion'}:** ${tier.value.level}`,
+      `- **Exposure Score:** ${score.value} / 17`,
+      `- **Assessment:** ${tier.value.summary}`,
+      `- **Activated Hub Tracks:** ${recommendedTracks.value.map(t => `${t.code} (${t.title})`).join('; ') || 'Core Operating Model'}`,
+      `- **Required Engineering Guardrails:**`,
+      ...branches.value.map(b => `  - ${b}`),
+    )
+  }
   try {
     await navigator.clipboard.writeText(lines.join('\n'))
     copied.value = true
@@ -152,11 +235,82 @@ async function copyScopeSummary() {
     <div class="isc-head">
       <div>
         <span class="isc-kicker">INTERACTIVE DISCOVERY WORKBENCH &middot; 30-MINUTE TRIAGE</span>
-        <strong class="isc-title">Multi-Playbook Intake Qualification &amp; Scope Recommender</strong>
+        <strong class="isc-title">Gate 0 Fit &amp; Readiness Pre-Check + Multi-Playbook Scope Recommender</strong>
       </div>
       <button type="button" class="isc-copy-btn" @click="copyScopeSummary">
         {{ copied ? '✓ Copied Scope Summary' : 'Copy Scope Markdown' }}
       </button>
+    </div>
+
+    <div class="isc-section-head">
+      <span class="isc-section-pill">GATE 0</span>
+      <strong>Step 1: Agent-Shaped Fit &amp; Build-Readiness Pre-Check</strong>
+    </div>
+
+    <div class="isc-grid">
+      <label class="isc-toggle">
+        <input v-model="needsMultiStepJudgment" type="checkbox" />
+        <div>
+          <strong>A1. Multi-Step Reasoning &amp; Judgment Needed</strong>
+          <span>Cannot be solved better by deterministic code, classic ML, OR solver, or a single API call</span>
+        </div>
+      </label>
+
+      <label class="isc-toggle">
+        <input v-model="steerableAndVerifiable" type="checkbox" />
+        <div>
+          <strong>A2. Written SOP &amp; Structured Verifiable Output</strong>
+          <span>Clear policy/template to steer behavior plus checkable output and 1-sentence done criteria</span>
+        </div>
+      </label>
+
+      <label class="isc-toggle">
+        <input v-model="commercialValueAndControls" type="checkbox" />
+        <div>
+          <strong>A3. Commercial ROI &amp; Compensating Controls</strong>
+          <span>Measurable value/volume, tolerable error profile, maker-checker controls &amp; 12-month durability</span>
+        </div>
+      </label>
+
+      <label class="isc-toggle">
+        <input v-model="systemsAndDataAccessReady" type="checkbox" />
+        <div>
+          <strong>B1. Source APIs, Prod-Mirror Env &amp; Live Snapshot Access</strong>
+          <span>Target systems, network paths, test mirror, and masked production snapshot path confirmed</span>
+        </div>
+      </label>
+
+      <label class="isc-toggle">
+        <input v-model="smeAndDriAllocated" type="checkbox" />
+        <div>
+          <strong>B2. Single Business DRI &amp; Dedicated SME Review Hours</strong>
+          <span>Named decision owner to settle edge cases plus weekly SME bandwidth committed</span>
+        </div>
+      </label>
+
+      <label class="isc-toggle">
+        <input v-model="securityReviewStarted" type="checkbox" />
+        <div>
+          <strong>B3. Security &amp; Compliance Review Started Day 1</strong>
+          <span>Risk, privacy, and Purview/RBAC approval path running in parallel rather than pre-cutover</span>
+        </div>
+      </label>
+    </div>
+
+    <div :class="['isc-gate0', `gate0-${gate0.tone}`]" role="status">
+      <div class="isc-verdict-top">
+        <span class="isc-verdict-badge">{{ gate0.badge }}</span>
+        <span class="isc-route-pill">{{ gate0.route }}</span>
+      </div>
+      <p class="isc-verdict-summary">{{ gate0.summary }}</p>
+      <ul v-if="gate0.blockers.length" class="isc-branch-list">
+        <li v-for="b in gate0.blockers" :key="b">{{ b }}</li>
+      </ul>
+    </div>
+
+    <div class="isc-section-head">
+      <span class="isc-section-pill">STEP 2</span>
+      <strong>Architectural &amp; Cutover Exposure Boundaries (9 Controls)</strong>
     </div>
 
     <div class="isc-grid">
@@ -236,7 +390,9 @@ async function copyScopeSummary() {
 
     <div :class="['isc-verdict', `tone-${tier.tone}`]">
       <div class="isc-verdict-top">
-        <span class="isc-verdict-badge">{{ tier.level }}</span>
+        <span class="isc-verdict-badge">
+          {{ gate0.route === 'BUILD' ? tier.level : `${tier.level} (Gated by Gate 0: ${gate0.route})` }}
+        </span>
         <span class="isc-score-pill">Exposure Score: {{ score }} / 17</span>
       </div>
       <p class="isc-verdict-summary">{{ tier.summary }}</p>
@@ -290,6 +446,23 @@ async function copyScopeSummary() {
 .isc-title {
   font-size: 0.98rem;
   color: var(--vp-c-text-1);
+}
+.isc-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 10px;
+  font-size: 0.84rem;
+  color: var(--vp-c-text-1);
+}
+.isc-section-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
 }
 .isc-copy-btn {
   padding: 5px 12px;
@@ -370,6 +543,44 @@ async function copyScopeSummary() {
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
   font-size: 0.8rem;
+}
+.isc-gate0 {
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--ms-border-subtle);
+  border-left: 4px solid #0f766e;
+  background: var(--ms-surface-card);
+}
+.isc-gate0.gate0-delay {
+  border-left-color: #d97706;
+}
+.isc-gate0.gate0-redirect {
+  border-left-color: #dc2626;
+}
+.isc-gate0.gate0-backlog {
+  border-left-color: #64748b;
+}
+.isc-route-pill {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+}
+.isc-gate0.gate0-delay .isc-route-pill {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+}
+.isc-gate0.gate0-redirect .isc-route-pill {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+}
+.isc-gate0.gate0-backlog .isc-route-pill {
+  background: rgba(100, 116, 139, 0.14);
+  color: #475569;
 }
 .isc-verdict {
   padding: 15px 18px;

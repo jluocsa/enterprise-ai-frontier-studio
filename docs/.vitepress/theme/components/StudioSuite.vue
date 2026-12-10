@@ -59,7 +59,7 @@ const tabs: { id: TabId; badge: string; title: string; subtitle: string; playboo
     id: 'triage',
     badge: 'TOOL 06 · OPERATING MODEL',
     title: '30-Min Intake & Scope Builder',
-    subtitle: 'Score 9 architectural boundaries and generate a copy-ready 1-session ADS or 3-week engagement scope.',
+    subtitle: 'Run Gate 0 (Build/Delay/Redirect/Backlog) + 9 boundaries to export a 1-session ADS or 3-week scope.',
     playbookHref: '/operating-model/delivery-scoping',
     playbookLabel: 'Read 3-Week Delivery Blueprint →',
   },

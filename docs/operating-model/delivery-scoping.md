@@ -7,15 +7,26 @@ description: Turnkey intake qualification scorecard and 3-week structured delive
 
 <PageBrief
   stepLabel="PROACTIVE DELIVERY · 03"
-  readTime="4 min read"
-  problem="Proactive readiness work stalls without a fast qualification filter and a bounded week-by-week delivery plan."
-  takeaway="Qualify exposure in 30 minutes using 7 core boundary dimensions (9 interactive toggles), then execute a structured 3-week engagement with concrete exit artifacts."
-  csaUse="Run the interactive scorecard below during a 30-minute discovery session, toggle the workload traits, and copy the scope summary."
+  readTime="5 min read"
+  problem="Proactive readiness work stalls when teams build agents for deterministic workflows, kick off without data/SME readiness, or lack a bounded week-by-week delivery plan."
+  takeaway="Run Gate 0 first (Agent-Shaped? × Ready to Build? → Build / Delay / Redirect / Backlog), then qualify technical exposure across 9 boundaries and execute a structured 3-week engagement with shadow-mode handover."
+  csaUse="Run the interactive Gate 0 and exposure scorecard below during a 30-minute discovery session, toggle the workload traits, and copy the scope summary."
 />
 
 A core goal of Solution Industrialization is making architecture patterns **immediately scopable as repeatable proactive delivery engagements**. Use the interactive multi-track triage tool below (also available in the [Interactive Decision Studio](/studio/#triage)) and the 3-week blueprint to scope a **Microsoft Foundry Production Readiness Engagement** across [Playbook 01 (Caching & PTU)](/playbooks/prompt-caching/start/01-executive-thesis), [Playbook 02 (APIM AI Gateway)](/playbooks/apim-gateway/01-executive-thesis), [Playbook 03 (Multi-Region BCP)](/playbooks/multi-region-bcp/01-executive-thesis), [Playbook 04 (Agentic Harness & Evals)](/playbooks/agentic-rag-evals/01-executive-thesis), and [Playbook 05 (AI Data Strategy & Fabric–Foundry Governance)](/playbooks/ai-data-strategy/01-executive-thesis).
 
-## 1. Intake Qualification Scorecard
+## 1. Gate 0: Agent Fit &amp; Build-Readiness Pre-Check {#gate-0-triage}
+
+<span class="ev-badge ev-arch">[Arch]</span> Before committing a 3-week engineering sprint, screen every candidate through two sequential checkpoints so schedule risk surfaces on Day 0 rather than the week before go-live:
+
+| Checkpoint | Screening Questions | Failure Route if Unmet |
+| :--- | :--- | :--- |
+| **Checkpoint A · Is It Agent-Shaped?** | **Rule out simpler solutions first:** If plain deterministic code, classic ML prediction, an OR solver, or a single LLM API call handles the job, do not build an autonomous agent.<br>**Technical shape:** Spans multiple steps/systems with contextual judgment, has a written SOP/policy to steer it, produces structured verifiable output, and has one-sentence trigger/input/done definitions.<br>**Commercial shape:** Measurable business value, ROI-clearing volume/frequency, tolerable error mode with layered compensating controls (e.g., maker-checker), and 12-month durability. | **`REDIRECT`** (deterministic/single-call task — build plain code, ML, or single API call)<br>**`BACKLOG`** (unclear SOP, weak ROI, or missing compensating controls) |
+| **Checkpoint B · Is It Ready to Build?** | **Systems &amp; environments:** Source APIs named, credentials/network paths confirmed, and prod-mirror test environment available.<br>**Process &amp; data:** Current SOPs + edge cases captured; read access to masked live production data (ideally snapshottable for mock-MCP evals).<br>**People &amp; governance:** Single business DRI, dedicated weekly SME review hours, executive sponsor, and security/compliance review kicked off Day 1. | **`DELAY`** (agent-shaped, but blocked on concrete prerequisites — record firm clearance dates before assigning a build team) |
+
+Only candidates clearing **both** Checkpoint A and Checkpoint B route to **`BUILD`** and enter the 30-minute technical exposure qualification below.
+
+## 2. Interactive Intake Qualification Scorecard
 
 <IntakeScorecard />
 
@@ -31,7 +42,7 @@ Capture **orders of magnitude and architectural boundaries** during a 30-minute 
 | **6. Ethical Walls, Chargeback & Seasonal Cliffs** | Does the platform isolate concurrent client engagements/matters, bill tokens to `cost_center` codes, or face `3×–6×` filing/audit-close traffic surges? | Activates the [Regulated Multi-Engagement & Compliance Profile](/playbooks/prompt-caching/profiles/regulated-multi-engagement): `Posture A` zero-client-cache mode, out-of-band OTel chargeback, seasonal PTU + PAYG spillover math, and `C-WP1–C-WP4` workpaper parity gates. |
 | **7. AI Data Plane: Fabric IQ, Purview DSPM & Cosmos Hybrid** | Does the workload combine structured Fabric/OneLake BI semantics, Purview sensitivity-label & ACL revocation SLAs, or high-churn Cosmos DB `DiskANN`+`RRF` hybrid retrieval? | Activates [Playbook 05 · AI Data Strategy & Governance](/playbooks/ai-data-strategy/01-executive-thesis): dedicated interactive F-SKU isolation, event-driven `<=15m`/`<=5m` ACL tombstoning, tenant-partitioned Cosmos hybrid search, and `D1–D12` / `data_readiness_gate.py`. |
 
-## 2. Phased 3-Week Delivery Blueprint
+## 3. Phased 3-Week Delivery Blueprint
 
 <div class="arch-diagram">
   <svg viewBox="0 0 760 144" role="img" aria-labelledby="del-bp-title del-bp-desc" font-family="Segoe UI, Inter, -apple-system, sans-serif">
@@ -75,11 +86,15 @@ Capture **orders of magnitude and architectural boundaries** during a 30-minute 
 | **Week 2: Prefix Refactoring, Sharding & Gateway Wiring** | • Refactor context assembly middleware to strict `Pos 1–6` (`T0 → L2 → L1 → Volatile Tail`) order.<br>• Add deterministic `prompt_cache_key` with `>15 RPM` sharding and SKU-aware breakpoints (`Standard` / `GPT-6+ PTU-M`).<br>• Configure APIM `429 Retry-After` circuit-breaker spillover from PTU-M to Standard PAYG. | **2. Refactored Context Middleware & SKU-Aware APIM Policy** validated in non-prod. |
 | **Week 3: 7-Layer Gate Verification & PTU Right-Sizing** | • Execute 2-pass DeepEval quality + cache parity suite (`cached_tokens >= 1024`, share `>=60%`, `R/W >= 10:1`).<br>• Run peak concurrency load test (`>15 RPM/family`) verifying zero HTTP `429`s below `60–70%` PTU saturation.<br>• Deploy App Insights KQL workbook and finalize right-sized PTU reservation model. | **3. Signed `C1–C15` Migration Readiness Record + Right-Sized PTU Capacity Model**. |
 
-## 3. Workstream Ownership Boundaries
+## 4. Workstream Ownership Boundaries
 
 | Workstream | Scope During the 3-Week Engagement |
 | :--- | :--- |
-| **1. Architecture & Sizing** | Intake scorecard qualification, `Pos 1–6` prefix workshop, APIM spillover design review, and two-regime PTU sizing verification. |
-| **2. Application & Evaluation** | Context middleware refactoring, canonical `tools[]` JSON serialization, and the 50–200 case golden evaluation dataset. |
+| **1. Architecture & Sizing** | Gate 0 triage, intake scorecard qualification, `Pos 1–6` prefix workshop, APIM spillover design review, and two-regime PTU sizing verification. |
+| **2. Application & Evaluation** | Context middleware refactoring, canonical `tools[]` JSON serialization, and the locked 50–200 case golden evaluation dataset (including `held_out` release split). |
 | **3. Gateway & Observability** | APIM backend pool failover policy, OpenTelemetry `gen_ai.*` span attributes, DCR PII masking, and KQL alert rules. |
 | **4. Capacity & Cost Governance** | Review of `DeployPeakNormTPM` vs. `ShardAvgNormTPM` telemetry and approval of Global / Data Zone PTU allocation + Standard spillover budget. |
+
+::: tip Post-Week-3 Handover: Shadow Mode &amp; Day-2 Sustainment
+Before flipping write entitlements live after Week 3, run the deployed stack in [Production Shadow Mode](/playbooks/agentic-rag-evals/05-otel-tracing-release-gates#production-shadow-mode) against live reads and assign permanent Tech Lead + SME Lead co-owners, HITL review-tapering criteria, a meeting-free rollback trigger, and Agent &harr; SOP sync ([Day-2 Sustain](/playbooks/agentic-rag-evals/05-otel-tracing-release-gates#day2-sustain)).
+:::
