@@ -76,7 +76,7 @@ This hub provides the **Solution Industrialization mechanism** that converts bes
 
 ### Stage-by-Stage Operating Rules
 
-1. **Production Workload Validation:** A candidate pattern is eligible only after its math, wire payloads, and operational gates have been exercised against a real enterprise architecture (never drafted purely by paraphrasing documentation).
+1. **Production Workload Validation &amp; Use-Case-1 Platform Co-Design:** A candidate pattern is eligible only after its math, wire payloads, and operational gates have been exercised against a real enterprise architecture (never drafted purely by paraphrasing documentation). Co-design the shared agent runtime, APIM AI Gateway, and MCP servers *alongside Use Case #1*—not in the abstract—then carry that single enterprise/BU platform forward so Use Cases #2..N reuse it instead of rebuilding infrastructure <span class="ev-badge ev-arch">[Arch]</span>.
 2. **Automated Sanitization Gate (`npm run check:sanitized`):** Strips all customer identifiers, application names, stakeholder names, engagement dates, internal organization/sales acronyms, and tenant/subscription GUIDs across Markdown, HTML, KQL, and rendered artifacts.
 3. **Architecture Review (ARB):** Verifies every product statement against published Microsoft Learn documentation (<span class="ev-badge ev-m">[M]</span>) and separates product facts from recommended patterns (<span class="ev-badge ev-arch">[Arch]</span>) and proposed release SLOs (<span class="ev-badge ev-agree">[Agree]</span>).
 4. **Tri-Path IP & Channel Disposition:**

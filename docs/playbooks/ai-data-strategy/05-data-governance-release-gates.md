@@ -38,7 +38,7 @@ description: 12-point enterprise AI Data Strategy readiness standard (D1–D12) 
 | **`D9`** | **Layout-Aware Ingestion Fidelity:** Binary documents parsed via Azure AI Content Understanding into bounded chunks (`128–2,048` tokens default) with deterministic `chunk_sha256` IDs. | `data_readiness_gate.py` (`DRG006`) | <span class="ev-badge ev-m">[M]</span> <span class="ev-badge ev-arch">[Arch]</span> |
 | **`D10`** | **Corpus Anti-Poisoning & Injection Hygiene:** Automated pre-index scanner rejects indirect prompt-injection override markers and excessive duplicate/empty chunk ratios (`<=5%`). | `data_readiness_gate.py` (`DRG006`) | <span class="ev-badge ev-arch">[Arch]</span> |
 | **`D11`** | **Pos 6 Cache-Safe Ordering & Regional Freshness Parity:** Retrieved chunks injected strictly at Pos 6 (preserving Playbook 01 prefix reuse); dual-region Search/Cosmos lag stays `<1%`. | `DRG005`, `DRG007` + `pcr_lint.py` (`PCR004`) | <span class="ev-badge ev-arch">[Arch]</span> |
-| **`D12`** | **OTel-to-Fabric Eval Flywheel & Automated PR Gate:** Anonymized retrieval/grounding failures feed OneLake Gold eval fixtures; `data_readiness_gate.py` runs in CI and exits `0` before promotion. | CI workflow + `DRG007` + KQL workbook | <span class="ev-badge ev-agree">[Agree]</span> |
+| **`D12`** | **OTel-to-Fabric Eval Flywheel & Automated PR Gate:** Anonymized retrieval/grounding failures feed versioned OneLake Gold eval fixtures (following [Playbook 04 golden-corpus hygiene &amp; held-out split rules](/playbooks/agentic-rag-evals/04-deterministic-eval-contracts#golden-corpus-hygiene)); `data_readiness_gate.py` runs in CI and exits `0` before promotion. | CI workflow + `DRG007` + KQL workbook | <span class="ev-badge ev-agree">[Agree]</span> |
 
 ---
 

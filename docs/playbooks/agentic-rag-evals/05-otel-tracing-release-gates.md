@@ -7,7 +7,7 @@ description: End-to-end OpenTelemetry span correlation across Orchestrator, APIM
 
 <PlaybookMeta
   track="04 · Sandboxed Agentic Harness, Foundry IQ RAG & 7-Layer Evals"
-  verified="2026-11-19 22:12 PST"
+  verified="2026-12-10 14:50 PST"
   status="Live v2.1"
   printable
 />
@@ -51,3 +51,30 @@ Keep `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=false` in production so
 | **`A10`** | Calibrated Quality | Foundry Evals (`Groundedness`, `Relevance`, `TaskAdherence`) show `≤2%` delta against baseline snapshot across 50–200 golden cases <span class="ev-badge ev-m">[M]</span>. | Pre-cutover report |
 | **`A11`** | Indirect Injection | Multi-turn safety & indirect prompt-injection suite confirms untrusted document content cannot invoke unapproved tools or exfiltrate workspace files <span class="ev-badge ev-m">[M]</span>. | `0` critical findings |
 | **`A12`** | Metadata-Only OTel | W3C `traceparent` correlates all tiers in App Insights with `CAPTURE_MESSAGE_CONTENT=false` and DCR PII redaction active <span class="ev-badge ev-m">[M]</span>. | Verified in Log Analytics |
+
+---
+
+## 3. Production Shadow Mode: Proving Live Parity Before Cutover {#production-shadow-mode}
+
+<span class="ev-badge ev-arch">[Arch]</span> <span class="ev-badge ev-agree">[Agree]</span> Offline golden evals (`A8–A10`) prove contract compliance and regression safety, but they rarely surface every upstream integration quirk, real-world latency tail, or unexpected document format. Bridge CI and live cutover by running the deployed production stack in **production shadow mode** as early as possible:
+
+| Shadow-Mode Control | Implementation Pattern on Microsoft Foundry | Operational Proof Produced |
+| :--- | :--- | :--- |
+| **Read-Only Execution Boundary** | Deploy the real ACA Session Pool, Foundry IQ MCP, and APIM gateway against live production reads while disabling all write-back tools via least-privilege Entra scopes and `forbidden_tools` in [`agent_release_gate.py`](/papers/engineering-kits#agent-gate). | Zero customer or system-of-record blast radius while exercising real network paths, credentials, and latency. |
+| **Dual-Rubric SME Parity Grading** | Run the agent on live cases alongside the incumbent human process; SMEs score *both* the agent and the baseline process on the exact acceptance rubric locked in [Ch 04](./04-deterministic-eval-contracts#bounded-hillclimbing). | Quantifies real-world quality delta, critical-error rate, and true cost/latency per case (`gen_ai.*` OTel). |
+| **Live-to-Golden Snapshot Loop** | Snapshot every shadow-mode failure (after Purview masking) into the next versioned golden corpus and continue bounded hillclimbing until the locked go-live bar is met. | Eliminates rework between offline snapshots and live traffic while expanding regression coverage automatically. |
+
+---
+
+## 4. Day-2 Controlled Rollout &amp; Sustainment Handover {#day2-sustain}
+
+<span class="ev-badge ev-arch">[Arch]</span> <span class="ev-badge ev-agree">[Agree]</span> Passing `A1–A12` and shadow mode earns go-live sign-off—but production durability depends on Day-2 operational ownership. Before flipping traffic from shadow mode to live execution, lock five sustainment controls:
+
+| Sustainment Control | Required Operating Standard | Failure Mode Prevented |
+| :--- | :--- | :--- |
+| **1. Single Go/No-Go Owner &amp; Named Co-Owners** | Designate **one** decision owner for the go/no-go gate and name permanent **Tech Lead + SME Lead** co-owners before launch (responsible for runbooks, eval suite, prompts, and rollback). | Prevents stalled committee sign-offs and orphaned agents after the build team rolls off. |
+| **2. Phased Rollout &amp; HITL Tapering** | Launch first on the case types where shadow-mode parity was strongest. Start regulated workflows with 100% (or high-sample) human review and pre-agree the exact statistical evidence required to taper sampling down. | Builds stakeholder trust incrementally while bounding early operational risk. |
+| **3. Meeting-Free Rollback Trigger** | Define explicit, objective rollback thresholds (e.g., critical-error spike, APIM spillover/latency breach, or ACL/privacy alert) actionable immediately by the on-call engineer *without* scheduling a review meeting; include in-flight case cutover rules. | Eliminates slow incident response when live quality or policy behavior degrades. |
+| **4. Normalized Human Override &amp; Sampled QA** | Train operators on what the agent does/doesn't handle, how to escalate, and that **overriding the agent is expected feedback**—not a defect. Feed sampled QA misses back into the locked golden dataset. | Keeps users engaged and turns everyday operator corrections into durable regression tests. |
+| **5. Bidirectional Agent &harr; SOP Sync &amp; Routine Model Upgrades** | Ship SOP/policy updates and agent prompt/skill updates together so the agent never blends old and new rules; push edge-case rulings resolved by SMEs during tuning *back* into the human SOP. With a maintained golden suite + CI gates (`A8–A10`, `C10–C14`), future Foundry model-retirement waves become routine staged releases rather than bespoke migration projects. | Prevents silent SOP/prompt divergence and amortizes eval investment across every model generation. |
+

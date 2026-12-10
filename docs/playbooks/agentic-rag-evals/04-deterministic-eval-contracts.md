@@ -7,7 +7,7 @@ description: Structuring non-flaky CI/CD evaluation pipelines for tool-using and
 
 <PlaybookMeta
   track="04 · Sandboxed Agentic Harness, Foundry IQ RAG & 7-Layer Evals"
-  verified="2026-11-19 22:12 PST"
+  verified="2026-12-10 14:50 PST"
   status="Live v2.1"
   studioHref="/studio/#agent-eval"
   studioLabel="Eval Contract Builder →"
@@ -110,3 +110,42 @@ All supplied ACL/privacy flags must be booleans even when enforcement is disable
 - **Strict contract keys &amp; Studio parity:** Unknown top-level contract fields (outside documented fields plus `contract_version`, `track`, `metadata`) and overlapping `required_tools`/`forbidden_tools` exit `2`. The [Studio contract builder](/studio/#agent-eval) mirrors threshold validation offline.
 
 </details>
+
+---
+
+## 3. Golden Corpus Hygiene & Mock-MCP Snapshot Replay {#golden-corpus-hygiene}
+
+<span class="ev-badge ev-arch">[Arch]</span> <span class="ev-badge ev-agree">[Agree]</span> A CI gate is only as trustworthy as the golden corpus behind it. Relying on purely synthetic prompts beyond a Day-0 prototype—or tuning prompts directly on the only test set you have—creates false confidence that collapses on first contact with production data.
+
+### Prefer Masked Production Snapshots Behind Mock MCP Servers
+
+Where read access is available, build the golden corpus from **masked snapshots of live production systems** served through **mock MCP servers** whose schemas and error payloads mirror production endpoints (for example, replaying captured Foundry IQ `knowledge_base_retrieve` responses and system-of-record snapshots). This preserves real-world messiness while keeping SME bandwidth focused on reviewing outputs and documenting rationales rather than hand-authoring synthetic fixtures.
+
+| Golden Corpus Rule | Operational Standard | Failure Mode Prevented |
+| :--- | :--- | :--- |
+| **1. Freeze Messy Real Inputs** | Capture inputs exactly as the agent receives them (raw tables, incomplete fields, OCR artifacts)—no manual pre-cleaning or cherry-picking. | Prevents lab-only evals that break on real enterprise documents. |
+| **2. Match Production Proportions** | Balance common paths, policy edge cases, and known hard variants in roughly the ratio seen in live traffic. | Prevents over-indexing on trivial happy paths or skewing aggregate pass rates. |
+| **3. Store SME Rationale, Not Just Pass/Fail** | Every labeled case records *why* the expected output is right and which policy/SOP clause governs it. | Turns failures into actionable prompt, skill, or tool fixes rather than opaque score drops. |
+| **4. Version &amp; Lock Before Tuning** | Hillclimb against a frozen corpus version (`v1`, `v2`); add new edge cases to the next version and account separately for corrected ground truth. | Ensures score changes reflect agent improvements rather than silent test-set edits. |
+| **5. Maintain a Held-Out Release Split** | Keep a dedicated `held_out` split untouched during iterative tuning and evaluate it only on release candidates. | Catches prompt/skill overfitting before production promotion. |
+| **6. Pre-Agree Sensitive Data Handling** | Establish Purview masking, redaction, and retention controls *before* exporting any production snapshot ([Playbook 05](/playbooks/ai-data-strategy/03-purview-dspm-acl-ethical-walls)). | Blocks accidental PII/client-data leakage into CI repositories or eval storage. |
+
+---
+
+## 4. Pre-Locked Acceptance Bars, Risk-Tiered Errors &amp; Bounded Hillclimbing {#bounded-hillclimbing}
+
+<span class="ev-badge ev-arch">[Arch]</span> <span class="ev-badge ev-agree">[Agree]</span> Two non-infrastructure issues stall most enterprise agent go-lives: a **moving acceptance bar** debated after results arrive, and **whack-a-mole prompt patching** that bloats static prefixes and overfits individual test cases.
+
+### Lock the Acceptance Contract Before Production Testing
+
+1. **Draft at Design Time:** Agree accuracy targets, critical-error classes, HITL checkpoints, read/write entitlements, and business KPI baselines with Risk, Compliance, and the business DRI *before* building.
+2. **Calibrate Once, Then Freeze:** Adjust initial numeric thresholds once after the first real-data baseline run, then **lock the bar before production shadow testing** so go-live becomes a mechanical go/no-go decision (post-launch improvements can continue above the bar).
+3. **Weight Graders by Error Cost &amp; Risk Tier:** Explicitly list **critical errors** the agent must never make (or must always catch), separate read-only tools from **HITL-gated irreversible write actions**, and weight regulated false negatives (missed errors) higher than false alarms.
+
+### Four-Step Bounded Hillclimbing Loop (Cache-Safe)
+
+1. **Run Multi-Trial Baselines:** Execute the locked corpus (multiple trials per case for non-deterministic paths) on a bounded token/cost budget—use a small smoke subset for inner-loop edits and reserve full runs for release candidates.
+2. **Inspect Full Transcripts, Not Just Final Answers:** Review tool calls, retrieved citations, and intermediate reasoning traces (`agent.node_name`, `agent.skill_id`, `mcp.tool_name`) with SMEs.
+3. **Cluster Failure Modes Before Patching:** Group failing runs by systemic root cause (e.g., premature stop before verification, wrong tool choice, missing SOP boundary) and fix the highest-frequency cluster first. Avoid single-case prompt patches that bloat `Pos 1–3` static prefixes and erode [Playbook 01](/playbooks/prompt-caching/design/07-prefix-taxonomy) KV-cache economics.
+4. **Fix Stale Ground Truth &amp; Re-Run Full Regression:** When the agent correctly applies updated policy against an outdated human label, fix the ground truth and version the corpus; ship every iteration as a versioned release verified against both the locked dev suite and the untouched `held_out` split.
+

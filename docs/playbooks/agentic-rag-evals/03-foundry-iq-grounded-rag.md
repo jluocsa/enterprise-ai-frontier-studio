@@ -7,7 +7,7 @@ description: Integrating Azure AI Search agentic retrieval (Foundry IQ MCP) with
 
 <PlaybookMeta
   track="04 · Sandboxed Agentic Harness, Foundry IQ RAG & 7-Layer Evals"
-  verified="2026-12-05 12:00 PST"
+  verified="2026-12-10 14:50 PST"
   status="Live v2.1"
 />
 
@@ -46,6 +46,7 @@ mcp_servers = {
 | **Prompt Placement ([Playbook 01](/playbooks/prompt-caching/design/07-prefix-taxonomy))** | Prepending `rag_chunks` into `Pos 1` `developer`/`system` instructions on every turn (`0%` `T0` cache hit). | Keep `Pos 1–3` (`T0` instructions + sorted `tools[]` including `knowledge_base_retrieve`) byte-identical; append retrieved passages in **Position 6** (or tool-output tail) <span class="ev-badge ev-arch">[Arch]</span>. |
 | **Document-Level Access Control** | Indexing firm-wide and client-confidential PDFs in one flat index without security filters. | Populate `acl_group_ids` (`Collection(Edm.String)`, `filterable=true`, `retrievable=false`) at index time and enforce mandatory OData `any` lambda trimming (`acl_group_ids/any(g: search.in(g, '<caller_groups>', ','))`) on every retrieval call <span class="ev-badge ev-m">[M]</span>. |
 | **Citation Verifiability** | Allowing the agent to synthesize prose citations without chunk IDs or source URIs. | Require structured `[doc_id#page_or_section]` inline citations mapped to returned `knowledge_base_retrieve` reference objects; verify in CI via [`agent_release_gate.py`](/papers/engineering-kits#agent-gate). |
+| **Task-Shaped MCP Tool Design** | Mirroring dozens of raw backend REST API endpoints 1:1 into MCP tool schemas (bloats `Pos 2–3` `tools[]` tokens, degrades tool selection, and increases KV-cache write cost). | Group MCP servers by source system and expose compact, **task-oriented tools** matching the agent's workflow steps with canonical sorted JSON schemas (`PCR003`) <span class="ev-badge ev-arch">[Arch]</span>. |
 | **Least-Privilege RBAC** | Passing Azure AI Search admin keys (`AZURE_SEARCH_KEY`) into runtime session containers. | Restrict admin keys strictly to offline index-provisioning scripts; grant runtime Managed Identities `Search Index Data Reader` at the **Search service scope** (a single-knowledge-base assignment authorizes direct `retrieve` calls, but does **not** authorize the MCP endpoint) <span class="ev-badge ev-m">[M]</span>. |
 
 ::: tip Extending Upstream to Fabric IQ, Purview DSPM & Cosmos DB Hybrid
