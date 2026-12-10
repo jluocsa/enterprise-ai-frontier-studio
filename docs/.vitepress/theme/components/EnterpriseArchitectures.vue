@@ -82,13 +82,13 @@ const architectures: ReferenceArchitecture[] = [
     diagram: {
       src: '/architectures/arch-02-sandboxed-agentic-platform.png',
       filename: 'arch-02-sandboxed-agentic-platform.png',
-      alt: 'Reference Architecture 02: 3-Tier MicroVM-Sandboxed Agentic RAG and Deterministic Eval Stack showing AG-UI SSE client, Content Understanding ingestion, SDK-free Tier 1 Orchestrator, Tier 2 per-session ACA Dynamic Sessions microVMs, Tier 3 Foundry IQ MCP plus Microsoft Foundry, and ARG001–007 CI gates.',
-      caption: '3-tier isolation boundary: SDK-free orchestrator → per-session ACA Dynamic Sessions microVM → Foundry IQ MCP + privacy-safe gen_ai.* OTel & ARG001–007 CI.',
+      alt: 'Reference Architecture 02: 3-Tier MicroVM-Sandboxed Agentic RAG and Deterministic Eval Stack showing AG-UI SSE client, Content Understanding ingestion, SDK-free Tier 1 Orchestrator, Tier 2 per-session ACA Dynamic Sessions microVMs, Tier 3 Foundry IQ MCP plus Microsoft Foundry, and ARG001–009 CI gates.',
+      caption: '3-tier isolation boundary: SDK-free orchestrator → per-session ACA Dynamic Sessions microVM → Foundry IQ MCP + privacy-safe gen_ai.* OTel & ARG001–009 CI.',
     },
     architectureStack: [
       '3-Tier Isolation: Stateless Orchestrator + ACA Dynamic Sessions MicroVM + Foundry IQ / Content Understanding',
       'Line-by-line unbuffered AG-UI SSE proxy with gen_ai.* OpenTelemetry spans and privacy redaction',
-      'Deterministic ARG001–ARG007 CI trace verification paired with multi-turn adversarial safety benchmarks',
+      'Deterministic ARG001–ARG009 CI trace verification paired with multi-turn adversarial safety benchmarks',
     ],
     interlockingModules: ['Blueprint 04 (Agentic RAG & Evals)', 'ACA Sandbox & Eval Builder', 'agent_release_gate.py', 'A1–A12 Gates'],
     primaryCta: { label: 'Size MicroVM Pool & Eval Contract', href: '/studio/#agent-eval' },

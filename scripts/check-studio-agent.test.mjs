@@ -100,6 +100,10 @@ function mountBuilder() {
       field(label).props['onUpdate:modelValue'](value)
       await nextTick()
     },
+    async toggle(label, value) {
+      field(label).props['onUpdate:modelValue'](value)
+      await nextTick()
+    },
     async scenario(label) {
       const button = all().find(el => el.type === 'button' && text(el).includes(label))
       assert.ok(button)
@@ -301,4 +305,74 @@ test('pool sizing preserves boundary and fractional measurements and rejects uns
       assert.equal(builder.buttons()[1].props.disabled, false)
     }
   } finally { builder.close() }
+})
+
+test('opt-in ARG008 HITL write approval and ARG009 held-out split enforce parity in simulation and CLI', async () => {
+  const builder = mountBuilder()
+  const directory = await mkdtemp(join(tmpdir(), 'studio-agent-hitl-heldout-'))
+  try {
+    const tracePath = join(directory, 'trace.jsonl')
+    const contractPath = join(directory, 'contract.json')
+    const cli = [
+      fileURLToPath(new URL('./run-python.mjs', import.meta.url)),
+      fileURLToPath(new URL('../docs/public/kits/agent_release_gate.py', import.meta.url)),
+    ]
+
+    // Default enables ARG008 HITL write approval and leaves ARG009 held-out opt-in false
+    await builder.scenario('Unapproved Write Tool')
+    assert.match(builder.text(), /BLOCKED \(Exit 1\)/)
+    assert.match(builder.text(), /\[ARG008\]/)
+    await builder.toggle('Enforce HITL Approval on Write Tools', false)
+    assert.match(builder.text(), /PASS \(Exit 0\)/)
+    await builder.toggle('Enforce HITL Approval on Write Tools', true)
+    assert.match(builder.text(), /BLOCKED \(Exit 1\)/)
+
+    await builder.scenario('Missing Held-Out Split')
+    assert.match(builder.text(), /PASS \(Exit 0\)/)
+    await builder.toggle('Require Held-Out Release Split', true)
+    assert.match(builder.text(), /BLOCKED \(Exit 1\)/)
+    assert.match(builder.text(), /\[ARG009\]/)
+
+    await builder.buttons()[0].props.onClick()
+    const contractText = builder.copied.at(-1)
+    const contract = JSON.parse(contractText)
+    assert.deepEqual(contract.hitl_required_tools, ['submit_filing', 'approve_payout'])
+    assert.equal(contract.require_held_out_split, true)
+    await writeFile(contractPath, contractText)
+
+    // Unapproved write + dev-only trace must fail both ARG008 and ARG009 in CLI
+    await writeFile(tracePath, JSON.stringify({
+      case_id: 'write-case-01', status: 'ok', assistant_response: '',
+      tools_called: ['knowledge_base_retrieve', 'submit_filing'], retrieved_doc_ids: [],
+      pass_number: 2, input_tokens: 4800, cached_tokens: 1024,
+      duration_ms: 1200, raw_prompt_logged: false, dataset_split: 'dev',
+    }) + '\n')
+    const failed = spawnSync(process.execPath, [...cli, tracePath, '--contract', contractPath, '--json'], {
+      encoding: 'utf8', timeout: 30000,
+    })
+    assert.ifError(failed.error)
+    assert.equal(failed.status, 1, failed.stderr || failed.stdout)
+    const failedJson = JSON.parse(failed.stdout)
+    assert.equal(failedJson.passed, false)
+    assert.ok(failedJson.failures.some(msg => msg.startsWith('[ARG008]')))
+    assert.ok(failedJson.failures.some(msg => msg.startsWith('[ARG009]')))
+
+    // HITL-approved write + held_out split passes Exit 0
+    await writeFile(tracePath, JSON.stringify({
+      case_id: 'write-case-01', status: 'ok', assistant_response: '',
+      tools_called: ['knowledge_base_retrieve', 'submit_filing'],
+      hitl_approved_tools: ['submit_filing'],
+      retrieved_doc_ids: [], pass_number: 2, input_tokens: 4800, cached_tokens: 1024,
+      duration_ms: 1200, raw_prompt_logged: false, dataset_split: 'held_out',
+    }) + '\n')
+    const passed = spawnSync(process.execPath, [...cli, tracePath, '--contract', contractPath, '--json'], {
+      encoding: 'utf8', timeout: 30000,
+    })
+    assert.ifError(passed.error)
+    assert.equal(passed.status, 0, passed.stderr || passed.stdout)
+    assert.equal(JSON.parse(passed.stdout).passed, true)
+  } finally {
+    builder.close()
+    await rm(directory, { recursive: true, force: true })
+  }
 })

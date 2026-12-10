@@ -62,7 +62,7 @@ description: Structuring non-flaky CI/CD evaluation pipelines for tool-using and
 | :--- | :--- | :--- |
 | **1. Static Prompt & Prefix Lint** | [`pcr_lint.py`](/papers/engineering-kits#pcr-linter) (`PCR001–PCR006`) | **Hard PR Blocker** (`0` violations). |
 | **2. Skill Routing & Trajectory Evals** | [`microsoft/waza`](https://github.com/microsoft/waza) skill evaluation tasks | **Hard PR Blocker** on expected skill invocation & required tool sequence. |
-| **3. Offline Trace Contract Verification** | [`agent_release_gate.py`](/papers/engineering-kits#agent-gate) (`ARG001–ARG007`) + [`AgentEvalBuilder`](/studio/#agent-eval) | **Hard PR / Release Blocker** verifying JSON schema compliance (`ARG001`), required/forbidden tool governance (`ARG002`), `100%` resolved citation IDs (`ARG003`), Pass-2 `cached_tokens ≥ 1,024` (`ARG004`), p95 turn latency ceiling (`ARG005`), Foundry IQ ACL security trimming `acl_trimmed != false` (`ARG006`), and metadata-only OTel privacy `raw_prompt_logged == false` (`ARG007`). |
+| **3. Offline Trace Contract Verification** | [`agent_release_gate.py`](/papers/engineering-kits#agent-gate) (`ARG001–ARG009`) + [`AgentEvalBuilder`](/studio/#agent-eval) | **Hard PR / Release Blocker** verifying JSON schema compliance (`ARG001`), required/forbidden tool governance (`ARG002`), `100%` resolved citation IDs (`ARG003`), Pass-2 `cached_tokens ≥ 1,024` (`ARG004`), p95 turn latency ceiling (`ARG005`), Foundry IQ ACL security trimming `acl_trimmed != false` (`ARG006`), metadata-only OTel privacy `raw_prompt_logged == false` (`ARG007`), opt-in HITL write-action approval evidence (`ARG008`), and opt-in held-out release split &amp; locked dataset version provenance (`ARG009`). |
 | **4. Semantic Quality & Groundedness** | Azure AI Foundry Evaluation SDK (`GroundednessEvaluator`, `RelevanceEvaluator`, `TaskAdherenceEvaluator`) <span class="ev-badge ev-m">[M]</span> | **Release Cutover Gate** on nightly / pre-prod golden suite (`≤2%` score regression across model snapshot upgrades) <span class="ev-badge ev-agree">[Agree]</span>. |
 | **5. Multi-Turn Adversarial & Safety Red-Teaming** | Azure AI Content Safety + PyRIT / multi-turn safety baselines (`Indirect Prompt Injection`, `Cross-Tenant Probe`) <span class="ev-badge ev-m">[M]</span> | **Mandatory Pre-Cutover Sign-Off** (`0` critical jailbreaks or unauthorized tool invocations). |
 
@@ -81,6 +81,9 @@ description: Structuring non-flaky CI/CD evaluation pipelines for tool-using and
 | `acl_trimmed` | Explicit boolean required on non-empty retrievals when ACL enforcement is enabled; `false` triggers `ARG006`. |
 | `raw_prompt_logged` | Explicit boolean required when metadata-only telemetry enforcement is enabled; `true` triggers `ARG007`. |
 | `otel_capture_message_content` | Optional; must be a boolean when present and triggers `ARG007` when `true` under metadata-only enforcement. |
+| `hitl_approved_tools` | Optional array of unpadded non-empty strings; must include any tool invoked from `hitl_required_tools` or triggers `ARG008`. |
+| `dataset_split` | Optional unless `require_held_out_split` is `true`; must be `"dev"` or `"held_out"` when present or required. |
+| `dataset_version` | Optional unpadded non-empty string unless `expected_dataset_version` is set; mismatch triggers `ARG009`. |
 
 All supplied ACL/privacy flags must be booleans even when enforcement is disabled. Structurally invalid turns exit `1` (`ARG001`); unreadable files, invalid UTF-8, or malformed JSON/contract inputs exit `2` with sanitized stderr diagnostics and no partial pass. The offline regression suite (`python3 docs/public/kits/agent_release_gate.py --self-test`) runs in `npm run verify` <span class="ev-badge ev-arch">[Arch]</span>.
 
@@ -97,9 +100,12 @@ All supplied ACL/privacy flags must be booleans even when enforcement is disable
 | `require_citations` | Optional JSON boolean (default `false`); `true` requires at least one well-formed `[cite:ID]` per valid turn. |
 | `require_pass2_cache_evidence` | Optional JSON boolean (default `false`); `true` requires at least one valid repeat turn meeting the input-token threshold. |
 | `expected_case_passes` | Optional non-empty array of unique `{ "case_id": "...", "pass_number": 1 }` objects enforcing an exact golden-run corpus. |
+| `hitl_required_tools` | Optional array of unpadded non-empty strings (disjoint from `forbidden_tools`); any invoked tool in this set requires explicit `hitl_approved_tools` evidence (`ARG008`). |
+| `require_held_out_split` | Optional JSON boolean (default `false`); `true` requires valid `dataset_split` (`"dev"` or `"held_out"`) on every turn and at least one `"held_out"` turn (`ARG009`). |
+| `expected_dataset_version` | Optional unpadded non-empty string locking every turn's `dataset_version` to one frozen golden corpus (`ARG009`). |
 
 <details>
-<summary>Detailed CLI Input-Validation &amp; Edge-Case Reference (<code>ARG001–ARG007</code>)</summary>
+<summary>Detailed CLI Input-Validation &amp; Edge-Case Reference (<code>ARG001–ARG009</code>)</summary>
 
 - <span id="metadata-only-failure-reports"></span>**Metadata-Only Failure Reports:** Per-turn findings identify record ordinals (`row-N`) and rule IDs rather than echoing case IDs, tool names, citation IDs, or answer text into CI logs.
 - <span id="unique-case-pass-evidence"></span>**Unique Case/Pass Evidence (`ARG001`):** Each `(case_id, pass_number)` pair must appear once per trace (exact case-sensitive match; leading/trailing whitespace rejected) so repeated fast turns cannot dilute p95 latency.
@@ -107,7 +113,9 @@ All supplied ACL/privacy flags must be booleans even when enforcement is disable
 - <span id="repeat-pass-cache-evidence"></span>**Opt-In Repeat-Pass Cache Evidence (`ARG004`):** When `"require_pass2_cache_evidence": true`, traces with only cold passes or below-threshold inputs fail `ARG004` instead of silently passing.
 - <span id="unambiguous-json-inputs"></span>**Unambiguous JSON &amp; JSONL Framing:** Preserves Unicode separators inside JSON strings while rejecting non-newline separators between JSONL records, duplicate JSON object keys (including nested metadata), parser nesting overflow, and unquoted `NaN`/`Infinity`/`-Infinity` (exit `2`).
 - <span id="fail-closed-citation-syntax-arg003"></span><span id="opt-in-citation-presence-arg003"></span>**Citation Syntax &amp; Presence (`ARG003`):** Every `[cite:` opener must form a complete `[cite:ID]` matching `retrieved_doc_ids` (`[A-Za-z0-9_.:#-]+`); malformed markers or (when `"require_citations": true`) uncited turns fail with exit `1`. Syntax/ID checks do not prove semantic support—retain calibrated judges above.
-- **Strict contract keys &amp; Studio parity:** Unknown top-level contract fields (outside documented fields plus `contract_version`, `track`, `metadata`) and overlapping `required_tools`/`forbidden_tools` exit `2`. The [Studio contract builder](/studio/#agent-eval) mirrors threshold validation offline.
+- <span id="hitl-write-approval-arg008"></span>**HITL Write-Action Approval (`ARG008`):** Optional `hitl_required_tools` (disjoint from `forbidden_tools`) blocks release with exit `1` whenever a gated write tool executes without matching `hitl_approved_tools` evidence—without echoing tool names in CI logs.
+- <span id="held-out-dataset-lock-arg009"></span>**Held-Out Split &amp; Locked Corpus Version (`ARG009`):** Optional `"require_held_out_split": true` blocks dev-only release runs, and optional `expected_dataset_version` blocks silent dataset drift—both fail closed without leaking version strings.
+- **Strict contract keys &amp; Studio parity:** Unknown top-level contract fields (outside documented fields plus `contract_version`, `track`, `metadata`) and overlapping `required_tools`/`forbidden_tools` or `hitl_required_tools`/`forbidden_tools` exit `2`. The [Studio contract builder](/studio/#agent-eval) mirrors threshold validation offline.
 
 </details>
 

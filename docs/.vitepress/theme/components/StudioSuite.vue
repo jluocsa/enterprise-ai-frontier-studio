@@ -43,7 +43,7 @@ const tabs: { id: TabId; badge: string; title: string; subtitle: string; playboo
     id: 'agent-eval',
     badge: 'TOOL 04 · PLAYBOOK 04',
     title: 'ACA Sandbox & Eval Contract Builder',
-    subtitle: 'Size microVM session pools and simulate deterministic ARG001–ARG007 acceptance contracts.',
+    subtitle: 'Size microVM session pools and simulate deterministic ARG001–ARG009 acceptance contracts.',
     playbookHref: '/playbooks/agentic-rag-evals/04-deterministic-eval-contracts',
     playbookLabel: 'Read Playbook 04 Contract Design →',
   },

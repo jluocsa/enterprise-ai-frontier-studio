@@ -148,7 +148,7 @@ const enterpriseArchitectures: EnterpriseArchCard[] = [
     title: '3-Tier ACA MicroVM Agentic RAG & Deterministic CI Eval Stack',
     summary:
       'Isolates tool execution inside per-session ACA Dynamic Sessions microVMs, streams AG-UI responses without SSE buffering, grounds citations via Foundry IQ, and gates PRs on deterministic trace contracts.',
-    stack: ['ACA Dynamic Sessions', 'AG-UI SSE', 'Foundry IQ MCP', 'ARG001–007', 'gen_ai.* OTel'],
+    stack: ['ACA Dynamic Sessions', 'AG-UI SSE', 'Foundry IQ MCP', 'ARG001–009', 'gen_ai.* OTel'],
     primaryHref: '/studio/#agent-eval',
     primaryLabel: 'Size Pool & Evals',
     secondaryHref: '/architectures/#sandboxed-agentic-platform',

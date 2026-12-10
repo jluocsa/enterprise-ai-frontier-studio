@@ -40,7 +40,7 @@
 
 | Area | Status &amp; Verification Boundary |
 | :--- | :--- |
-| **4 Python CI CLIs + 6 Browser Calculators** | **Automated offline tests (`npm run verify`)** — zero-dependency CLI `--self-test` suites and 37 Node unit tests covering formulas, validation, and edge cases. |
+| **4 Python CI CLIs + 6 Browser Calculators** | **Automated offline tests (`npm run verify`)** — zero-dependency CLI `--self-test` suites and 41 Node unit tests covering formulas, validation, and edge cases. |
 | **APIM XML Policy + 3 KQL Workbooks** | **Static / syntax checks only** — verified locally via `check:apim` and `check:kits`; **not** runtime-tested against a live APIM instance or live Log Analytics workspace in CI. |
 | **5 Blueprints &amp; 4 Reference Topologies** | **Architectural design reference (no Bicep/Terraform IaC in this repo)** — Blueprints 01, 02 &amp; 04 build on Learn/AAC patterns plus sanitized enterprise migration/agent work and companion repos; Blueprints 03 &amp; 05 are cross-service syntheses. Verify `[Validate]` probes in your target Azure subscription before cutover. |
 
@@ -81,7 +81,7 @@ FAILED: 4 scan integrity or prompt-caching readiness issue(s) detected.
 
 ### Drop-In GitHub Action (`jluocsa/enterprise-ai-frontier-studio@v1`)
 
-Run `pcr-lint` (`PCR000–PCR006`), `agent-release` (`ARG001–ARG007`), `bcp-snapshot`, or `data-readiness` (`DRG001–DRG007`) directly in GitHub Actions with inline PR annotations and Markdown job summaries:
+Run `pcr-lint` (`PCR000–PCR006`), `agent-release` (`ARG001–ARG009`), `bcp-snapshot`, or `data-readiness` (`DRG001–DRG007`) directly in GitHub Actions with inline PR annotations and Markdown job summaries:
 
 ```yaml
 - name: Enforce Azure AI Prompt Caching Readiness (PCR000-PCR006)
@@ -152,7 +152,7 @@ enterprise-ai-frontier-studio/
 
 ```bash
 npm install
-npm run verify        # Sanitization + Kit CLI tests + 36 Studio unit tests + Build + Links + APIM XML
+npm run verify        # Sanitization + Kit CLI tests + 41 Studio unit tests + Build + Links + APIM XML
 npm run docs:dev      # Launch local VitePress dev server
 ```
 

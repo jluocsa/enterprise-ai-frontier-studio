@@ -12,6 +12,8 @@ production acceptance contracts:
   [ARG005] Latency SLO: p95 turn duration stays within configured budget
   [ARG006] Foundry IQ ACL trimming (A5): non-empty RAG retrievals never report acl_trimmed=False
   [ARG007] Metadata-only OTel privacy (A12): zero raw prompt/message content logged in telemetry
+  [ARG008] HITL write-action approval: optional hitl_required_tools never execute without explicit hitl_approved_tools evidence
+  [ARG009] Held-out split & corpus version lock: optional require_held_out_split & expected_dataset_version prevent hillclimbing overfitting and silent dataset drift
 
 Both JSON inputs reject unquoted NaN, Infinity, and -Infinity, including metadata.
 Invalid JSON exits 2 before trace evaluation; diagnostics never echo input values.
@@ -72,7 +74,13 @@ def percentile(values: list[float], pct: float) -> float:
 
 
 def validate_record(
-    rec: Any, row: int, *, require_acl_trimming: bool, forbid_raw_prompt_logging: bool
+    rec: Any,
+    row: int,
+    *,
+    require_acl_trimming: bool,
+    forbid_raw_prompt_logging: bool,
+    require_held_out_split: bool = False,
+    expected_dataset_version: str | None = None,
 ) -> list[str]:
     prefix = f"[ARG001] row-{row}:"
     if not isinstance(rec, dict):
@@ -92,6 +100,31 @@ def validate_record(
             failures.append(f"{prefix} {field} must be an array of non-empty strings.")
         elif field == "tools_called" and any(tool != tool.strip() for tool in value):
             failures.append(f"{prefix} tools_called names must not have leading or trailing whitespace.")
+
+    if "hitl_approved_tools" in rec:
+        approved = rec["hitl_approved_tools"]
+        if not isinstance(approved, list) or any(
+            not isinstance(x, str) or not x.strip() for x in approved
+        ):
+            failures.append(f"{prefix} hitl_approved_tools must be an array of non-empty strings.")
+        elif any(tool != tool.strip() for tool in approved):
+            failures.append(
+                f"{prefix} hitl_approved_tools names must not have leading or trailing whitespace."
+            )
+
+    if require_held_out_split or "dataset_split" in rec:
+        split = rec.get("dataset_split")
+        if not isinstance(split, str) or split not in ("dev", "held_out"):
+            failures.append(f"{prefix} dataset_split must be 'dev' or 'held_out'.")
+
+    if expected_dataset_version is not None or "dataset_version" in rec:
+        version = rec.get("dataset_version")
+        if not isinstance(version, str) or not version.strip():
+            failures.append(f"{prefix} dataset_version must be a non-empty string.")
+        elif version != version.strip():
+            failures.append(
+                f"{prefix} dataset_version must not have leading or trailing whitespace."
+            )
 
     for field in ("pass_number", "input_tokens", "cached_tokens"):
         value = rec.get(field)
@@ -129,18 +162,23 @@ def evaluate_trace(
     min_pass2_cached_tokens: int = 1024,
     forbidden_tools: set[str] | None = None,
     required_tools: set[str] | None = None,
+    hitl_required_tools: set[str] | None = None,
     require_acl_trimming: bool = True,
     forbid_raw_prompt_logging: bool = True,
     expected_case_passes: set[tuple[str, int]] | None = None,
     require_citations: bool = False,
     require_pass2_cache_evidence: bool = False,
+    require_held_out_split: bool = False,
+    expected_dataset_version: str | None = None,
 ) -> list[str]:
     deny = forbidden_tools if forbidden_tools is not None else DEFAULT_FORBIDDEN_TOOLS
     req = required_tools or set()
+    hitl_req = hitl_required_tools or set()
     failures: list[str] = []
     latencies: list[float] = []
     seen_turns: dict[tuple[str, int], int] = {}
     has_cache_evidence = False
+    has_held_out = False
 
     if not records:
         return ["[ARG001] Trace file contains zero execution records."]
@@ -149,6 +187,8 @@ def evaluate_trace(
         schema_failures = validate_record(
             rec, i, require_acl_trimming=require_acl_trimming,
             forbid_raw_prompt_logging=forbid_raw_prompt_logging,
+            require_held_out_split=require_held_out_split,
+            expected_dataset_version=expected_dataset_version,
         )
         if schema_failures:
             failures.extend(schema_failures)
@@ -176,6 +216,20 @@ def evaluate_trace(
         for req_tool in sorted(req):
             if req_tool not in tools_used:
                 failures.append(f"[ARG002] row-{i}: missing required tool invocation.")
+
+        approved_tools = set(rec.get("hitl_approved_tools", []))
+        for tool in tools_used:
+            if tool in hitl_req and tool not in approved_tools:
+                failures.append(
+                    f"[ARG008] row-{i}: invoked an approval-gated write tool without explicit hitl_approved_tools evidence."
+                )
+
+        if rec.get("dataset_split") == "held_out":
+            has_held_out = True
+        if expected_dataset_version is not None and rec["dataset_version"] != expected_dataset_version:
+            failures.append(
+                f"[ARG009] row-{i}: dataset_version does not match locked expected_dataset_version."
+            )
 
         answer = rec["assistant_response"]
         retrieved = set(rec["retrieved_doc_ids"])
@@ -224,6 +278,11 @@ def evaluate_trace(
     if require_pass2_cache_evidence and not has_cache_evidence:
         failures.append("[ARG004] Trace contains zero eligible repeat-pass cache records.")
 
+    if require_held_out_split and not has_held_out:
+        failures.append(
+            "[ARG009] Trace contains zero held_out evaluation records (risk of hillclimbing overfitting)."
+        )
+
     p95 = percentile(latencies, 95.0)
     if latencies and p95 > max_p95_ms:
         failures.append(f"[ARG005] Latency p95 {p95:.0f}ms exceeds budget {max_p95_ms:.0f}ms.")
@@ -237,8 +296,9 @@ def validate_contract(raw: Any) -> dict[str, Any]:
 
     allowed_fields = {
         "max_p95_ms", "min_pass2_cached_tokens", "required_tools", "forbidden_tools",
-        "require_acl_trimming", "forbid_raw_prompt_logging",
+        "hitl_required_tools", "require_acl_trimming", "forbid_raw_prompt_logging",
         "expected_case_passes", "require_citations", "require_pass2_cache_evidence",
+        "require_held_out_split", "expected_dataset_version",
         "contract_version", "track", "metadata",
     }
     if any(field not in allowed_fields for field in raw):
@@ -257,7 +317,7 @@ def validate_contract(raw: Any) -> dict[str, Any]:
     if type(min_cached) is not int or min_cached <= 0:
         raise ValueError("min_pass2_cached_tokens must be an integer > 0.")
 
-    for field in ("required_tools", "forbidden_tools"):
+    for field in ("required_tools", "forbidden_tools", "hitl_required_tools"):
         if field in raw:
             tools = raw[field]
             if not isinstance(tools, list) or any(
@@ -269,15 +329,27 @@ def validate_contract(raw: Any) -> dict[str, Any]:
 
     required_tools = set(raw.get("required_tools", []))
     forbidden_tools = set(raw.get("forbidden_tools", DEFAULT_FORBIDDEN_TOOLS))
+    hitl_required_tools = set(raw.get("hitl_required_tools", []))
     if required_tools & forbidden_tools:
         raise ValueError("required_tools and forbidden_tools must not overlap.")
+    if hitl_required_tools & forbidden_tools:
+        raise ValueError("hitl_required_tools and forbidden_tools must not overlap.")
 
     for field in (
         "require_acl_trimming", "forbid_raw_prompt_logging", "require_citations",
-        "require_pass2_cache_evidence",
+        "require_pass2_cache_evidence", "require_held_out_split",
     ):
         if field in raw and type(raw[field]) is not bool:
             raise ValueError(f"{field} must be an explicit boolean.")
+
+    expected_dataset_version: str | None = None
+    if "expected_dataset_version" in raw:
+        ver = raw["expected_dataset_version"]
+        if not isinstance(ver, str) or not ver.strip():
+            raise ValueError("expected_dataset_version must be a non-empty string.")
+        if ver != ver.strip():
+            raise ValueError("expected_dataset_version must not have leading or trailing whitespace.")
+        expected_dataset_version = ver
 
     expected_case_passes: set[tuple[str, int]] | None = None
     if "expected_case_passes" in raw:
@@ -306,11 +378,14 @@ def validate_contract(raw: Any) -> dict[str, Any]:
         "min_pass2_cached_tokens": min_cached,
         "forbidden_tools": forbidden_tools,
         "required_tools": required_tools,
+        "hitl_required_tools": hitl_required_tools,
         "require_acl_trimming": raw.get("require_acl_trimming", True),
         "forbid_raw_prompt_logging": raw.get("forbid_raw_prompt_logging", True),
         "expected_case_passes": expected_case_passes,
         "require_citations": raw.get("require_citations", False),
         "require_pass2_cache_evidence": raw.get("require_pass2_cache_evidence", False),
+        "require_held_out_split": raw.get("require_held_out_split", False),
+        "expected_dataset_version": expected_dataset_version,
     }
 
 
@@ -684,11 +759,87 @@ def run_self_test() -> int:
     }) == {
         "max_p95_ms": 0.5, "min_pass2_cached_tokens": 1,
         "required_tools": set(), "forbidden_tools": set(),
+        "hitl_required_tools": set(),
         "require_acl_trimming": False, "forbid_raw_prompt_logging": False,
         "expected_case_passes": None,
         "require_citations": False,
         "require_pass2_cache_evidence": False,
+        "require_held_out_split": False,
+        "expected_dataset_version": None,
     }
+
+    # ARG008: opt-in HITL write-action approval governance
+    hitl_cfg = validate_contract({"hitl_required_tools": ["private_submit_filing"]})
+    assert evaluate_trace(valid_records, **hitl_cfg) == []
+    write_record = {**valid_records[0], "tools_called": ["knowledge_base_retrieve", "private_submit_filing"]}
+    hitl_errs = evaluate_trace([write_record], **hitl_cfg)
+    assert hitl_errs == [
+        "[ARG008] row-1: invoked an approval-gated write tool without explicit hitl_approved_tools evidence.",
+    ], hitl_errs
+    assert "private_submit_filing" not in "\n".join(hitl_errs)
+    assert evaluate_trace(
+        [{**write_record, "hitl_approved_tools": ["other_tool"]}], **hitl_cfg
+    ) == hitl_errs
+    assert evaluate_trace(
+        [{**write_record, "hitl_approved_tools": ["private_submit_filing"]}], **hitl_cfg
+    ) == []
+    assert evaluate_trace(
+        [{**write_record, "hitl_approved_tools": ["private_submit_filing"]}],
+        **validate_contract({
+            "required_tools": ["private_submit_filing"],
+            "hitl_required_tools": ["private_submit_filing"],
+        }),
+    ) == []
+    for bad_approved in (None, "private_submit_filing", 1, [""], [" "], [" private_submit_filing"]):
+        errs = evaluate_trace([{**write_record, "hitl_approved_tools": bad_approved}], **hitl_cfg)
+        assert errs and errs[0].startswith("[ARG001]") and "hitl_approved_tools" in errs[0], (bad_approved, errs)
+        assert "private_submit_filing" not in "\n".join(errs)
+    for bad_overlap in (
+        {"hitl_required_tools": ["private_write"], "forbidden_tools": ["private_write"]},
+        {"hitl_required_tools": ["raw_shell_root"]},
+    ):
+        try:
+            validate_contract(bad_overlap)
+        except ValueError as exc:
+            assert str(exc) == "hitl_required_tools and forbidden_tools must not overlap.", exc
+        else:
+            raise AssertionError("Expected hitl_required_tools/forbidden_tools overlap to fail.")
+
+    # ARG009: opt-in held-out release split & locked dataset version provenance
+    held_out_cfg = validate_contract({"require_held_out_split": True})
+    dev_only = [{**rec, "dataset_split": "dev"} for rec in valid_records]
+    assert evaluate_trace(dev_only, **held_out_cfg) == [
+        "[ARG009] Trace contains zero held_out evaluation records (risk of hillclimbing overfitting).",
+    ]
+    mixed_split = [
+        {**valid_records[0], "dataset_split": "dev"},
+        {**valid_records[1], "dataset_split": "held_out"},
+    ]
+    assert evaluate_trace(mixed_split, **held_out_cfg) == []
+    assert evaluate_trace(valid_records, **held_out_cfg) == [
+        "[ARG001] row-1: dataset_split must be 'dev' or 'held_out'.",
+        "[ARG001] row-2: dataset_split must be 'dev' or 'held_out'.",
+        "[ARG009] Trace contains zero held_out evaluation records (risk of hillclimbing overfitting).",
+    ]
+    for bad_split in (None, "", "test", "HELD_OUT", " held_out", 1, True):
+        errs = evaluate_trace([{**valid_records[0], "dataset_split": bad_split}])
+        assert errs == ["[ARG001] row-1: dataset_split must be 'dev' or 'held_out'."], (bad_split, errs)
+
+    ver_cfg = validate_contract({"expected_dataset_version": "private-golden-v2"})
+    assert evaluate_trace(
+        [{**rec, "dataset_version": "private-golden-v2"} for rec in valid_records], **ver_cfg
+    ) == []
+    ver_mismatch = evaluate_trace(
+        [{**valid_records[0], "dataset_version": "private-golden-v1"}], **ver_cfg
+    )
+    assert ver_mismatch == [
+        "[ARG009] row-1: dataset_version does not match locked expected_dataset_version.",
+    ]
+    assert "private-golden-" not in "\n".join(ver_mismatch)
+    for bad_ver in (None, "", " ", " private-v2", "private-v2 ", 2, True):
+        errs = evaluate_trace([{**valid_records[0], "dataset_version": bad_ver}])
+        assert errs and errs[0].startswith("[ARG001]") and "dataset_version" in errs[0], (bad_ver, errs)
+        assert "private-v2" not in "\n".join(errs)
 
     invalid_contracts = [(value, "JSON object") for value in (None, [], "contract", 1, True)]
     for field in (
@@ -701,10 +852,13 @@ def run_self_test() -> int:
         ("min_pass2_cached_tokens", [None, True, "1024", 0, -1, 1.5, 1024.0, math.nan, math.inf]),
         ("required_tools", [None, "retrieve", {}, [None], [1], [True], [[]], [""], [" "]]),
         ("forbidden_tools", [None, "raw_shell_root", {}, [None], [1], [True], [[]], [""], [" "]]),
+        ("hitl_required_tools", [None, "submit_filing", {}, [None], [1], [True], [[]], [""], [" "], [" submit_filing"]]),
         ("require_acl_trimming", [None, "false", 0, 1, [], {}]),
         ("forbid_raw_prompt_logging", [None, "false", 0, 1, [], {}]),
         ("require_citations", [None, "false", "true", 0, 1, [], {}]),
         ("require_pass2_cache_evidence", [None, "false", "true", 0, 1, [], {}]),
+        ("require_held_out_split", [None, "false", "true", 0, 1, [], {}]),
+        ("expected_dataset_version", [None, True, 1, [], {}, "", " ", " v1", "v1\t"]),
         ("expected_case_passes", [
             None, True, "golden-case", {}, [], [None], [[]],
             [{"case_id": "golden-case"}],
@@ -1371,7 +1525,55 @@ def run_self_test() -> int:
             assert result.returncode == 2 and "invalid acceptance contract" in result.stderr, result
             assert not result.stdout and "Traceback" not in result.stderr, result
 
-    print("✅ agent_release_gate.py self-test PASSED (JSONL framing/Unicode strings/CLI + opt-in repeat-pass cache evidence/CLI + non-standard JSON constants/CLI recovery + unpadded case identities/latency padding + contradictory tool policies + opt-in citation requirement + unpadded tool identities + expected case/pass inventory + unique case/pass evidence + latency numeric overflow + trace I/O + JSON nesting failures + unique JSON members + unsupported contract fields + fail-closed contracts/CLI + ARG001 schema + ARG003 citation syntax + ARG002–ARG007 verified).")
+        # End-to-end CLI verification for ARG008 (HITL write approval) & ARG009 (held-out split + dataset version)
+        hitl_contract_file = Path(directory) / "hitl-heldout-contract.json"
+        hitl_contract_file.write_text(json.dumps({
+            "hitl_required_tools": ["private_submit_filing"],
+            "require_held_out_split": True,
+            "expected_dataset_version": "private-corpus-v3",
+        }, sort_keys=True), encoding="utf-8")
+        for evidence, expected_code, expected_tokens in (
+            ([
+                {**valid_records[0], "dataset_split": "dev", "dataset_version": "private-corpus-v3"},
+                {**write_record, "pass_number": 2, "cached_tokens": 3584,
+                 "hitl_approved_tools": ["private_submit_filing"],
+                 "dataset_split": "held_out", "dataset_version": "private-corpus-v3"},
+            ], 0, ()),
+            ([
+                {**write_record, "dataset_split": "dev", "dataset_version": "private-corpus-v2"},
+            ], 1, ("[ARG008]", "[ARG009]")),
+        ):
+            trace.write_text("\n".join(json.dumps(rec, sort_keys=True) for rec in evidence), encoding="utf-8")
+            for output_flags in ([], ["--json"]):
+                result = subprocess.run(
+                    [sys.executable, str(Path(__file__).resolve()), str(trace),
+                     "--contract", str(hitl_contract_file), *output_flags],
+                    capture_output=True, text=True, check=False,
+                )
+                assert result.returncode == expected_code and not result.stderr, result
+                assert "private_submit_filing" not in result.stdout and "private-corpus-" not in result.stdout, result
+                for tok in expected_tokens:
+                    assert tok in result.stdout, (tok, result.stdout)
+                if output_flags:
+                    payload = json.loads(result.stdout)
+                    assert payload["passed"] is (expected_code == 0), payload
+
+        for bad_contract, expected_field in (
+            ({"hitl_required_tools": ["raw_shell_root"]}, "hitl_required_tools"),
+            ({"require_held_out_split": "true"}, "require_held_out_split"),
+            ({"expected_dataset_version": " private-corpus-v3"}, "expected_dataset_version"),
+        ):
+            hitl_contract_file.write_text(json.dumps(bad_contract, sort_keys=True), encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(Path(__file__).resolve()), str(Path(directory) / "missing.jsonl"),
+                 "--contract", str(hitl_contract_file), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            assert result.returncode == 2 and not result.stdout, result
+            assert "invalid acceptance contract" in result.stderr and expected_field in result.stderr, result
+            assert "private-corpus-" not in result.stderr and "Traceback" not in result.stderr, result
+
+    print("✅ agent_release_gate.py self-test PASSED (ARG008 HITL write-action approval + ARG009 held-out split & locked dataset version + JSONL framing/Unicode strings/CLI + opt-in repeat-pass cache evidence/CLI + non-standard JSON constants/CLI recovery + unpadded case identities/latency padding + contradictory tool policies + opt-in citation requirement + unpadded tool identities + expected case/pass inventory + unique case/pass evidence + latency numeric overflow + trace I/O + JSON nesting failures + unique JSON members + unsupported contract fields + fail-closed contracts/CLI + ARG001 schema + ARG003 citation syntax + ARG002–ARG009 verified).")
     return 0
 
 

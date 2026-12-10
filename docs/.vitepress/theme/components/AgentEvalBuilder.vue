@@ -10,7 +10,11 @@ const minCachedTokens = ref<number | string>(1024)
 const requireFoundryIq = ref(true)
 const requireAclTrimming = ref(true)
 const forbidRawPromptLogging = ref(true)
-const simScenario = ref<'clean' | 'hallucinated-cite' | 'untrimmed-acl' | 'raw-prompt-leak' | 'cache-miss'>('clean')
+const requireHitlWriteApproval = ref(true)
+const requireHeldOutSplit = ref(false)
+const simScenario = ref<
+  'clean' | 'hallucinated-cite' | 'untrimmed-acl' | 'raw-prompt-leak' | 'cache-miss' | 'unapproved-write' | 'missing-held-out'
+>('clean')
 const copiedContract = ref(false)
 const copiedCli = ref(false)
 
@@ -81,14 +85,16 @@ const contractJson = computed(() => {
   const values = validatedContract.value.values
   if (!values) return null
   const obj = {
-    contract_version: '2.0',
+    contract_version: '2.1',
     track: 'Playbook 04 · Sandboxed Agentic Harness & 7-Layer Evals',
     max_p95_ms: values.latency,
     min_pass2_cached_tokens: values.cachedTokens,
     required_tools: requireFoundryIq.value ? ['knowledge_base_retrieve'] : [],
     forbidden_tools: ['raw_shell_root', 'unguarded_http_post', 'drop_container'],
+    hitl_required_tools: requireHitlWriteApproval.value ? ['submit_filing', 'approve_payout'] : [],
     require_acl_trimming: requireAclTrimming.value,
     forbid_raw_prompt_logging: forbidRawPromptLogging.value,
+    require_held_out_split: requireHeldOutSplit.value,
   }
   return JSON.stringify(obj, null, 2)
 })
@@ -136,6 +142,16 @@ const simulatedEval = computed(() => {
       `[ARG004] case-008: pass 2 had 4800 input tokens but only 0 cached_tokens (<${values.cachedTokens}).`
     )
   }
+  if (simScenario.value === 'unapproved-write' && requireHitlWriteApproval.value) {
+    findings.push(
+      '[ARG008] case-042: invoked approval-gated write tool without explicit hitl_approved_tools evidence.'
+    )
+  }
+  if (simScenario.value === 'missing-held-out' && requireHeldOutSplit.value) {
+    findings.push(
+      '[ARG009] Trace contains zero held_out evaluation records (risk of hillclimbing overfitting).'
+    )
+  }
   return {
     passed: findings.length === 0,
     exitCode: findings.length === 0 ? 0 : 1,
@@ -173,11 +189,11 @@ async function copyCli() {
     <div class="aeb-head">
       <div>
         <span class="aeb-kicker">INTERACTIVE AGENT HARNESS &amp; EVAL WORKBENCH &middot; PLAYBOOK 04</span>
-        <strong class="aeb-title">ACA MicroVM Session Pool Sizer &amp; Deterministic Contract Builder (ARG001–ARG007)</strong>
+        <strong class="aeb-title">ACA MicroVM Session Pool Sizer &amp; Deterministic Contract Builder (ARG001–ARG009)</strong>
       </div>
       <div class="aeb-head-btns no-print">
         <span class="ev-badge ev-m">[M] ACA Sessions</span>
-        <span class="ev-badge ev-arch">[Arch] ARG001–007</span>
+        <span class="ev-badge ev-arch">[Arch] ARG001–009</span>
         <button type="button" class="aeb-btn" :disabled="!validatedContract.values" @click="copyContract">
           {{ copiedContract ? '✓ Copied Contract JSON' : 'Copy Contract JSON' }}
         </button>
@@ -253,6 +269,14 @@ async function copyCli() {
         <input v-model="forbidRawPromptLogging" type="checkbox" />
         <span>Block Raw Prompt Logging in OTel (<code>CAPTURE_MESSAGE_CONTENT=false</code> · ARG007)</span>
       </label>
+      <label class="aeb-check">
+        <input v-model="requireHitlWriteApproval" type="checkbox" />
+        <span>Enforce HITL Approval on Write Tools (<code>hitl_required_tools</code> · ARG008)</span>
+      </label>
+      <label class="aeb-check">
+        <input v-model="requireHeldOutSplit" type="checkbox" />
+        <span>Require Held-Out Release Split (<code>require_held_out_split</code> · ARG009)</span>
+      </label>
     </div>
 
     <div class="aeb-metrics">
@@ -271,7 +295,7 @@ async function copyCli() {
       <div :class="['aeb-metric', simulatedEval.passed ? 'ok' : 'fail']">
         <span class="k">Live Contract Gate Status</span>
         <div class="v">{{ simulatedEval.passed ? 'PASS (Exit 0)' : `BLOCKED (Exit ${simulatedEval.exitCode})` }}</div>
-        <span class="sub">Deterministic PR blocker (<code>ARG001–ARG007</code>); LLM judges advise separately</span>
+        <span class="sub">Deterministic PR blocker (<code>ARG001–ARG009</code>); LLM judges advise separately</span>
       </div>
     </div>
 
@@ -311,6 +335,20 @@ async function copyCli() {
         @click="simScenario = 'cache-miss'"
       >
         Pass-2 Cache Miss (ARG004)
+      </button>
+      <button
+        type="button"
+        :class="['aeb-chip', { active: simScenario === 'unapproved-write' }]"
+        @click="simScenario = 'unapproved-write'"
+      >
+        Unapproved Write Tool (ARG008)
+      </button>
+      <button
+        type="button"
+        :class="['aeb-chip', { active: simScenario === 'missing-held-out' }]"
+        @click="simScenario = 'missing-held-out'"
+      >
+        Missing Held-Out Split (ARG009)
       </button>
     </div>
 
@@ -419,7 +457,7 @@ async function copyCli() {
 }
 .aeb-toggles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 10px;
   margin-bottom: 16px;
 }
