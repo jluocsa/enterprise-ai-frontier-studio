@@ -1,12 +1,12 @@
 <div align="center">
 
 <a href="https://jluocsa.github.io/enterprise-ai-frontier-studio/">
-  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio — CSA Architecture Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates" width="100%" />
+  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio — Field Architecture Incubation & CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates" width="100%" />
 </a>
 
 # Enterprise AI Frontier Studio
 
-### CSA Architecture Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates
+### Field Architecture Incubation &amp; CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates
 
 [![Live Site](https://img.shields.io/badge/Live_Site-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/enterprise-ai-frontier-studio/)
 [![Decision Studio](https://img.shields.io/badge/Decision_Studio-6_Live_Simulators-0284C7?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/)
@@ -22,19 +22,19 @@
 
 > **Direct Entry:** [**6-Tool Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**Reference Architectures**](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/) &middot; [**5 Production Blueprints (39 Ch)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) &middot; [**8 MIT Release Kits &amp; 64 Gates**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
 
-**Enterprise AI Frontier Studio** is an open-source, AI-assisted engineering reference, browser-only decision workbench, and offline CI/CD release-gate toolkit grounded in public [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/) specifications and enterprise architecture lessons. Every claim separates published `[M]` Learn specs from `[Arch]` reference patterns, `[Agree]` target SLOs, and `[Validate]` subscription checks.
+**Enterprise AI Frontier Studio** is an open-source **field architecture incubation and peer-learning workbench** for Microsoft Foundry—combining browser-only ADS sizing calculators, cross-service cutover blueprints, and offline MIT CI/CD release gates grounded in public [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/) specifications. Emerging cross-service patterns are prototyped, modeled, and shared here for CSA peer learning before mature guidance graduates upstream to Microsoft Learn and Azure Architecture Center. Every claim separates published `[M]` Learn specs from `[Arch]` reference patterns, `[Agree]` target SLOs, and `[Validate]` subscription checks.
 
 > **5-Minute Entry Point:** Don't try to read all 39 chapters—start with the [**PTU & Spillover Simulator**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu) and [**Blueprint 01 (Prompt Caching & PTU Economics)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis).
 
 ### How This Studio Complements Microsoft Learn &amp; Azure Architecture Center
 
-> **Positioning:** Microsoft Learn is the authoritative single-service specification (`[M]`) and Azure Architecture Center provides broad, evergreen reference architectures. This studio **never duplicates or forks official Microsoft docs**—it adds the cross-service cutover layer (interactive sizing calculators, multi-service failure seams, regulated profiles, and offline MIT CI gates), and follows an **Upstream De-Duplication Rule**: when a cross-service pattern matures and lands in Learn or AAC, this site links straight back as `[M]` and retains only the last-mile tools.
+> **Positioning:** Microsoft Learn is the authoritative single-service specification (`[M]`) and Azure Architecture Center provides broad, evergreen reference architectures. This studio **never duplicates or forks official Microsoft docs**—it operates as a **field architecture incubation and peer-learning layer** (interactive sizing calculators, multi-service failure seams, regulated profiles, and offline MIT CI gates), and follows an **Upstream De-Duplication Rule**: when a cross-service pattern matures and lands in Learn or AAC, this site links straight back as `[M]` and retains only the last-mile tools.
 
 | Surface | Role &amp; Cadence | Concrete Deliverables | Relationship |
 | :--- | :--- | :--- | :--- |
 | **[Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/)** | Authoritative single-service API &amp; feature specification | Parameter syntax, token thresholds, limits, quotas &amp; pricing tables (e.g., [Prompt Caching](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching)) | **System of record** (cited via `[M]` links) |
 | **[Azure Architecture Center (AAC)](https://learn.microsoft.com/en-us/azure/architecture/)** | Evergreen reference architectures &amp; WAF / CAF guidance | Broad conceptual diagrams, decision trees &amp; service-choice guides (e.g., [Multi-Backend AI Gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend)) | **Upstream graduation target** (mature patterns graduate to Learn/AAC PRs) |
-| **This Studio (`enterprise-ai-frontier-studio`)** | Cross-service cutover reference &amp; offline workbench | Interactive PTU/APIM/BCP/Sandbox/Data simulators, `Pos 1–6` prefix patterns, GPT-5.6 PTU-M/Standard APIM spillover seam, regulated ethical-wall profiles, 4 MIT Python CLIs, APIM XML &amp; 3 KQL starters | **Complementary last-mile tools** Learn &amp; AAC intentionally do not publish |
+| **This Studio (`enterprise-ai-frontier-studio`)** | Field architecture incubation, peer learning &amp; offline workbench | Interactive PTU/APIM/BCP/Sandbox/Data simulators, `Pos 1–6` prefix patterns, GPT-5.6 PTU-M/Standard APIM spillover seam, regulated ethical-wall profiles, 4 MIT Python CLIs, APIM XML &amp; 3 KQL starters | **Complementary incubation &amp; last-mile tools** Learn &amp; AAC intentionally do not publish |
 
 ### Honest Verification Status (What Is vs. Isn't Tested)
 

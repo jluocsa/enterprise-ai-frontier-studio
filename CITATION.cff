@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "Enterprise AI Frontier Studio — CSA Architecture Workbench for Microsoft Foundry"
+title: "Enterprise AI Frontier Studio — Field Architecture Incubation & CSA Workbench for Microsoft Foundry"
 message: "If you use these playbooks, Decision Studio calculators, or MIT release gates (pcr_lint.py, agent_release_gate.py, bcp_snapshot_gate.py, data_readiness_gate.py, APIM XML, or KQL workbooks) in your architecture reviews, papers, or engineering standards, please cite this repository."
 type: software
 authors:
   - name: "Enterprise AI Frontier Studio Contributors"
 repository-code: "https://github.com/jluocsa/enterprise-ai-frontier-studio"
 url: "https://jluocsa.github.io/enterprise-ai-frontier-studio/"
-abstract: "CSA Architecture Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates — uniting 4 sanitized enterprise topologies, 5 full-stack blueprints (39 chapters), 6 zero-backend simulators, and 8 zero-dependency MIT kits."
+abstract: "Open-source field architecture incubation and peer-learning CSA workbench for Microsoft Foundry: ADS sizing calculators, cross-service cutover blueprints & MIT CI gates — uniting 4 sanitized enterprise topologies, 5 full-stack blueprints (39 chapters), 6 zero-backend simulators, and 8 zero-dependency MIT kits."
 keywords:
   - microsoft-foundry
   - azure-ai-foundry

@@ -114,8 +114,8 @@ function buildOgCardHtml() {
   }
   .lead {
     margin-top: 14px;
-    font-size: 20px; line-height: 1.44; font-weight: 450;
-    color: #cbd5e1; max-width: 1050px;
+    font-size: 18px; line-height: 1.44; font-weight: 450;
+    color: #cbd5e1; max-width: 1110px;
   }
   .lead strong { color: #f8fafc; font-weight: 700; }
   .kpi-strip {
@@ -182,7 +182,7 @@ function buildOgCardHtml() {
     <div class="top-row">
       <div class="eyebrow">
         <span class="dot"></span>
-        <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY &middot; OPEN-SOURCE</span>
+        <span>FIELD ARCHITECTURE INCUBATION &amp; PEER LEARNING &middot; MICROSOFT FOUNDRY</span>
       </div>
       <div class="edition-pill">MIT &amp; CC BY 4.0 &middot; V2.1</div>
     </div>
@@ -190,10 +190,10 @@ function buildOgCardHtml() {
     <div class="hero">
       <h1>
         Enterprise AI Frontier Studio
-        <span class="accent" style="font-size:44px;">CSA Architecture Workbench for Microsoft Foundry</span>
+        <span class="accent" style="font-size:32.5px; margin-top:4px; white-space:nowrap;">Field Architecture Incubation &amp; CSA Workbench for Microsoft Foundry</span>
       </h1>
       <p class="lead">
-        <strong>ADS Sizing Calculators</strong>, <strong>Cross-Service Cutover Blueprints (39 Chapters)</strong>,
+        <strong>Peer-Learning Blueprints (39 Chapters)</strong>, <strong>ADS Sizing Calculators</strong>,
         4 Enterprise Topologies &amp; <strong>8 Executable MIT CI Gates</strong>.
       </p>
       <div class="kpi-strip">
