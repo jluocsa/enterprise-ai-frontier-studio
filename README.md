@@ -44,6 +44,16 @@
 | **APIM XML Policy + 3 KQL Workbooks** | **Static / syntax checks only** — verified locally via `check:apim` and `check:kits`; **not** runtime-tested against a live APIM instance or live Log Analytics workspace in CI. |
 | **5 Blueprints &amp; 4 Reference Topologies** | **Architectural design reference (no Bicep/Terraform IaC in this repo)** — Blueprints 01, 02 &amp; 04 build on Learn/AAC patterns plus sanitized enterprise migration/agent work and companion repos; Blueprints 03 &amp; 05 are cross-service syntheses. Verify `[Validate]` probes in your target Azure subscription before cutover. |
 
+### Companion Trilogy: Architecture &rarr; Economics &rarr; Deployable Code
+
+Three active repositories positioned as a single cohesive ladder from **Architecture &rarr; Economics &rarr; Deployable Code**:
+
+| Role | Repository | Positioning One-Liner | Primary Audience | Unique Differentiator (Zero Overlap) |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Flagship Workbench (Start Here)** | [`enterprise-ai-frontier-studio`](https://github.com/jluocsa/enterprise-ai-frontier-studio) ([Live](https://jluocsa.github.io/enterprise-ai-frontier-studio/)) | **Field Architecture Incubation &amp; CSA Workbench for Microsoft Foundry** | CSAs, Enterprise Architects, ARB/CTO/CISO Leads (L200–L400) | Full 5-layer blueprints (39 ch), 4 topologies, 6-tool Decision Studio, Gate 0 triage, 8 MIT CI/KQL kits (`ARG001–009`, `DRG001–007`, `PCR`, `BCP`) |
+| **2. Economics Deep-Dive (FinOps + ADRs)** | [`azure-llm-inference-economics`](https://github.com/jluocsa/azure-llm-inference-economics) ([Live](https://jluocsa.github.io/azure-llm-inference-economics/)) | **Microsoft Foundry Prompt Caching, Two-Regime PTU Sizing &amp; FinOps ADR Kit** | FinOps Leads, Capacity Planners, Model-Migration Teams (`gpt-4.x` &rarr; `gpt-5.6/6.x`) | Dedicated 9-model (`GPT-5.6`–`6.2`) PTU + TTL `C(k)` simulator, copy-ready `ADR-001` &amp; ADR template, lightweight `pcr-lint`-only GitHub Action |
+| **3. Deployable Code Lab (Gateway IaC)** | [`heterogeneous-model-routing`](https://github.com/jluocsa/heterogeneous-model-routing) ([Live](https://jluocsa.github.io/heterogeneous-model-routing/)) | **Spec-Driven Multi-Model APIM AI Gateway: Bicep IaC, Generated Policy &amp; Local Failover Lab** | Platform, APIM &amp; Gateway Engineers (L300–L400) | Runnable `infra/main.bicep` + `Deploy-Lab.ps1`, `routes.json` &rarr; `policy.xml` + `openapi.json`, zero-spend local HTTP/SSE `429` simulator (40 Python + 8 PS tests) |
+
 | **`2.56×` PTU Spike Avoided** | **`71%` Seasonal TCO Saved** | **`<15s` Multi-Region Failover RTO** | **`64` Automated CI &amp; OTel Gates** |
 | :--- | :--- | :--- | :--- |
 | Modeled on 100 RPM · 10K in / 500 out (`170` PTUs @ 80% hit vs. `435` PTUs @ 0% hit) on GPT-5.6 / 6 / 6.1 / 6.2 | Steady PTU-M baseline + APIM `Retry-After` spillover to Standard PAYG across `4×` 2-month filing cliffs | Cold-cache surge budgeting + paired Data Zone / Regional stamp Game-Day verification (target SLO) | 8 zero-dependency MIT files (4 Python CLIs, 1 APIM XML policy, 3 KQL workbooks) &amp; reusable Action `@v1` |
