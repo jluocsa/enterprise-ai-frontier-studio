@@ -464,7 +464,7 @@ const filteredCatalog = computed(() => {
             <span class="hh-step-kicker">START HERE &middot; SCOPE, LEARN FIT &amp; VERIFICATION STATUS</span>
             <h2 class="hh-h2">What This Workbench Is, How It Complements Microsoft Learn &amp; What Is Tested</h2>
             <p class="hh-sub">
-              An open-source <strong>field architecture incubation and peer-learning workbench</strong> (AI-assisted reference, offline calculators &amp; MIT CI gates)&mdash;<strong>not</strong> official Microsoft documentation and <strong>not</strong> a click-to-deploy Bicep/Terraform accelerator.
+              An open-source <strong>field architecture incubation and peer-learning workbench</strong> (AI-assisted reference, offline calculators &amp; MIT CI gates).
             </p>
           </div>
           <div class="hh-quick-entry no-print">
