@@ -327,7 +327,7 @@ const filteredCatalog = computed(() => {
         <div class="hh-hero-copy">
           <div class="ms-eyebrow">
             <span class="ms-eyebrow-dot"></span>
-            <span>FIELD ARCHITECTURE INCUBATION &amp; PEER LEARNING &middot; MICROSOFT FOUNDRY</span>
+            <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY &middot; OPEN-SOURCE</span>
           </div>
 
           <h1 class="hh-title">

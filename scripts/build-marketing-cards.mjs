@@ -182,7 +182,7 @@ function buildOgCardHtml() {
     <div class="top-row">
       <div class="eyebrow">
         <span class="dot"></span>
-        <span>FIELD ARCHITECTURE INCUBATION &amp; PEER LEARNING &middot; MICROSOFT FOUNDRY</span>
+        <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY &middot; OPEN-SOURCE</span>
       </div>
       <div class="edition-pill">MIT &amp; CC BY 4.0 &middot; V2.1</div>
     </div>
@@ -233,7 +233,7 @@ function buildOgCardHtml() {
         <div>
           <div class="ck">LAYER 04 · AGENTS &amp; EVALS</div>
           <div class="ct">ACA MicroVMs, RAG &amp; CI Contracts</div>
-          <div class="cd">3-tier AG-UI sandboxes, Foundry IQ citations &amp; ARG001–007</div>
+          <div class="cd">3-tier AG-UI sandboxes, Foundry IQ citations &amp; <span style="white-space:nowrap;">ARG001–009</span></div>
         </div>
         <div class="cf">6 CHAPTERS · EVAL BUILDER</div>
       </div>
