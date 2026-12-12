@@ -1,6 +1,6 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 /**
- * Enterprise AI Frontier Studio — Automatic Zero-Step Git `pre-push` PR Hook
+ * Enterprise AI Frontier Studio â€” Automatic Zero-Step Git `pre-push` PR Hook
  *
  * Installed via `npm run hooks:install` (or automatically on `npm install` via `prepare`).
  *
@@ -117,14 +117,34 @@ export function classifyPrePushAction(update, remoteName = 'origin', env = proce
   if (branch === 'gh-pages' || branch.startsWith('improve/auto-')) {
     return { action: 'pass', reason: `managed branch (${branch})` }
   }
-  if (branch === 'main' && update.remoteRef === 'refs/heads/main') {
+  if (update.remoteRef === 'refs/heads/main') {
     return { action: 'redirect-main-to-pr', branch }
   }
   return { action: 'ensure-feature-pr', branch }
 }
 
-function runSanitizeCheck() {
-  runCmd(process.execPath, [path.join(ROOT, 'scripts', 'check-sanitized.mjs')], { inherit: true })
+function runSanitizeCheck(commitSha = '') {
+  if (!commitSha || commitSha === ZERO_SHA) {
+    runCmd(process.execPath, [path.join(ROOT, 'scripts', 'check-sanitized.mjs')], { inherit: true })
+    return
+  }
+  // Check the exact immutable commit being pushed (in a short-lived detached worktree if tree is dirty).
+  const headSha = runCmd('git', ['rev-parse', 'HEAD'], { allowFail: true }).stdout.trim()
+  const dirty = runCmd('git', ['status', '--porcelain'], { allowFail: true }).stdout.trim()
+  if (headSha === commitSha && !dirty) {
+    runCmd(process.execPath, [path.join(ROOT, 'scripts', 'check-sanitized.mjs')], { inherit: true })
+    return
+  }
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'san-check-'))
+  try {
+    runCmd('git', ['worktree', 'add', '--detach', tmpDir, commitSha])
+    const localSan = path.join(ROOT, '.sanitize-local.txt')
+    if (fs.existsSync(localSan)) fs.copyFileSync(localSan, path.join(tmpDir, '.sanitize-local.txt'))
+    runCmd(process.execPath, [path.join(ROOT, 'scripts', 'check-sanitized.mjs')], { cwd: tmpDir, inherit: true })
+  } finally {
+    runCmd('git', ['worktree', 'remove', '--force', tmpDir], { allowFail: true })
+    fs.rmSync(tmpDir, { recursive: true, force: true })
+  }
 }
 
 function hasOpenPr(branch) {
@@ -213,7 +233,7 @@ function runSelfTest() {
     throw new Error('Real test failure with executed steps must NOT be treated as runner-blocked')
   }
 
-  console.log('✅ auto-pr-hook.mjs self-test PASSED (pre-push stdin parser, main redirect, feature auto-PR, runner-block detector & bypass guards verified).')
+  console.log('âœ… auto-pr-hook.mjs self-test PASSED (pre-push stdin parser, main redirect, feature auto-PR, runner-block detector & bypass guards verified).')
 }
 
 function spawnDetachedWorker(args) {
@@ -255,12 +275,13 @@ function runLocalFallbackReviewAndMerge(prNumber, branch) {
 
   try {
     runCmd('git', ['fetch', 'origin', baseRef, branch], { allowFail: true })
-    // Pin the exact immutable PR head SHA and merge origin/<baseRef> so verification and ARB review audit the real merge candidate.
+    const baseSha = runCmd('git', ['rev-parse', `origin/${baseRef}`]).stdout.trim()
+    // Pin BOTH immutable PR headSha and exact baseSha so verification, ARB review, and merge audit the same tree.
     runCmd('git', ['worktree', 'add', '--detach', wtDir, headSha])
-    const mergeBase = runCmd('git', ['merge', '--no-edit', `origin/${baseRef}`], { cwd: wtDir, allowFail: true })
+    const mergeBase = runCmd('git', ['merge', '--no-edit', baseSha], { cwd: wtDir, allowFail: true })
     if (mergeBase.status !== 0) {
       runCmd('git', ['merge', '--abort'], { cwd: wtDir, allowFail: true })
-      hookLog(`Local fallback aborted: PR #${prNumber} @ ${headSha.slice(0, 12)} has a merge conflict with origin/${baseRef}.`)
+      hookLog(`Local fallback aborted: PR #${prNumber} @ ${headSha.slice(0, 12)} has a merge conflict with ${baseSha.slice(0, 12)}.`)
       return
     }
     if (fs.existsSync(rootModules) && !fs.existsSync(wtModules)) {
@@ -295,22 +316,24 @@ function runLocalFallbackReviewAndMerge(prNumber, branch) {
       return
     }
 
-    // Bind ARB review and merge atomically to the exact verified headSha and merged worktree.
+    // Run reviewer script & rubric from trusted local ROOT (outside candidate wtDir), bound to exact headSha + baseSha.
     const reviewRes = runCmd(
       process.execPath,
       [
-        path.join(wtDir, 'scripts', 'pr-agent-review.mjs'),
+        path.join(ROOT, 'scripts', 'pr-agent-review.mjs'),
         '--pr',
         String(prNumber),
         '--expected-head',
         headSha,
+        '--expected-base-sha',
+        baseSha,
         '--candidate-dir',
         wtDir,
         '--rubric-dir',
-        wtDir,
+        ROOT,
       ],
       {
-        cwd: wtDir,
+        cwd: ROOT,
         env: { ...process.env, GITHUB_REPOSITORY: repoSlug, BYPASS_PR_HOOK: '1' },
         timeout: 600000,
         allowFail: true,
@@ -422,7 +445,7 @@ function handlePostPushWorker(branch, localSha) {
   hookLog(`Post-push worker started for branch=${branch} sha=${localSha}`)
   // Wait up to 20s for the outer `git push` to finish updating origin/<branch>
   let synced = false
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 30; i++) {
     sleepSync(2000)
     const ls = runCmd('git', ['ls-remote', '--heads', 'origin', branch], { allowFail: true }).stdout.trim()
     if (ls && (!localSha || ls.startsWith(localSha))) {
@@ -500,8 +523,8 @@ function main() {
       )
       if (ahead === 0) continue
 
-      console.log('🛡️  Auto-PR Hook: redirecting direct push on `main` into an automated PR...')
-      runSanitizeCheck()
+      console.log('ðŸ›¡ï¸  Auto-PR Hook: redirecting direct push on `main` into an automated PR...')
+      runSanitizeCheck(update.localSha)
 
       const title = runCmd('git', ['log', '-1', '--format=%s', update.localSha]).stdout.trim() || 'chore: hub update'
       const prBranch = `ship/${slugifyBranch(title)}-${formatStamp()}`
@@ -513,7 +536,7 @@ function main() {
 
       const prUrl = openPrForBranch(prBranch, title)
       const m = prUrl.match(/\/pull\/(\d+)/)
-      console.log(`🚀 Opened automated PR: ${prUrl}`)
+      console.log(`ðŸš€ Opened automated PR: ${prUrl}`)
       console.log('   Automated ARB review, approval, squash-merge, and GitHub Pages deploy are now running (see .git/auto-pr-hook.log if local fallback triggers).')
       if (m) {
         spawnDetachedWorker(['--watch-pr', m[1], prBranch])
@@ -531,16 +554,16 @@ function main() {
 
     if (decision.action === 'ensure-feature-pr') {
       const branch = decision.branch
-      runSanitizeCheck()
+      runSanitizeCheck(update.localSha)
 
       // Let the outer `git push` complete with zero ref-lock collision, then open/monitor the PR in a detached worker.
       spawnDetachedWorker(['--post-push-pr', branch, update.localSha])
-      console.log(`🚀 Auto-PR Hook: scheduled automatic PR creation & ARB review for \`${branch}\` right after push completes.`)
+      console.log(`ðŸš€ Auto-PR Hook: scheduled automatic PR creation & ARB review for \`${branch}\` right after push completes.`)
     }
   }
 
   if (redirectedMain) {
-    console.log('ℹ️  Direct push to `origin/main` intentionally stopped (set BYPASS_PR_HOOK=1 to force a direct push).')
+    console.log('â„¹ï¸  Direct push to `origin/main` intentionally stopped (set BYPASS_PR_HOOK=1 to force a direct push).')
     process.exit(1)
   }
 }
@@ -549,7 +572,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === SELF) {
   try {
     main()
   } catch (err) {
-    console.error(`❌ auto-pr-hook failed: ${err.message}`)
+    console.error(`âŒ auto-pr-hook failed: ${err.message}`)
     process.exit(1)
   }
 }
