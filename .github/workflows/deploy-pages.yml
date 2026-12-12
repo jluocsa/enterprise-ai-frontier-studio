@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: gh-pages-deploy
@@ -56,10 +57,17 @@ jobs:
       - name: Run Full Verification Suite (`npm run verify`)
         run: npm run verify
 
-      - name: Publish Static Build to `gh-pages`
+      - name: Publish Static Build to `gh-pages` & Trigger GitHub Pages Build
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/deploy-gh-pages.mjs
+          GH_TOKEN: ${{ secrets.HUB_AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
+          USING_PAT: ${{ secrets.HUB_AUTOMATION_PAT != '' }}
+          PAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/deploy-gh-pages.mjs
+          if [ "$USING_PAT" != "true" ]; then
+            # Commits pushed via GITHUB_TOKEN do not auto-trigger legacy Pages builds; request one explicitly via Pages API.
+            GH_TOKEN="$PAGES_TOKEN" gh api -X POST "repos/${{ github.repository }}/pages/builds"
+          fi
 
       - name: Clean Ephemeral Denylist
         if: always()
