@@ -10,7 +10,7 @@ const buildVerifiedStamp = formatPacificTimestamp(buildTimestamp)
 export default defineConfig({
   title: 'Enterprise AI Frontier Studio',
   description:
-    'Enterprise AI Frontier Studio — Field Architecture & Peer-Learning CSA Workbench for Microsoft Foundry: ADS sizing calculators, cross-service cutover blueprints & MIT CI gates.',
+    'Enterprise AI Frontier Studio — Field Architecture & CSA Workbench for Microsoft Foundry: ADS sizing calculators, cross-service cutover blueprints & MIT CI gates.',
   lang: 'en-US',
   base,
   cleanUrls: true,
@@ -30,10 +30,10 @@ export default defineConfig({
     ['link', { rel: 'icon', sizes: '48x48 32x32 16x16', href: `${base}favicon.ico?v=6` }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}apple-touch-icon.png?v=6` }],
     ['meta', { name: 'theme-color', content: '#053326' }],
-    ['meta', { property: 'og:site_name', content: 'Enterprise AI Frontier Studio — Field Architecture & Peer-Learning CSA Workbench for Microsoft Foundry' }],
+    ['meta', { property: 'og:site_name', content: 'Enterprise AI Frontier Studio | Field Architecture & CSA Workbench for Microsoft Foundry' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
-    ['meta', { property: 'og:image', content: `${siteUrl}og-card.png?v=4` }],
+    ['meta', { property: 'og:image', content: `${siteUrl}og-card.png?v=5` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     [
@@ -41,11 +41,11 @@ export default defineConfig({
       {
         property: 'og:image:alt',
         content:
-          'Enterprise AI Frontier Studio — Field Architecture & Peer-Learning CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates',
+          'Enterprise AI Frontier Studio | Field Architecture & CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates',
       },
     ],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: `${siteUrl}og-card.png?v=4` }],
+    ['meta', { name: 'twitter:image', content: `${siteUrl}og-card.png?v=5` }],
     [
       'script',
       {
@@ -61,12 +61,12 @@ export default defineConfig({
     const canonicalUrl = `${siteUrl}${relPath}`
     const pageTitle =
       pageData.relativePath === 'index.md'
-        ? 'Enterprise AI Frontier Studio — Field Architecture & Peer-Learning CSA Workbench for Microsoft Foundry'
+        ? 'Enterprise AI Frontier Studio | Field Architecture & CSA Workbench for Microsoft Foundry'
         : `${pageData.title} | Enterprise AI Frontier Studio`
     const pageDesc =
       pageData.description ||
       pageData.frontmatter.description ||
-      'Field architecture and peer-learning CSA workbench for Microsoft Foundry: ADS sizing calculators, cross-service cutover blueprints & MIT CI gates.'
+      'Field architecture and CSA workbench for Microsoft Foundry: ADS sizing calculators, cross-service cutover blueprints & MIT CI gates.'
 
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],

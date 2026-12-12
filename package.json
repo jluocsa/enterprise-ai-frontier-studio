@@ -3,7 +3,7 @@
   "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Enterprise AI Frontier Studio — Field Architecture & Peer-Learning CSA Workbench for Microsoft Foundry: ADS sizing calculators, cross-service cutover blueprints & MIT CI gates.",
+  "description": "Enterprise AI Frontier Studio | Field Architecture & CSA Workbench for Microsoft Foundry: ADS sizing calculators, cross-service cutover blueprints & MIT CI gates.",
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
