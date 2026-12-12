@@ -377,68 +377,7 @@ const platformProof = [
           </p>
         </div>
 
-        <div class="arch-diagram">
-          <svg
-            viewBox="0 0 780 184"
-            role="img"
-            aria-labelledby="dual-gov-title dual-gov-desc"
-            font-family="Segoe UI, Inter, -apple-system, sans-serif"
-          >
-            <title id="dual-gov-title">Dual-Agent Privilege-Separated Governance and Verification Loop</title>
-            <desc id="dual-gov-desc">Shows Cycle Memory and Freshness Planner feeding an Isolated Git Worktree Author Agent with tool-denial guardrails, running 6 Automated Verification Gates, audited by an Independent Read-Only Critic Agent emitting a deterministic JSON verdict before Release Promotion.</desc>
-            <defs>
-              <marker id="ea-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0 0 L8 4 L0 8Z" fill="#0f766e" />
-              </marker>
-            </defs>
-
-            <rect x="8" y="24" width="136" height="106" rx="7" fill="#edf3fb" stroke="#0284c7" stroke-width="1.5" />
-            <text x="16" y="43" font-size="8.8" font-weight="700" fill="#183e62">1. Drift &amp; Memory</text>
-            <text x="16" y="59" font-size="8.0" fill="#334e68">Track freshness ledger</text>
-            <text x="16" y="73" font-size="8.0" fill="#334e68">Prior critic rejections</text>
-            <text x="16" y="87" font-size="8.0" fill="#334e68">Queued spec backlog</text>
-            <text x="16" y="112" font-size="7.7" font-weight="700" fill="#1d4ed8">[Stateful Planner]</text>
-
-            <path d="M144 77 H164" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ea-arr)" />
-
-            <rect x="168" y="24" width="144" height="106" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
-            <text x="176" y="43" font-size="8.8" font-weight="700" fill="#5b21b6">2. Author Agent</text>
-            <text x="176" y="59" font-size="8.0" fill="#334e68">Ephemeral Git worktree</text>
-            <text x="176" y="73" font-size="8.0" fill="#334e68">Hard --deny-tool walls</text>
-            <text x="176" y="87" font-size="8.0" fill="#334e68">1 scoped surgical diff</text>
-            <text x="176" y="112" font-size="7.7" font-weight="700" fill="#6d28d9">[Write Sandbox]</text>
-
-            <path d="M312 77 H332" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ea-arr)" />
-
-            <rect x="336" y="24" width="136" height="106" rx="7" fill="#eaf7f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="344" y="43" font-size="8.8" font-weight="700" fill="#115e59">3. 6-Gate Verify</text>
-            <text x="344" y="59" font-size="8.0" fill="#334e68">Sanitization + CLI tests</text>
-            <text x="344" y="73" font-size="8.0" fill="#334e68">36 Studio unit tests</text>
-            <text x="344" y="87" font-size="8.0" fill="#334e68">Build + Links + XML</text>
-            <text x="344" y="112" font-size="7.7" font-weight="700" fill="#0f766e">[Deterministic CI]</text>
-
-            <path d="M472 77 H492" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ea-arr)" />
-
-            <rect x="496" y="24" width="136" height="106" rx="7" fill="#fff7eb" stroke="#d97706" stroke-width="1.5" />
-            <text x="504" y="43" font-size="8.8" font-weight="700" fill="#92400e">4. Critic Agent</text>
-            <text x="504" y="59" font-size="8.0" fill="#334e68">100% read-only audit</text>
-            <text x="504" y="73" font-size="8.0" fill="#334e68">Checks PR diff &amp; math</text>
-            <text x="504" y="87" font-size="8.0" fill="#334e68">Emits JSON verdict</text>
-            <text x="504" y="112" font-size="7.7" font-weight="700" fill="#b45309">[Zero Self-Approval]</text>
-
-            <path d="M632 77 H652" stroke="#0f766e" stroke-width="1.8" marker-end="url(#ea-arr)" />
-
-            <rect x="656" y="24" width="116" height="106" rx="7" fill="#eaf4f5" stroke="#0f766e" stroke-width="1.5" />
-            <text x="664" y="43" font-size="8.8" font-weight="700" fill="#115e59">5. Verified Ship</text>
-            <text x="664" y="59" font-size="8.0" fill="#334e68">Merge &amp; publish</text>
-            <text x="664" y="73" font-size="8.0" fill="#334e68">Update static site</text>
-            <text x="664" y="87" font-size="8.0" fill="#334e68">Record audit trail</text>
-            <text x="664" y="112" font-size="7.7" font-weight="700" fill="#0f766e">[Release Gate]</text>
-
-            <path d="M564 130 V156 H76 V134" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#ea-arr)" />
-            <text x="202" y="151" font-size="8.0" font-weight="600" fill="#92400e">Rejected diffs record structured remediation notes into Cycle Memory — never merged silently</text>
-          </svg>
-        </div>
+        <DualAgentGovernanceDiagram />
 
         <div class="ea-cta-band">
           <div>
