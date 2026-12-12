@@ -1,0 +1,119 @@
+name: Autonomous Improvement Loop
+
+# Scheduled governed improvement loop (`hub-improver` + read-only `hub-arb-reviewer`):
+#   - Proposes one surgical verified improvement on an isolated `improve/auto-*` branch.
+#   - Opens a Draft PR, validates `npm run verify`, obtains independent ARB approval via
+#     `github-actions[bot]` (`secrets.GITHUB_TOKEN`), squash-merges to `main`, and publishes `gh-pages`.
+#   - Requires `secrets.HUB_AUTOMATION_PAT` for Copilot CLI (`hub-improver`); skips gracefully
+#     with a notice in the job summary when the secret is not yet configured.
+#
+# Quick Pause / Resume:
+#   gh variable set PAUSE_AUTO_IMPROVE --body true  -R jluocsa/enterprise-ai-frontier-studio
+#   gh variable set PAUSE_AUTO_IMPROVE --body false -R jluocsa/enterprise-ai-frontier-studio
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Execution mode (full-cycle | review-only | improve-only)'
+        required: false
+        default: 'full-cycle'
+        type: choice
+        options:
+          - full-cycle
+          - review-only
+          - improve-only
+
+permissions:
+  contents: write
+  pull-requests: write
+  models: read
+
+concurrency:
+  group: autonomous-frontier-studio-loop
+  cancel-in-progress: false
+
+jobs:
+  autonomous-cycle:
+    name: Dual-Agent Improve, ARB Approve & Publish
+    if: vars.PAUSE_AUTO_IMPROVE != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HUB_GITHUB_REPO: ${{ github.repository }}
+    steps:
+      - name: Check Required Copilot Automation Secret
+        id: preflight
+        env:
+          HAS_PAT: ${{ secrets.HUB_AUTOMATION_PAT != '' }}
+        run: |
+          if [ "$HAS_PAT" != "true" ] && [ "${{ inputs.mode }}" != "review-only" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### ℹ️ Autonomous Improvement Loop Waiting for \`HUB_AUTOMATION_PAT\`"
+              echo ""
+              echo "Add repository secret \`HUB_AUTOMATION_PAT\` (with \`repo\` + Copilot CLI access) to enable cloud \`hub-improver\` proposals, or run \`npm run agent:once\` locally."
+              echo ""
+              echo "PR verification, ARB review, approval, and auto-merge for your own PRs already run zero-PAT in \`pr-agent-review-merge.yml\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout Repository (`main`)
+        if: steps.preflight.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.HUB_AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js 22
+        if: steps.preflight.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Set up Python 3.12
+        if: steps.preflight.outputs.ready == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        if: steps.preflight.outputs.ready == 'true'
+        run: npm ci --registry https://registry.npmjs.org
+
+      - name: Load Sanitization Denylist Secret (if configured)
+        if: steps.preflight.outputs.ready == 'true'
+        env:
+          SANITIZE_LOCAL_DENYLIST: ${{ secrets.SANITIZE_LOCAL_DENYLIST }}
+        run: |
+          if [ -n "$SANITIZE_LOCAL_DENYLIST" ]; then
+            printf '%s\n' "$SANITIZE_LOCAL_DENYLIST" > .sanitize-local.txt
+          fi
+
+      - name: Run Dual-Agent Cycle
+        if: steps.preflight.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.HUB_AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.HUB_AUTOMATION_PAT }}
+          AUTO_REVIEWER_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name "jluocsa"
+          git config --global user.email "103165870+jluocsa@users.noreply.github.com"
+
+          if [ "${{ inputs.mode }}" = "review-only" ]; then
+            node scripts/auto-improve-daemon.mjs --review-only
+          elif [ "${{ inputs.mode }}" = "improve-only" ]; then
+            node scripts/auto-improve-daemon.mjs --improve-only
+          else
+            node scripts/auto-improve-daemon.mjs --once
+          fi
+
+      - name: Clean Ephemeral Denylist
+        if: always()
+        run: rm -f .sanitize-local.txt
