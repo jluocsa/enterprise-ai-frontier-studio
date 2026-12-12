@@ -204,7 +204,7 @@ function buildOgCardHtml() {
     <div class="hero">
       <h1>
         Enterprise AI Frontier Studio
-        <span class="accent" style="font-size:32.5px; margin-top:4px; white-space:nowrap;">Cross-Service Cutover Blueprints, ADS Calculators &amp; MIT CI Gates</span>
+        <span class="accent" style="font-size:32.5px; margin-top:4px; white-space:nowrap;">Field Architecture &amp; CSA Workbench for Microsoft Foundry</span>
       </h1>
       <p class="lead">
         <strong>Peer-Learning Blueprints (39 Chapters)</strong>, <strong>ADS Sizing Calculators</strong>,

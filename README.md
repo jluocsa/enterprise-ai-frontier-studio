@@ -1,12 +1,12 @@
 <div align="center">
 
 <a href="https://jluocsa.github.io/enterprise-ai-frontier-studio/">
-  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio — Field Architecture & Peer-Learning CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates" width="100%" />
+  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio | Field Architecture & CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates" width="100%" />
 </a>
 
 # Enterprise AI Frontier Studio
 
-### Field Architecture &amp; Peer-Learning CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates
+### Field Architecture &amp; CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates
 
 [![Live Site](https://img.shields.io/badge/Live_Site-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/enterprise-ai-frontier-studio/)
 [![Decision Studio](https://img.shields.io/badge/Decision_Studio-6_Live_Simulators-0284C7?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/)
@@ -50,7 +50,7 @@ Three active repositories positioned as a single cohesive ladder from **Architec
 
 | Role | Repository | Positioning One-Liner | Primary Audience | Unique Differentiator (Zero Overlap) |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Flagship Workbench (Start Here)** | [`enterprise-ai-frontier-studio`](https://github.com/jluocsa/enterprise-ai-frontier-studio) ([Live](https://jluocsa.github.io/enterprise-ai-frontier-studio/)) | **Field Architecture &amp; Peer-Learning CSA Workbench for Microsoft Foundry** | CSAs, Enterprise Architects, ARB/CTO/CISO Leads (L200–L400) | Full 5-layer blueprints (39 ch), 4 topologies, 6-tool Decision Studio, Gate 0 triage, 8 MIT CI/KQL kits (`ARG001–009`, `DRG001–007`, `PCR`, `BCP`) |
+| **1. Flagship Workbench (Start Here)** | [`enterprise-ai-frontier-studio`](https://github.com/jluocsa/enterprise-ai-frontier-studio) ([Live](https://jluocsa.github.io/enterprise-ai-frontier-studio/)) | **Field Architecture &amp; CSA Workbench for Microsoft Foundry** | CSAs, Enterprise Architects, ARB/CTO/CISO Leads (L200–L400) | Full 5-layer blueprints (39 ch), 4 topologies, 6-tool Decision Studio, Gate 0 triage, 8 MIT CI/KQL kits (`ARG001–009`, `DRG001–007`, `PCR`, `BCP`) |
 | **2. Economics Deep-Dive (FinOps + ADRs)** | [`azure-llm-inference-economics`](https://github.com/jluocsa/azure-llm-inference-economics) ([Live](https://jluocsa.github.io/azure-llm-inference-economics/)) | **Microsoft Foundry Prompt Caching, Two-Regime PTU Sizing &amp; FinOps ADR Kit** | FinOps Leads, Capacity Planners, Model-Migration Teams (`gpt-4.x` &rarr; `gpt-5.6/6.x`) | Dedicated 9-model (`GPT-5.6`–`6.2`) PTU + TTL `C(k)` simulator, copy-ready `ADR-001` &amp; ADR template, lightweight `pcr-lint`-only GitHub Action |
 | **3. Deployable Code Lab (Gateway IaC)** | [`heterogeneous-model-routing`](https://github.com/jluocsa/heterogeneous-model-routing) ([Live](https://jluocsa.github.io/heterogeneous-model-routing/)) | **Spec-Driven Multi-Model APIM AI Gateway: Bicep IaC, Generated Policy &amp; Local Failover Lab** | Platform, APIM &amp; Gateway Engineers (L300–L400) | Runnable `infra/main.bicep` + `Deploy-Lab.ps1`, `routes.json` &rarr; `policy.xml` + `openapi.json`, zero-spend local HTTP/SSE `429` simulator (40 Python + 8 PS tests) |
 

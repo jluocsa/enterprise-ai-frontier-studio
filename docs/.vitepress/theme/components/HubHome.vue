@@ -335,7 +335,7 @@ const filteredCatalog = computed(() => {
 
           <h1 class="hh-title">
             Enterprise AI Frontier Studio
-            <span class="ms-hero-accent">Cross-Service Cutover Blueprints, ADS Calculators &amp; MIT CI Gates</span>
+            <span class="ms-hero-accent">Field Architecture &amp; CSA Workbench for Microsoft Foundry</span>
           </h1>
 
           <p class="hh-lead">
