@@ -38,6 +38,8 @@ const PROTECTED_EXACT = new Set([
   'scripts/auto-improve-service.mjs',
   'scripts/pr-agent-review.mjs',
   'scripts/ship-pr.mjs',
+  'scripts/auto-pr-hook.mjs',
+  'scripts/install-hooks.mjs',
   'scripts/run-python.mjs',
   'scripts/deploy-gh-pages.mjs',
   'LICENSE',
@@ -51,7 +53,8 @@ export function checkProtectedFiles(changedPaths) {
     if (
       PROTECTED_EXACT.has(norm) ||
       norm.startsWith('.github/agents/') ||
-      norm.startsWith('.github/workflows/')
+      norm.startsWith('.github/workflows/') ||
+      norm.startsWith('.githooks/')
     ) {
       violations.push(`Protected governance/workflow path modified: ${norm}`)
     }
@@ -875,6 +878,12 @@ export async function runImprovementCycle() {
           'write(scripts/pr-agent-review.mjs)',
           '--deny-tool',
           'write(scripts/ship-pr.mjs)',
+          '--deny-tool',
+          'write(scripts/auto-pr-hook.mjs)',
+          '--deny-tool',
+          'write(scripts/install-hooks.mjs)',
+          '--deny-tool',
+          'write(.githooks/*)',
           '--deny-tool',
           'write(scripts/run-python.mjs)',
           '--deny-tool',

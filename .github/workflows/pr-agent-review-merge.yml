@@ -13,6 +13,11 @@ name: PR Verify, ARB Review, Approve & Auto-Merge
 #   gh variable set PAUSE_PR_AGENT --body false -R jluocsa/enterprise-ai-frontier-studio
 
 on:
+  push:
+    branches-ignore:
+      - main
+      - gh-pages
+      - 'improve/auto-*'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
@@ -29,13 +34,63 @@ permissions:
   models: read
 
 jobs:
+  auto-open-pr:
+    name: Auto-Open PR for Feature Branch Push
+    if: github.event_name == 'push' && vars.PAUSE_PR_AGENT != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: auto-open-pr-${{ github.ref_name }}
+      cancel-in-progress: false
+    outputs:
+      dispatch_pr_number: ${{ steps.ensure_pr.outputs.dispatch_pr_number }}
+    steps:
+      - name: Checkout Branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Ensure Pull Request Exists
+        id: ensure_pr
+        env:
+          GH_TOKEN: ${{ secrets.HUB_AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
+          USING_PAT: ${{ secrets.HUB_AUTOMATION_PAT != '' }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          echo "dispatch_pr_number=" >> "$GITHUB_OUTPUT"
+          EXISTING="$(gh pr list -R "${{ github.repository }}" --head "$BRANCH" --state open --json number --jq '.[0].number // ""')"
+          if [ -n "$EXISTING" ]; then
+            echo "PR #$EXISTING already open for branch $BRANCH; pull_request trigger handles review & merge."
+            exit 0
+          fi
+
+          TITLE="$(git log -1 --format=%s)"
+          BODY="Automated Pull Request opened on branch push (\`$BRANCH\`). GitHub Actions will verify, ARB-review, approve, squash-merge into \`main\`, and publish GitHub Pages."
+          PR_URL="$(gh pr create -R "${{ github.repository }}" --base main --head "$BRANCH" --title "$TITLE" --body "$BODY")"
+          PR_NUM="$(echo "$PR_URL" | grep -oE '[0-9]+$')"
+          echo "🚀 Opened PR #$PR_NUM: $PR_URL"
+
+          # If opened with GITHUB_TOKEN (no PAT), GitHub suppresses chained pull_request events;
+          # hand off directly to verify-and-review in this same workflow run so zero manual steps are needed.
+          if [ "$USING_PAT" != "true" ] && [ -n "$PR_NUM" ]; then
+            echo "dispatch_pr_number=$PR_NUM" >> "$GITHUB_OUTPUT"
+          fi
+
   verify-and-review:
     name: Verify, ARB Review, Approve & Squash-Merge
-    if: vars.PAUSE_PR_AGENT != 'true'
+    needs: [auto-open-pr]
+    if: >-
+      always() &&
+      vars.PAUSE_PR_AGENT != 'true' &&
+      (
+        github.event_name == 'pull_request' ||
+        github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'push' && needs.auto-open-pr.result == 'success' && needs.auto-open-pr.outputs.dispatch_pr_number != '')
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
-      group: pr-agent-${{ github.event.pull_request.number || inputs.pr_number || github.ref }}
+      group: pr-agent-${{ github.event.pull_request.number || inputs.pr_number || needs.auto-open-pr.outputs.dispatch_pr_number || github.ref }}
       cancel-in-progress: true
     outputs:
       merged: ${{ steps.arb_review.outputs.merged }}
@@ -44,7 +99,7 @@ jobs:
       - name: Checkout Pull Request
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/pull/{0}/merge', inputs.pr_number) || '' }}
+          ref: ${{ github.event_name == 'pull_request' && '' || format('refs/pull/{0}/merge', inputs.pr_number || needs.auto-open-pr.outputs.dispatch_pr_number) }}
           fetch-depth: 0
 
       - name: Set up Node.js 22
@@ -82,7 +137,7 @@ jobs:
       - name: Run ARB Agent Review, Official Approval & Auto-Merge
         id: arb_review
         env:
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number || needs.auto-open-pr.outputs.dispatch_pr_number }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COPILOT_GITHUB_TOKEN: ${{ secrets.HUB_AUTOMATION_PAT }}
