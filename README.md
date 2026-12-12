@@ -154,16 +154,22 @@ enterprise-ai-frontier-studio/
 │  ├─ build-marketing-cards.mjs        # Headless Chromium renderer for OG & video studio cards
 │  ├─ check-sanitized.mjs              # Automated confidentiality, GUID & leak verification gate
 │  ├─ check-links.py / check-apim-xml.py / check-studio-*.test.mjs
+│  ├─ pr-agent-review.mjs              # Automated PR ARB reviewer, github-actions[bot] approver & squash-merger
+│  ├─ ship-pr.mjs                      # One-command branch + PR helper (`npm run ship`)
 │  └─ deploy-gh-pages.mjs              # Verified static site publisher to GitHub Pages
 ├─ action.yml                          # Reusable GitHub Action wrapping all 4 Python MIT gates
 ├─ CHANGELOG.md / CITATION.cff / LICENSE (MIT) / LICENSE-DOCS (CC BY 4.0)
-└─ .github/agents/                     # Privilege-separated Author + Read-Only ARB Critic specs
+└─ .github/
+   ├─ agents/                          # Privilege-separated Author + Read-Only ARB Critic specs
+   └─ workflows/                       # PR verify/ARB-approve/merge, auto-deploy Pages & scheduled loop
 ```
 
 ```bash
 npm install
 npm run verify        # Sanitization + Kit CLI tests + 41 Studio unit tests + Build + Links + APIM XML
+npm run check:daemon  # Agent daemon, tamper-guard, PR reviewer & ship helper self-tests
 npm run docs:dev      # Launch local VitePress dev server
+npm run ship -- "feat(scope): short summary" --watch   # Branch -> PR -> ARB Review -> Approve -> Merge -> Pages
 ```
 
 ---
