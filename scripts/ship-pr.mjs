@@ -220,6 +220,25 @@ function main() {
     runCmd('git', ['commit', '-m', fullMsg], { inherit: true })
   }
 
+  // Check if an open PR already exists BEFORE pushing so `--no-automerge` / `--draft` safeguards apply first.
+  const existingPr = runCmd('gh', ['pr', 'view', targetBranch, '--json', 'state,url,number,isDraft'], { allowFail: true })
+  let openExisting = null
+  if (existingPr.status === 0 && existingPr.stdout.trim()) {
+    try {
+      const parsed = JSON.parse(existingPr.stdout)
+      if (String(parsed.state || '').toUpperCase() === 'OPEN') openExisting = parsed
+    } catch {}
+  }
+
+  if (openExisting) {
+    if (opts.noAutoMerge) {
+      runCmd('gh', ['pr', 'edit', String(openExisting.number), '--add-label', 'no-automerge'])
+    }
+    if (opts.draft && !openExisting.isDraft) {
+      runCmd('gh', ['pr', 'ready', String(openExisting.number), '--undo'])
+    }
+  }
+
   runCmd('git', ['push', '-u', 'origin', targetBranch], {
     env: { ...process.env, BYPASS_PR_HOOK: '1' },
     inherit: true,
@@ -230,13 +249,10 @@ function main() {
     .map(s => s.trim())
     .filter(Boolean)
 
-  // Check if PR already exists for this branch
-  const existingPr = runCmd('gh', ['pr', 'view', targetBranch, '--json', 'url,number'], { allowFail: true })
   let prUrl = ''
-  if (existingPr.status === 0 && existingPr.stdout.trim()) {
-    const parsed = JSON.parse(existingPr.stdout)
-    prUrl = parsed.url
-    console.log(`✅ Pushed update to existing PR #${parsed.number}: ${prUrl}`)
+  if (openExisting) {
+    prUrl = openExisting.url
+    console.log(`✅ Pushed update to existing PR #${openExisting.number}: ${prUrl}`)
   } else {
     const prArgs = [
       'pr',
