@@ -325,9 +325,12 @@ const filteredCatalog = computed(() => {
       <div class="hh-hero-bg" aria-hidden="true"></div>
       <div class="ms-container hh-hero-grid">
         <div class="hh-hero-copy">
-          <div class="ms-eyebrow">
-            <span class="ms-eyebrow-dot"></span>
-            <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY &middot; OPEN-SOURCE</span>
+          <div class="ms-eyebrow-row">
+            <div class="ms-eyebrow">
+              <span class="ms-eyebrow-dot"></span>
+              <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY</span>
+            </div>
+            <span class="ms-eyebrow-oss">OPEN-SOURCE</span>
           </div>
 
           <h1 class="hh-title">

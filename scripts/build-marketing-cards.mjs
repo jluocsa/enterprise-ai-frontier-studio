@@ -79,6 +79,9 @@ function buildOgCardHtml() {
     position: relative; z-index: 2;
     display: flex; align-items: center; justify-content: space-between;
   }
+  .eyebrow-group {
+    display: inline-flex; align-items: center; gap: 10px;
+  }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 7px 16px; border-radius: 999px;
@@ -86,6 +89,14 @@ function buildOgCardHtml() {
     border: 1px solid rgba(56, 189, 248, 0.35);
     font-size: 13px; font-weight: 700; letter-spacing: 0.10em;
     color: #7dd3fc; text-transform: uppercase;
+  }
+  .oss-pill {
+    display: inline-flex; align-items: center;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    font-size: 13px; font-weight: 800; letter-spacing: 0.10em;
+    color: #34d399; text-transform: uppercase;
   }
   .dot {
     width: 9px; height: 9px; border-radius: 50%;
@@ -180,9 +191,12 @@ function buildOgCardHtml() {
     <div class="grid"></div>
 
     <div class="top-row">
-      <div class="eyebrow">
-        <span class="dot"></span>
-        <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY &middot; OPEN-SOURCE</span>
+      <div class="eyebrow-group">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY</span>
+        </div>
+        <span class="oss-pill">OPEN-SOURCE</span>
       </div>
       <div class="edition-pill">MIT &amp; CC BY 4.0 &middot; V2.1</div>
     </div>
