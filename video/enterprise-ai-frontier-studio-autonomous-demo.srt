@@ -1,0 +1,111 @@
+1
+00:00:00,650 --> 00:00:02,536
+Most AI agent demos stop at a chat window.
+
+2
+00:00:02,536 --> 00:00:05,826
+Ours managed its own enterprise architecture repository—
+
+3
+00:00:05,826 --> 00:00:09,621
+shipping 64 verified autonomous pull requests,
+
+4
+00:00:09,871 --> 00:00:11,534
+passing 6 deterministic CI gates,
+
+5
+00:00:11,534 --> 00:00:15,564
+and catching 4 regressions before merge with zero self-approval.
+
+6
+00:00:16,269 --> 00:00:19,197
+Here is how an agent self-manages safely in the enterprise.
+
+7
+00:00:19,197 --> 00:00:23,038
+Each cycle ranks under-served tracks from cycle memory,
+
+8
+00:00:23,525 --> 00:00:26,591
+then launches a scoped Author Agent inside an isolated Git worktree—
+
+9
+00:00:26,591 --> 00:00:31,897
+physically barred from editing sanitization scripts, CI gates,
+
+10
+00:00:31,897 --> 00:00:32,779
+or its own reviewer.
+
+11
+00:00:33,512 --> 00:00:39,249
+Autonomy without external verification is just faster hallucination.
+
+12
+00:00:39,249 --> 00:00:40,711
+On PR #13, the build passed—
+
+13
+00:00:40,711 --> 00:00:43,435
+but our read-only ARB Critic caught an AST
+
+14
+00:00:43,435 --> 00:00:46,713
+crash bug at 98% confidence and rejected the merge.
+
+15
+00:00:46,713 --> 00:00:49,037
+38 minutes later, with zero human edits,
+
+16
+00:00:49,037 --> 00:00:51,796
+the Author Agent read the rejection memory,
+
+17
+00:00:51,796 --> 00:00:55,166
+fixed the crash path, and shipped PR #14 cleanly.
+
+18
+00:00:55,901 --> 00:00:59,345
+Try modifying a protected governance script or reviewer prompt,
+
+19
+00:00:59,678 --> 00:01:01,880
+and the daemon blocks the branch immediately.
+
+20
+00:01:02,178 --> 00:01:05,196
+Every approved change must clear 6 deterministic CI
+
+21
+00:01:05,196 --> 00:01:08,401
+gates and emit a machine-parsed read-only ARB verdict.
+
+22
+00:01:09,099 --> 00:01:12,588
+That same governed loop ships open-source inside Enterprise AI Frontier Studio—
+
+23
+00:01:12,588 --> 00:01:17,892
+keeping 5 Microsoft Foundry blueprints, 4 high-DPI reference architectures,
+
+24
+00:01:18,143 --> 00:01:22,421
+6 browser calculators, and 64 release gates continuously verified.
+
+25
+00:01:23,132 --> 00:01:26,056
+Verify it yourself in 30 seconds at zero cloud cost.
+
+26
+00:01:26,056 --> 00:01:28,592
+Run npm run demo:autonomous locally,
+
+27
+00:01:28,592 --> 00:01:31,882
+inspect the real pull request receipts on GitHub,
+
+28
+00:01:31,882 --> 00:01:35,712
+and adapt the dual-agent governance loop for your own platform.

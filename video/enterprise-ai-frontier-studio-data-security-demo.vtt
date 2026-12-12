@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.650 --> 00:00:04.335
+Most enterprise multi-agent pilots do not stall on the language model—
+
+2
+00:00:04.432 --> 00:00:06.128
+they stall at CISO sign-off.
+
+3
+00:00:06.437 --> 00:00:10.883
+One hidden prompt-injection chunk, a stripped Purview sensitivity label,
+
+4
+00:00:10.883 --> 00:00:12.993
+or a 24-hour stale ACL crawler can
+
+5
+00:00:12.993 --> 00:00:15.349
+break regulated ethical walls on day one.
+
+6
+00:00:16.073 --> 00:00:20.010
+Enterprise agents should never dump everything into one flat vector store.
+
+7
+00:00:20.319 --> 00:00:25.696
+Route structured KPIs to Microsoft Fabric IQ on dedicated interactive F-SKUs,
+
+8
+00:00:25.696 --> 00:00:28.727
+unstructured filings to Azure AI Search with alias cutovers,
+
+9
+00:00:28.727 --> 00:00:33.479
+and episodic memory to tenant-partitioned Cosmos DB DiskANN plus RRF—
+
+10
+00:00:33.479 --> 00:00:35.343
+governed end to end by Microsoft Purview
+
+11
+00:00:35.343 --> 00:00:37.781
+DSPM for AI and 5-minute Entra ACL tombstoning.
+
+12
+00:00:38.489 --> 00:00:41.437
+Inside the browser-only AI Data Strategy Advisor,
+
+13
+00:00:41.769 --> 00:00:44.729
+switch to Regulated Ethical-Wall posture—
+
+14
+00:00:44.729 --> 00:00:47.418
+tightening ACL revocation to 5 minutes.
+
+15
+00:00:47.418 --> 00:00:49.989
+Simulate a corpus-poisoning breach live,
+
+16
+00:00:49.989 --> 00:00:52.418
+verify zero telemetry leaves your device,
+
+17
+00:00:52.418 --> 00:00:55.364
+and export a strict JSON acceptance contract ready for CI.
+
+18
+00:00:56.088 --> 00:01:01.288
+Now run the zero-dependency Python gate against a compromised tri-store snapshot.
+
+19
+00:01:01.288 --> 00:01:02.785
+In milliseconds,
+
+20
+00:01:02.785 --> 00:01:05.309
+Exit 1 blocks 7 real violations across all 3 stores:
+
+21
+00:01:05.309 --> 00:01:07.585
+shared batch Fabric F-SKU capacity,
+
+22
+00:01:07.585 --> 00:01:10.214
+a Highly Confidential public index leak,
+
+23
+00:01:10.214 --> 00:01:13.434
+a 42-minute stale ethical wall with 3 overdue tombstones,
+
+24
+00:01:13.434 --> 00:01:16.297
+an indirect prompt-injection payload,
+
+25
+00:01:16.571 --> 00:01:19.893
+and an invalid 1,536-dim Cosmos flat index.
+
+26
+00:01:20.611 --> 00:01:25.332
+Quarantine the poisoned chunk, isolate the interactive F-SKU,
+
+27
+00:01:25.332 --> 00:01:31.192
+enforce 2.4-minute Entra tombstoning, and switch Cosmos to tenant-scoped DiskANN—
+
+28
+00:01:31.192 --> 00:01:33.480
+all 3 datasets pass cleanly with Exit 0.
+
+29
+00:01:33.480 --> 00:01:35.508
+Try sneaking a misspelled contract key
+
+30
+00:01:35.508 --> 00:01:36.829
+or unquoted NaN past the gate,
+
+31
+00:01:36.829 --> 00:01:38.197
+and it fails closed with Exit 2—
+
+32
+00:01:38.197 --> 00:01:42.581
+paired with a Log Analytics KQL starter for continuous drift monitoring.
+
+33
+00:01:43.293 --> 00:01:45.446
+Reproduce the exact proof on your laptop
+
+34
+00:01:45.446 --> 00:01:47.814
+in 15 seconds with zero cloud spend.
+
+35
+00:01:48.111 --> 00:01:49.786
+Run npm run demo:data-security,
+
+36
+00:01:49.786 --> 00:01:53.076
+drop the MIT GitHub Action into your pull requests,
+
+37
+00:01:53.076 --> 00:01:55.116
+and validate live Purview, ACL,
+
+38
+00:01:55.116 --> 00:01:59.017
+and freshness telemetry in your own Azure subscription.
