@@ -335,11 +335,11 @@ const filteredCatalog = computed(() => {
 
           <h1 class="hh-title">
             Enterprise AI Frontier Studio
-            <span class="ms-hero-accent">Field Architecture Incubation &amp; CSA Workbench for Microsoft Foundry</span>
+            <span class="ms-hero-accent">Cross-Service Cutover Blueprints, ADS Calculators &amp; MIT CI Gates</span>
           </h1>
 
           <p class="hh-lead">
-            <strong>An open field-incubation and peer-learning workbench: ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates.</strong>
+            <strong>An open field-architecture and peer-learning workbench: ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates.</strong>
             Enterprise AI prototypes rarely fail on model quality—they stall at cutover on
             <strong>capacity spikes, gateway 429s, regional failover surges, and unguarded agent tools</strong>.
             Use these Learn-grounded blueprints, zero-backend calculators, and offline CI gates for peer learning and live customer Architecture Design Sessions before mature patterns graduate to Microsoft Learn and Azure Architecture Center.
@@ -467,7 +467,7 @@ const filteredCatalog = computed(() => {
             <span class="hh-step-kicker">START HERE &middot; SCOPE, LEARN FIT &amp; VERIFICATION STATUS</span>
             <h2 class="hh-h2">What This Workbench Is, How It Complements Microsoft Learn &amp; What Is Tested</h2>
             <p class="hh-sub">
-              An open-source <strong>field architecture incubation and peer-learning workbench</strong> (AI-assisted reference, offline calculators &amp; MIT CI gates).
+              An open-source <strong>field architecture and peer-learning workbench</strong> (AI-assisted reference, offline calculators &amp; MIT CI gates).
             </p>
           </div>
           <div class="hh-quick-entry no-print">
@@ -488,7 +488,7 @@ const filteredCatalog = computed(() => {
             <ul class="hh-verify-list">
               <li><strong><a href="https://learn.microsoft.com/en-us/azure/foundry/" target="_blank" rel="noopener">Microsoft Learn</a> (System of Record):</strong> Authoritative single-service API syntax, token limits, quotas, and pricing. Every <code>[M]</code> claim links directly to Learn rather than forking it.</li>
               <li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/" target="_blank" rel="noopener">Azure Architecture Center (AAC)</a>:</strong> Broad, evergreen reference architectures and WAF/CAF guidance&mdash;and our upstream graduation target.</li>
-              <li><strong>This Studio (Field Incubation, Peer Learning &amp; Last-Mile Tools):</strong> Incubates and shares what single-service docs intentionally omit: browser-only two-regime PTU/BCP/data calculators, cross-service seams (e.g., GPT-5.6 PTU-M breakpoint stripping in APIM on <code>429</code> Standard spillover), regulated ethical-wall profiles, and zero-dependency MIT CI linters.</li>
+              <li><strong>This Studio (Field Architecture, Peer Learning &amp; Last-Mile Tools):</strong> Captures, models, and shares what single-service docs intentionally omit: browser-only two-regime PTU/BCP/data calculators, cross-service seams (e.g., GPT-5.6 PTU-M breakpoint stripping in APIM on <code>429</code> Standard spillover), regulated ethical-wall profiles, and zero-dependency MIT CI linters.</li>
               <li><strong>De-Duplication Rule:</strong> When a cross-service pattern matures and lands in Learn or AAC, prose is replaced with a direct <code>[M]</code> link and only the calculators/CI kits remain (<a :href="withBase('/operating-model/industrialization-pipeline#where-this-hub-fits')">see Ecosystem Fit &rarr;</a>).</li>
             </ul>
           </article>

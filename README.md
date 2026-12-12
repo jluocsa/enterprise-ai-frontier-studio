@@ -1,12 +1,12 @@
 <div align="center">
 
 <a href="https://jluocsa.github.io/enterprise-ai-frontier-studio/">
-  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio — Field Architecture Incubation & CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates" width="100%" />
+  <img src="./docs/public/og-card.png" alt="Enterprise AI Frontier Studio — Field Architecture & Peer-Learning CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints & MIT CI Gates" width="100%" />
 </a>
 
 # Enterprise AI Frontier Studio
 
-### Field Architecture Incubation &amp; CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates
+### Field Architecture &amp; Peer-Learning CSA Workbench for Microsoft Foundry: ADS Sizing Calculators, Cross-Service Cutover Blueprints &amp; MIT CI Gates
 
 [![Live Site](https://img.shields.io/badge/Live_Site-jluocsa.github.io-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://jluocsa.github.io/enterprise-ai-frontier-studio/)
 [![Decision Studio](https://img.shields.io/badge/Decision_Studio-6_Live_Simulators-0284C7?style=for-the-badge)](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/)
@@ -22,19 +22,19 @@
 
 > **Direct Entry:** [**6-Tool Decision Studio**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/) &middot; [**Reference Architectures**](https://jluocsa.github.io/enterprise-ai-frontier-studio/architectures/) &middot; [**5 Production Blueprints (39 Ch)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/) &middot; [**8 MIT Release Kits &amp; 64 Gates**](https://jluocsa.github.io/enterprise-ai-frontier-studio/papers/engineering-kits)
 
-**Enterprise AI Frontier Studio** is an open-source **field architecture incubation and peer-learning workbench** for Microsoft Foundry—combining browser-only ADS sizing calculators, cross-service cutover blueprints, and offline MIT CI/CD release gates grounded in public [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/) specifications. Emerging cross-service patterns are prototyped, modeled, and shared here for CSA peer learning before mature guidance graduates upstream to Microsoft Learn and Azure Architecture Center. Every claim separates published `[M]` Learn specs from `[Arch]` reference patterns, `[Agree]` target SLOs, and `[Validate]` subscription checks.
+**Enterprise AI Frontier Studio** is an open-source **field architecture and peer-learning workbench** for Microsoft Foundry—combining browser-only ADS sizing calculators, cross-service cutover blueprints, and offline MIT CI/CD release gates grounded in public [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/) specifications. Emerging cross-service patterns are prototyped, modeled, and shared here for CSA peer learning before mature guidance graduates upstream to Microsoft Learn and Azure Architecture Center. Every claim separates published `[M]` Learn specs from `[Arch]` reference patterns, `[Agree]` target SLOs, and `[Validate]` subscription checks.
 
 > **5-Minute Entry Point:** Don't try to read all 39 chapters—start with the [**PTU & Spillover Simulator**](https://jluocsa.github.io/enterprise-ai-frontier-studio/studio/#ptu) and [**Blueprint 01 (Prompt Caching & PTU Economics)**](https://jluocsa.github.io/enterprise-ai-frontier-studio/playbooks/prompt-caching/start/01-executive-thesis).
 
 ### How This Studio Complements Microsoft Learn &amp; Azure Architecture Center
 
-> **Positioning:** Microsoft Learn is the authoritative single-service specification (`[M]`) and Azure Architecture Center provides broad, evergreen reference architectures. This studio **never duplicates or forks official Microsoft docs**—it operates as a **field architecture incubation and peer-learning layer** (interactive sizing calculators, multi-service failure seams, regulated profiles, and offline MIT CI gates), and follows an **Upstream De-Duplication Rule**: when a cross-service pattern matures and lands in Learn or AAC, this site links straight back as `[M]` and retains only the last-mile tools.
+> **Positioning:** Microsoft Learn is the authoritative single-service specification (`[M]`) and Azure Architecture Center provides broad, evergreen reference architectures. This studio **never duplicates or forks official Microsoft docs**—it operates as a **field architecture and peer-learning layer** (interactive sizing calculators, multi-service failure seams, regulated profiles, and offline MIT CI gates), and follows an **Upstream De-Duplication Rule**: when a cross-service pattern matures and lands in Learn or AAC, this site links straight back as `[M]` and retains only the last-mile tools.
 
 | Surface | Role &amp; Cadence | Concrete Deliverables | Relationship |
 | :--- | :--- | :--- | :--- |
 | **[Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/)** | Authoritative single-service API &amp; feature specification | Parameter syntax, token thresholds, limits, quotas &amp; pricing tables (e.g., [Prompt Caching](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching)) | **System of record** (cited via `[M]` links) |
 | **[Azure Architecture Center (AAC)](https://learn.microsoft.com/en-us/azure/architecture/)** | Evergreen reference architectures &amp; WAF / CAF guidance | Broad conceptual diagrams, decision trees &amp; service-choice guides (e.g., [Multi-Backend AI Gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend)) | **Upstream graduation target** (mature patterns graduate to Learn/AAC PRs) |
-| **This Studio (`enterprise-ai-frontier-studio`)** | Field architecture incubation, peer learning &amp; offline workbench | Interactive PTU/APIM/BCP/Sandbox/Data simulators, `Pos 1–6` prefix patterns, GPT-5.6 PTU-M/Standard APIM spillover seam, regulated ethical-wall profiles, 4 MIT Python CLIs, APIM XML &amp; 3 KQL starters | **Complementary incubation &amp; last-mile tools** Learn &amp; AAC intentionally do not publish |
+| **This Studio (`enterprise-ai-frontier-studio`)** | Field architecture, peer learning &amp; offline workbench | Interactive PTU/APIM/BCP/Sandbox/Data simulators, `Pos 1–6` prefix patterns, GPT-5.6 PTU-M/Standard APIM spillover seam, regulated ethical-wall profiles, 4 MIT Python CLIs, APIM XML &amp; 3 KQL starters | **Complementary field-architecture &amp; last-mile tools** Learn &amp; AAC intentionally do not publish |
 
 ### Honest Verification Status (What Is vs. Isn't Tested)
 
@@ -50,7 +50,7 @@ Three active repositories positioned as a single cohesive ladder from **Architec
 
 | Role | Repository | Positioning One-Liner | Primary Audience | Unique Differentiator (Zero Overlap) |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Flagship Workbench (Start Here)** | [`enterprise-ai-frontier-studio`](https://github.com/jluocsa/enterprise-ai-frontier-studio) ([Live](https://jluocsa.github.io/enterprise-ai-frontier-studio/)) | **Field Architecture Incubation &amp; CSA Workbench for Microsoft Foundry** | CSAs, Enterprise Architects, ARB/CTO/CISO Leads (L200–L400) | Full 5-layer blueprints (39 ch), 4 topologies, 6-tool Decision Studio, Gate 0 triage, 8 MIT CI/KQL kits (`ARG001–009`, `DRG001–007`, `PCR`, `BCP`) |
+| **1. Flagship Workbench (Start Here)** | [`enterprise-ai-frontier-studio`](https://github.com/jluocsa/enterprise-ai-frontier-studio) ([Live](https://jluocsa.github.io/enterprise-ai-frontier-studio/)) | **Field Architecture &amp; Peer-Learning CSA Workbench for Microsoft Foundry** | CSAs, Enterprise Architects, ARB/CTO/CISO Leads (L200–L400) | Full 5-layer blueprints (39 ch), 4 topologies, 6-tool Decision Studio, Gate 0 triage, 8 MIT CI/KQL kits (`ARG001–009`, `DRG001–007`, `PCR`, `BCP`) |
 | **2. Economics Deep-Dive (FinOps + ADRs)** | [`azure-llm-inference-economics`](https://github.com/jluocsa/azure-llm-inference-economics) ([Live](https://jluocsa.github.io/azure-llm-inference-economics/)) | **Microsoft Foundry Prompt Caching, Two-Regime PTU Sizing &amp; FinOps ADR Kit** | FinOps Leads, Capacity Planners, Model-Migration Teams (`gpt-4.x` &rarr; `gpt-5.6/6.x`) | Dedicated 9-model (`GPT-5.6`–`6.2`) PTU + TTL `C(k)` simulator, copy-ready `ADR-001` &amp; ADR template, lightweight `pcr-lint`-only GitHub Action |
 | **3. Deployable Code Lab (Gateway IaC)** | [`heterogeneous-model-routing`](https://github.com/jluocsa/heterogeneous-model-routing) ([Live](https://jluocsa.github.io/heterogeneous-model-routing/)) | **Spec-Driven Multi-Model APIM AI Gateway: Bicep IaC, Generated Policy &amp; Local Failover Lab** | Platform, APIM &amp; Gateway Engineers (L300–L400) | Runnable `infra/main.bicep` + `Deploy-Lab.ps1`, `routes.json` &rarr; `policy.xml` + `openapi.json`, zero-spend local HTTP/SSE `429` simulator (40 Python + 8 PS tests) |
 
