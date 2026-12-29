@@ -330,7 +330,14 @@ const filteredCatalog = computed(() => {
               <span class="ms-eyebrow-dot"></span>
               <span>CSA ARCHITECTURE WORKBENCH FOR MICROSOFT FOUNDRY</span>
             </div>
-            <span class="ms-eyebrow-oss">OPEN-SOURCE</span>
+            <span class="ms-eyebrow-oss">
+              <span>
+                Open source &middot;
+                <a href="https://github.com/jluocsa/enterprise-ai-frontier-studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+                &middot;
+                <a href="https://github.com/jluocsa/enterprise-ai-frontier-studio/blob/main/LICENSE-DOCS" target="_blank" rel="noopener">CC BY 4.0</a>
+              </span>
+            </span>
           </div>
 
           <h1 class="hh-title">
