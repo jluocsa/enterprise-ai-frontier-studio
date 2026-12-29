@@ -2,6 +2,12 @@
 
 All notable platform releases, interactive studio simulators, architecture blueprints, and MIT release-gate enhancements are documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- The home page badge names the licenses (MIT, CC BY 4.0) and links to them.
+
 ## [2.1.0] - 2026-12-04
 
 ### Changed — Flagship Enterprise Platform Identity (Phase A)
